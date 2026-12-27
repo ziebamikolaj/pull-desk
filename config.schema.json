@@ -1,0 +1,86 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://unpkg.com/pull-desk/config.schema.json",
+  "title": "pull-desk",
+  "description": "Settings for pull-desk, in pull-desk.config.json. Every key is optional. Lists add to the built-in ones.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "repo": { "type": "string", "pattern": "^[\\w-]+/(?!\\.{1,2}$)[\\w.-]+$", "description": "owner/name. An argument on the command line wins. Without both: the origin of the folder you are in." },
+    "branch": { "type": "string", "description": "The branch pull requests normally go into. Default: the repository's default branch, asked from GitHub." },
+    "timeZone": { "type": "string", "description": "Time zone for times in messages, for example Europe/Berlin. Default: the one of the computer it runs on." },
+    "mergeMethod": { "enum": ["squash", "merge", "rebase"], "description": "Default: the first of squash, merge, rebase that the repository allows." },
+    "afterMerge": { "type": "string", "description": "One sentence for the merge dialog about what happens next, for example: \"It goes to production within ten minutes.\"" },
+    "commitLink": { "enum": ["on", "off"], "description": "Whether the commit of a merge gets a last line with the address of its review page. Default: on for a shared copy. A copy on your own computer never adds it." },
+    "issueUrl": { "type": "string", "pattern": "^https?://.*\\{id\\}", "description": "Address of an issue in your tracker, with {id}. Turns ids such as ABC-12 in titles into links." },
+    "issuePattern": { "type": "string", "description": "What an issue id looks like, as a regular expression. Default: [A-Z][A-Z0-9]{1,9}-\\d+", "format": "regex" },
+    "live": {
+      "type": "object", "additionalProperties": false,
+      "description": "Where the default branch runs. Default: the newest deployment GitHub knows about that is not a preview.",
+      "properties": {
+        "name": { "type": "string", "description": "For example Staging or Production." },
+        "url": { "type": "string", "pattern": "^https?://" },
+        "workflow": { "type": "string", "pattern": "^[\\w.-]+\\.ya?ml$", "description": "File name of the GitHub Actions workflow that deploys the default branch, for example deploy.yml. Shows the deploy after a merge. Without it GitHub's deployments are used." },
+        "environment": { "type": "string", "description": "Name of the GitHub environment to follow, when there are several." }
+      }
+    },
+    "preview": {
+      "type": "object", "additionalProperties": false,
+      "description": "The running preview of a pull request. Default: found through GitHub's deployments (Vercel, Netlify, Cloudflare, Render and others report there).",
+      "properties": {
+        "url": { "type": "string", "pattern": "^https?://.*\\{n\\}", "description": "Address with {n} for the number of the pull request." },
+        "bot": { "type": "string", "description": "Login of the bot whose comment says that the preview \"is ready\", \"failed\" or is still building." }
+      }
+    },
+    "accounts": {
+      "type": "array", "description": "Test accounts for the preview, shown to people who may push. Never put a real password here.",
+      "items": { "type": "object", "additionalProperties": false, "required": ["role", "login", "password"], "properties": { "role": { "type": "string" }, "login": { "type": "string" }, "password": { "type": "string" } } }
+    },
+    "reviewer": {
+      "type": "object", "additionalProperties": false, "required": ["name"],
+      "description": "An AI review bot that writes one summary comment with \"## Verdict: …\" and \"### Blocking\". Without this key nothing about it is shown.",
+      "properties": {
+        "name": { "type": "string", "description": "What to call it on the page, for example Claude." },
+        "login": { "type": "string", "description": "Login of the app that writes the comment. Default: github-actions." },
+        "check": { "type": "string", "description": "Name of the check it runs in." },
+        "label": { "type": "string", "description": "Label that makes it review again. Without it there is no button for that." }
+      }
+    },
+    "screenshots": {
+      "type": "object", "additionalProperties": false,
+      "description": "Before/after pictures in the description are always found. This is for keeping them in a branch as well.",
+      "properties": { "branch": { "type": "string", "pattern": "^(?!(?:.*/)?\\.{1,2}(?:/|$))[\\w./-]+$", "description": "Branch with before-<screen>-<width>.png and after-<screen>-<width>.png, in a folder per issue id or linked from the description." } }
+    },
+    "reports": { "type": "object", "additionalProperties": { "type": "string", "pattern": "^https?://" }, "description": "Workflow name to the address of its report, with {run} for the id of the run." },
+    "quietBots": { "$ref": "#/definitions/words", "description": "Bots whose comments are folded." },
+    "sensitive": { "$ref": "#/definitions/patterns", "description": "Files to look at with extra care. Start one with ! to take files out." },
+    "generated": { "$ref": "#/definitions/patterns", "description": "Files nobody has to read. Start one with ! to take files out." },
+    "words": {
+      "type": "object", "additionalProperties": false,
+      "description": "Words your descriptions use, added to the English ones. Regular expressions, upper and lower case are the same. Headings have to match as a whole.",
+      "properties": {
+        "summary": { "$ref": "#/definitions/patterns", "description": "Heading: what it does." },
+        "changes": { "$ref": "#/definitions/patterns", "description": "Heading: what was changed." },
+        "risk": { "$ref": "#/definitions/patterns", "description": "Heading: what could go wrong." },
+        "breaking": { "$ref": "#/definitions/patterns", "description": "Heading: what stops working for others. Shown with the notes to read before merging." },
+        "tests": { "$ref": "#/definitions/patterns", "description": "Heading: automated tests." },
+        "screenshots": { "$ref": "#/definitions/patterns", "description": "Heading: pictures." },
+        "qa": { "$ref": "#/definitions/patterns", "description": "Heading: what was checked by hand." },
+        "release": { "$ref": "#/definitions/patterns", "description": "Heading: what to do for the release." },
+        "known": { "$ref": "#/definitions/patterns", "description": "Heading: what is known to be missing." },
+        "other": { "$ref": "#/definitions/patterns", "description": "Heading: nothing to read before merging, such as a checklist." },
+        "notYet": { "$ref": "#/definitions/patterns", "description": "Phrases that mean: do not merge this yet." },
+        "mergeAfter": { "$ref": "#/definitions/patterns", "description": "Phrases that stand before the #number of a pull request that has to go first." },
+        "decisions": { "$ref": "#/definitions/patterns", "description": "Label in front of the files where the decision is." },
+        "mechanical": { "$ref": "#/definitions/patterns", "description": "Label in front of the files that only follow." },
+        "before": { "$ref": "#/definitions/patterns", "description": "How the old picture is called." },
+        "after": { "$ref": "#/definitions/patterns", "description": "How the new picture is called." }
+      }
+    }
+  },
+  "definitions": {
+    "words": { "type": "array", "items": { "type": "string" } },
+    "patterns": { "type": "array", "items": { "type": "string", "format": "regex" } }
+  }
+}

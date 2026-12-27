@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pull-desk: a self-hosted review page for GitHub pull requests</title>
+<meta name="description" content="Review GitHub pull requests on one page: before/after screenshots, a queue that says what is ready for you, code in reading order, and merges of exactly the commit you saw. Open source, runs on your computer.">
+<link rel="canonical" href="https://ziebamikolaj.github.io/pull-desk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="pull-desk">
+<meta property="og:title" content="Review GitHub pull requests on one page">
+<meta property="og:description" content="Before/after screenshots, a queue that says what is ready for you, code in reading order, and merges of exactly the commit you saw. Open source, runs on your computer.">
+<meta property="og:url" content="https://ziebamikolaj.github.io/pull-desk/">
+<meta property="og:image" content="https://ziebamikolaj.github.io/pull-desk/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="pull-desk: review GitHub pull requests on one page. Below it a page before and after a change, divided by a blue line.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"pull-desk","description":"pull-desk is an open source, self-hosted review page for GitHub pull requests. It puts before/after screenshots side by side, says which pull requests are ready for you and why, shows the code in reading order, points at what broke in a failed check, and merges only the commit you saw.","url":"https://ziebamikolaj.github.io/pull-desk/","image":"https://ziebamikolaj.github.io/pull-desk/img/og.png","applicationCategory":"DeveloperApplication","softwareRequirements":"Node.js 22 or newer","license":"https://github.com/ziebamikolaj/pull-desk/blob/main/LICENSE","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"pull-desk contributors","url":"https://github.com/ziebamikolaj/pull-desk"}}</script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site"><a class="brand" href="./"><img src="icon.svg" width="24" height="24" alt="">pull-desk</a><a href="docs/">Docs</a><a href="compare/">Compare</a><a class="extra" href="docs/faq/">Questions</a><a class="away" href="https://github.com/ziebamikolaj/pull-desk">GitHub</a></header>
+<main id="main">
+<div class="top">
+<h1>Review GitHub pull requests on one page</h1>
+<div class="words">
+<div>
+<p class="lead">pull-desk is an open source, self-hosted review page for GitHub pull requests. It puts before/after screenshots side by side, says which pull requests are ready for you and why, shows the code in reading order, points at what broke in a failed check, and merges only the commit you saw.</p>
+<p class="second">It works with any language, runs on your computer with your GitHub login, and is not an AI reviewer: it helps a person review, including the pull requests that coding agents write.</p>
+</div>
+<dl class="run">
+<div><dt><code>npx github:ziebamikolaj/pull-desk --demo</code></dt><dd>Made-up pull requests. No account, no network.</dd></div>
+<div><dt><code>npx github:ziebamikolaj/pull-desk owner/repo</code></dt><dd>Any repository on github.com you can read. Nothing to add to it.</dd></div>
+<div><dt><code>npx github:ziebamikolaj/pull-desk owner/repo --dry</code></dt><dd>The same, but nothing you do is sent.</dd></div>
+</dl>
+</div>
+</div>
+<div class="stage"><!-- picture: wipe now --><picture><source media="(max-width:600px) and (prefers-color-scheme:dark)" srcset="img/wipe-phone-dark.webp" width="780" height="1520"><source media="(max-width:600px)" srcset="img/wipe-phone.webp" width="780" height="1520"><source media="(prefers-color-scheme:dark)" srcset="img/wipe-dark.webp" width="2560" height="1600"><img src="img/wipe.webp" width="2560" height="1600" alt="The Screens part of a pull request in pull-desk. A blue line divides a recipe page: the old version on the left, the new one with a progress bar and boxes to tick on the right. Above it stands: 2 changes, the rest moved 116 px down." fetchpriority="high"></picture><!-- /picture --></div>
+<div class="asks">
+<section class="ask">
+<div><h2>What changed, and what only moved?</h2>
+<p>One new line pushes the page down, and a plain comparison calls everything below it changed. pull-desk lines the pictures up again and marks what is left.</p>
+<p>The screenshots come from the description, where you or your agent put them.</p>
+<p><a href="guides/moved-or-changed/">How it tells them apart</a><br><a href="guides/before-after-screenshots/">How to make the screenshots</a></p></div>
+<div class="pair">
+<figure><figcaption><b>Compared at the same place</b>34% of the pixels differ</figcaption><!-- picture: pair-naive --><picture><img src="img/pair-naive.webp" width="1440" height="1191" alt="The recipe page with every pixel red that differs from the old picture at the same place. Almost everything below the title is red." loading="lazy"></picture><!-- /picture --></figure>
+<figure><figcaption><b>In pull-desk</b>2 changes, the rest moved 116 px down</figcaption><!-- picture: differences --><picture><source media="(prefers-color-scheme:dark)" srcset="img/differences-dark.webp" width="1978" height="1636"><img src="img/differences.webp" width="1978" height="1636" alt="The same page in pull-desk. Two blue frames mark the new progress bar and the ingredients with boxes. Everything else is pale." loading="lazy"></picture><!-- /picture --></figure>
+</div>
+</section>
+<section class="ask">
+<div><h2>Which one needs me?</h2>
+<p>Three groups: Ready for you, Stuck, Waiting. Each pull request says why it is where it is: a check that failed, a comment that waits for your answer, a risk its author named.</p>
+<p>When agents open ten a day, most of them are not your turn.</p>
+<p><a href="guides/review-agent-pull-requests/">Reviewing pull requests by agents</a></p></div>
+<div><!-- picture: queue --><picture><source media="(max-width:600px) and (prefers-color-scheme:dark)" srcset="img/queue-phone-dark.webp" width="780" height="1280"><source media="(max-width:600px)" srcset="img/queue-phone.webp" width="780" height="1280"><source media="(prefers-color-scheme:dark)" srcset="img/queue-dark.webp" width="2560" height="2020"><img src="img/queue.webp" width="2560" height="2020" alt="The list of pull requests in pull-desk. Next to each title stands the reason: medium risk, merge after another one, a comment that waits for an answer. At the end of a row is a small before/after picture." loading="lazy"></picture><!-- /picture --></div>
+</section>
+<section class="ask">
+<div><h2>Where do I start reading?</h2>
+<p>At the files where the author says the decision is. Then the rest of the code, then mechanical changes, tests and generated files.</p>
+<p>Code that only moved is grey and says where it came from, so there is less to read. When you come back, “Since your last visit” shows what is new.</p></div>
+<div><!-- picture: code --><picture><source media="(max-width:600px) and (prefers-color-scheme:dark)" srcset="img/code-phone-dark.webp" width="780" height="1440"><source media="(max-width:600px)" srcset="img/code-phone.webp" width="780" height="1440"><source media="(prefers-color-scheme:dark)" srcset="img/code-dark.webp" width="2560" height="1300"><img src="img/code.webp" width="2560" height="1300" alt="The Code part. Two functions in a new file have a grey background and say: moved from format.ts:3, moved from shopping-total.ts:5." loading="lazy"></picture><!-- /picture --></div>
+</section>
+<section class="ask">
+<div><h2>What broke?</h2>
+<p>A failed check opens at the file, the line and the message. The log is one click further, cut down to the part that failed.</p>
+<p>It knows the output of ESLint, Prettier, TypeScript, Vitest and Playwright. For other tools it shows the lines that look like errors.</p></div>
+<div><!-- picture: checks --><picture><source media="(max-width:600px) and (prefers-color-scheme:dark)" srcset="img/checks-phone-dark.webp" width="780" height="920"><source media="(max-width:600px)" srcset="img/checks-phone.webp" width="780" height="920"><source media="(prefers-color-scheme:dark)" srcset="img/checks-dark.webp" width="2048" height="658"><img src="img/checks.webp" width="2048" height="658" alt="A failed check called Types and lint, opened. It names search-index.ts:9 with a type error and rank.ts:6 with a lint error." loading="lazy"></picture><!-- /picture --></div>
+</section>
+<section class="ask">
+<div><h2>Is it still what I read?</h2>
+<p>Approve and Merge send exactly the commit on your screen. If somebody pushes while you decide, both lock until you have looked at the new commits.</p>
+<p><a href="guides/merge-the-commit-you-reviewed/">Do the same without pull-desk</a></p></div>
+<div><!-- picture: pushed --><picture><source media="(prefers-color-scheme:dark)" srcset="img/pushed-dark.webp" width="1248" height="818"><img src="img/pushed.webp" width="1248" height="818" alt="The merge dialog. It says: Something was pushed while you were deciding. Merge is off, and a button says Show the new commits." loading="lazy"></picture><!-- /picture --></div>
+</section>
+</div>
+<div class="plain">
+<section><h2>What it does not do</h2>
+<ul><li>Find bugs for you. There is no AI in it.</li><li>Take screenshots. It shows the ones in the pull request.</li><li>Stacked pull requests or merge queues.</li><li>Several repositories in one list. One running copy, one repository.</li><li>GitHub Enterprise Server, GitLab or Bitbucket.</li></ul>
+<p>It is young: version 0.1, tested on Linux with Chromium.</p>
+<p><a href="compare/">When another tool fits better</a></p></section>
+<section><h2>What it does with your login</h2>
+<ul><li>It talks to GitHub and to nobody else. No telemetry.</li><li>It can do what your token can do, and does only what you click.</li><li>It keeps a cache of pictures on your computer. Everything else stays on GitHub, notes you haven’t sent in your browser.</li><li>Merges are real. With <code>--dry</code> nothing is sent.</li></ul>
+<p><a href="docs/safety/">Everything it sends and stores</a></p></section>
+<section><h2>Questions</h2>
+<h3>Which languages does it work with?</h3><p>Any. It reads the diff, the description and the checks, not the language.</p>
+<h3>What do I need?</h3><p>Node.js 22 or newer, and a login with <code>gh auth login</code> or <code>GITHUB_TOKEN</code>. The demo needs no login.</p>
+<h3>Can my team share one?</h3><p>Yes, <a href="docs/self-host/">on a server</a>, where everybody signs in with their own GitHub account.</p>
+<p><a href="docs/faq/">All questions</a></p></section>
+</div>
+</main>
+<footer class="site"><p>pull-desk, open source under the MIT license</p><a href="docs/">Docs</a><a href="https://github.com/ziebamikolaj/pull-desk/issues">Issues</a><a href="docs/safety/">Safety</a><a href="llms.txt">llms.txt</a><a href="fonts/LICENSE.txt">Font licenses</a></footer>
+</body>
+</html>

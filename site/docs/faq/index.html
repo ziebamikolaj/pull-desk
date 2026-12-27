@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Questions about pull-desk</title>
+<meta name="description" content="Which languages does it work with, does it use AI, does it send code anywhere, where do the screenshots come from, does it work with GitHub Enterprise or GitLab. Short answers.">
+<link rel="canonical" href="https://ziebamikolaj.github.io/pull-desk/docs/faq/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="pull-desk">
+<meta property="og:title" content="Questions about pull-desk">
+<meta property="og:description" content="Which languages does it work with, does it use AI, does it send code anywhere, where do the screenshots come from, does it work with GitHub Enterprise or GitLab. Short answers.">
+<meta property="og:url" content="https://ziebamikolaj.github.io/pull-desk/docs/faq/">
+<meta property="og:image" content="https://ziebamikolaj.github.io/pull-desk/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="pull-desk: review GitHub pull requests on one page. Below it a page before and after a change, divided by a blue line.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","url":"https://ziebamikolaj.github.io/pull-desk/docs/faq/","dateModified":"2026-12-27","@type":"FAQPage","name":"Questions","mainEntity":[{"@type":"Question","name":"Which languages does it work with?","acceptedAnswer":{"@type":"Answer","text":"Any. It reads the diff, the description and the checks of a pull request, not the language."}},{"@type":"Question","name":"Does it use AI?","acceptedAnswer":{"@type":"Answer","text":"No. It helps a person review, also the pull requests that coding agents write. It doesn't read the code for you and needs no model or key. If you have a review bot, it can show what the bot found."}},{"@type":"Question","name":"Do I have to install anything in my repository?","acceptedAnswer":{"@type":"Answer","text":"No. No app, no workflow, no file. npx github:ziebamikolaj/pull-desk owner/repo works on any repository on github.com that you can read."}},{"@type":"Question","name":"Does it send my code anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. It talks to GitHub and to nobody else, with your own login. There is no telemetry. Here is everything it sends and stores."}},{"@type":"Question","name":"How is it different from GitHub's own page?","acceptedAnswer":{"@type":"Answer","text":"It compares before/after screenshots and says what only moved, sorts files so that the decision comes first, shows the broken part of a failed log, and says for each pull request why it is or isn't ready for you. GitHub's page has much that this one doesn't: settings, labels, assignees, projects, every event in the timeline. You can switch at any time, because everything is stored on GitHub. Longer comparison."}},{"@type":"Question","name":"Where do the screenshots come from?","acceptedAnswer":{"@type":"Answer","text":"From the description of the pull request. pull-desk doesn't take them. A person can paste them, or a script or an agent can make them."}},{"@type":"Question","name":"Does it work without screenshots and special headings?","acceptedAnswer":{"@type":"Answer","text":"Yes. Parts without content are left out. The list, code, comments, checks and merging work on any pull request."}},{"@type":"Question","name":"Does it work with GitHub Enterprise or GitLab?","acceptedAnswer":{"@type":"Answer","text":"No. It works with repositories on github.com. GitHub Enterprise Server, GitLab and Bitbucket are not supported."}},{"@type":"Question","name":"Can it show several repositories in one list?","acceptedAnswer":{"@type":"Answer","text":"No. One running copy shows one repository. Start a second one with another --port."}},{"@type":"Question","name":"Can I merge by accident?","acceptedAnswer":{"@type":"Answer","text":"Every merge asks once more and lists what is still open. It merges only the commit you saw. With --dry nothing is sent at all."}},{"@type":"Question","name":"Does it support stacked pull requests and merge queues?","acceptedAnswer":{"@type":"Answer","text":"No. A pull request that goes into another branch is marked as such, and that's all. For stacks, other tools are better. Merge queues are not handled."}},{"@type":"Question","name":"Can I use it on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every part works at 390 px width. On your own computer it listens only there, so for the phone you need a shared copy."}},{"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"Nothing. It is open source under the MIT license, and there is no paid version."}},{"@type":"Question","name":"How finished is it?","acceptedAnswer":{"@type":"Answer","text":"It is young: version 0.1. It was developed and tested on Linux with Chromium. Firefox, Safari, macOS and Windows have not been tried yet. Reports are welcome in the issues."}}]}</script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site"><a class="brand" href="../../"><img src="../../icon.svg" width="24" height="24" alt="">pull-desk</a><a href="../../docs/">Docs</a><a href="../../compare/">Compare</a><a class="extra" href="../../docs/faq/">Questions</a><a class="away" href="https://github.com/ziebamikolaj/pull-desk">GitHub</a></header>
+<div class="columns">
+<nav class="list" aria-label="All pages"><h2>Start</h2><ul><li><a href="../../docs/">Get started</a></li><li><a href="../../docs/faq/" aria-current="page">Questions</a></li></ul><h2>For your team</h2><ul><li><a href="../../docs/self-host/">One copy for a team</a></li><li><a href="../../docs/link-on-every-pull-request/">A link on every pull request</a></li><li><a href="../../docs/safety/">What it sends and stores</a></li></ul><h2>Guides</h2><ul><li><a href="../../guides/before-after-screenshots/">Before/after screenshots</a></li><li><a href="../../guides/moved-or-changed/">Moved or changed</a></li><li><a href="../../guides/review-agent-pull-requests/">Pull requests by agents</a></li><li><a href="../../guides/merge-the-commit-you-reviewed/">Merge what you reviewed</a></li></ul><h2>Reference</h2><ul><li><a href="../../docs/configuration/">Configuration</a></li><li><a href="../../docs/api/">Local API</a></li></ul><h2>Alternatives</h2><ul><li><a href="../../compare/">Tools compared</a></li></ul></nav>
+<main id="main">
+<details class="list"><summary>All pages</summary><h2>Start</h2><ul><li><a href="../../docs/">Get started</a></li><li><a href="../../docs/faq/" aria-current="page">Questions</a></li></ul><h2>For your team</h2><ul><li><a href="../../docs/self-host/">One copy for a team</a></li><li><a href="../../docs/link-on-every-pull-request/">A link on every pull request</a></li><li><a href="../../docs/safety/">What it sends and stores</a></li></ul><h2>Guides</h2><ul><li><a href="../../guides/before-after-screenshots/">Before/after screenshots</a></li><li><a href="../../guides/moved-or-changed/">Moved or changed</a></li><li><a href="../../guides/review-agent-pull-requests/">Pull requests by agents</a></li><li><a href="../../guides/merge-the-commit-you-reviewed/">Merge what you reviewed</a></li></ul><h2>Reference</h2><ul><li><a href="../../docs/configuration/">Configuration</a></li><li><a href="../../docs/api/">Local API</a></li></ul><h2>Alternatives</h2><ul><li><a href="../../compare/">Tools compared</a></li></ul></details>
+<article>
+<h1>Questions</h1>
+<h2 id="which-languages-does-it-work-with"><a href="#which-languages-does-it-work-with">Which languages does it work with?</a></h2>
+<p>Any. It reads the diff, the description and the checks of a pull request, not the language.</p>
+<h2 id="does-it-use-ai"><a href="#does-it-use-ai">Does it use AI?</a></h2>
+<p>No. It helps a person review, also the pull requests that coding agents write. It doesn&#39;t read the code for you and needs no model or key. If you have a review bot, it can <a href="../../docs/configuration/#an-ai-review-bot">show what the bot found</a>.</p>
+<h2 id="do-i-have-to-install-anything-in-my-repository"><a href="#do-i-have-to-install-anything-in-my-repository">Do I have to install anything in my repository?</a></h2>
+<p>No. No app, no workflow, no file. <code>npx github:ziebamikolaj/pull-desk owner/repo</code> works on any repository on github.com that you can read.</p>
+<h2 id="does-it-send-my-code-anywhere"><a href="#does-it-send-my-code-anywhere">Does it send my code anywhere?</a></h2>
+<p>No. It talks to GitHub and to nobody else, with your own login. There is no telemetry. Here is <a href="../../docs/safety/">everything it sends and stores</a>.</p>
+<h2 id="how-is-it-different-from-githubs-own-page"><a href="#how-is-it-different-from-githubs-own-page">How is it different from GitHub&#39;s own page?</a></h2>
+<p>It compares before/after screenshots and says what only moved, sorts files so that the decision comes first, shows the broken part of a failed log, and says for each pull request why it is or isn&#39;t ready for you. GitHub&#39;s page has much that this one doesn&#39;t: settings, labels, assignees, projects, every event in the timeline. You can switch at any time, because everything is stored on GitHub. <a href="../../compare/">Longer comparison</a>.</p>
+<h2 id="where-do-the-screenshots-come-from"><a href="#where-do-the-screenshots-come-from">Where do the screenshots come from?</a></h2>
+<p>From the description of the pull request. pull-desk doesn&#39;t take them. A person can paste them, or <a href="../../guides/before-after-screenshots/">a script or an agent can make them</a>.</p>
+<h2 id="does-it-work-without-screenshots-and-special-headings"><a href="#does-it-work-without-screenshots-and-special-headings">Does it work without screenshots and special headings?</a></h2>
+<p>Yes. Parts without content are left out. The list, code, comments, checks and merging work on any pull request.</p>
+<h2 id="does-it-work-with-github-enterprise-or-gitlab"><a href="#does-it-work-with-github-enterprise-or-gitlab">Does it work with GitHub Enterprise or GitLab?</a></h2>
+<p>No. It works with repositories on github.com. GitHub Enterprise Server, GitLab and Bitbucket are not supported.</p>
+<h2 id="can-it-show-several-repositories-in-one-list"><a href="#can-it-show-several-repositories-in-one-list">Can it show several repositories in one list?</a></h2>
+<p>No. One running copy shows one repository. Start a second one with another <code class="whole">--port</code>.</p>
+<h2 id="can-i-merge-by-accident"><a href="#can-i-merge-by-accident">Can I merge by accident?</a></h2>
+<p>Every merge asks once more and lists what is still open. It merges only the commit you saw. With <code class="whole">--dry</code> nothing is sent at all.</p>
+<h2 id="does-it-support-stacked-pull-requests-and-merge-queues"><a href="#does-it-support-stacked-pull-requests-and-merge-queues">Does it support stacked pull requests and merge queues?</a></h2>
+<p>No. A pull request that goes into another branch is marked as such, and that&#39;s all. For stacks, <a href="../../compare/#when-something-else-fits-better">other tools are better</a>. Merge queues are not handled.</p>
+<h2 id="can-i-use-it-on-a-phone"><a href="#can-i-use-it-on-a-phone">Can I use it on a phone?</a></h2>
+<p>Yes. Every part works at 390 px width. On your own computer it listens only there, so for the phone you need <a href="../../docs/self-host/">a shared copy</a>.</p>
+<h2 id="what-does-it-cost"><a href="#what-does-it-cost">What does it cost?</a></h2>
+<p>Nothing. It is open source under the MIT license, and there is no paid version.</p>
+<h2 id="how-finished-is-it"><a href="#how-finished-is-it">How finished is it?</a></h2>
+<p>It is young: version 0.1. It was developed and tested on Linux with Chromium. Firefox, Safari, macOS and Windows have not been tried yet. Reports are welcome in the <a href="https://github.com/ziebamikolaj/pull-desk/issues">issues</a>.</p>
+</article>
+<div class="after"><p>Read next: <a href="../../docs/">Get started</a>, <a href="../../compare/">Tools compared</a></p>
+<p>Updated <time datetime="2026-12-27">27 December 2026</time>. <a href="https://github.com/ziebamikolaj/pull-desk/blob/main/docs/faq.md">This page on GitHub</a></p></div>
+</main>
+</div>
+<footer class="site"><p>pull-desk, open source under the MIT license</p><a href="../../docs/">Docs</a><a href="https://github.com/ziebamikolaj/pull-desk/issues">Issues</a><a href="../../docs/safety/">Safety</a><a href="../../llms.txt">llms.txt</a><a href="../../fonts/LICENSE.txt">Font licenses</a></footer>
+</body>
+</html>

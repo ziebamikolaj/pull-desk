@@ -1,0 +1,1080 @@
+# pull-desk, all pages
+
+pull-desk is an open source, self-hosted review page for GitHub pull requests. It puts before/after screenshots side by side, says which pull requests are ready for you and why, shows the code in reading order, points at what broke in a failed check, and merges only the commit you saw. It works with any language, runs on your computer with your GitHub login, and is not an AI reviewer: it helps a person review, including the pull requests that coding agents write.
+
+---
+
+Source: https://ziebamikolaj.github.io/pull-desk/docs/
+Updated: 2026-12-25
+
+# Get started
+
+Run this and open the address it prints. The demo has made-up pull requests, so you can click anything, also Merge.
+
+```sh
+npx github:ziebamikolaj/pull-desk --demo
+```
+
+Then your own repository:
+
+```sh
+npx github:ziebamikolaj/pull-desk owner/repo
+```
+
+pull-desk is an open source, self-hosted review page for GitHub pull requests. It puts before/after screenshots side by side, says which pull requests are ready for you and why, shows the code in reading order, points at what broke in a failed check, and merges only the commit you saw. It works with any language.
+
+## What you need
+
+- [Node.js](https://nodejs.org) 22 or newer.
+- A GitHub login on this computer: either the [GitHub CLI](https://cli.github.com) after `gh auth login`, or a token in `GITHUB_TOKEN`. The demo needs neither.
+
+There is nothing to add to the repository and no setup file to write.
+
+## Ways to start it
+
+| Command | What opens |
+| --- | --- |
+| `npx github:ziebamikolaj/pull-desk` | The repository of the folder you are in, when its `origin` is on GitHub |
+| `npx github:ziebamikolaj/pull-desk owner/repo` | Any repository on github.com you can read |
+| `npx github:ziebamikolaj/pull-desk https://github.com/owner/repo/pull/123` | That repository, with the address of this pull request |
+| `npx github:ziebamikolaj/pull-desk --demo` | Made-up data, no account, no network |
+| `npx github:ziebamikolaj/pull-desk owner/repo --dry` | Real pull requests, but nothing you do is sent |
+
+**In a clone you don't trust**, for example after `gh pr checkout` of a stranger's pull request, start it from another folder: `npx github:ziebamikolaj/pull-desk owner/repo`. Inside the clone, `npx` runs `node_modules/.bin/pull-desk` and follows the `.npmrc` of that folder, if they are there, before pull-desk itself starts. Or install it once with `npm install -g pull-desk` and type `pull-desk` without `npx`.
+
+It listens on `http://localhost:8804`, on this computer only. `--port 8805` picks another port, for example to open a second repository next to the first. `--open` opens the browser as well.
+
+## Is it real when I click?
+
+Yes. It acts as you: approvals, comments and merges go to GitHub at once. Use `--dry` while you get to know it. The page then says that it is a dry run, and `http://localhost:8804/api/recorded` lists what would have been sent.
+
+## What you see
+
+**The list** has three groups, oldest first:
+
+- **Ready for you**: you can decide these now. A line next to each says what to know first: a risk the author named, a comment that waits for your answer, an approval that is missing.
+- **Stuck**: something broke or is still open, and nobody has pushed for two hours.
+- **Waiting**: drafts, running checks, or somebody else's turn.
+
+It shows the newest 50 open pull requests and says so when there are more.
+
+**A pull request** has up to six parts. A part without content is not shown.
+
+| Part | What is in it |
+| --- | --- |
+| Overview | What the change does, whether something is in the way, what the author wants read first |
+| Screens | [Before/after screenshots](https://ziebamikolaj.github.io/pull-desk/guides/before-after-screenshots/) from the description: wipe, side by side, flip, or only the differences |
+| Try it | The running preview, and what the author checked by hand |
+| Code | Files in reading order, moved code marked, notes that stay in your browser until you send the review |
+| Comments | Every thread, and whether it is your turn |
+| Checks | What failed, with the lines of the log that say why |
+
+Press `?` for the keyboard shortcuts.
+
+## If it does not start
+
+| It says | Do this |
+| --- | --- |
+| Which repository? | You are not in a clone from GitHub. Name one: `npx github:ziebamikolaj/pull-desk owner/repo` |
+| Found no login | Run `gh auth login`, or set `GITHUB_TOKEN` |
+| Your account can't open it | Check the name and the account with `gh auth status`. For an organization with single sign-on, authorize the token there first |
+| Port 8804 is already in use | Another copy is running. Add `--port 8805` |
+
+## Next
+
+- [Make your agents write descriptions it can read](https://ziebamikolaj.github.io/pull-desk/guides/review-agent-pull-requests/)
+- [Change what it assumes](https://ziebamikolaj.github.io/pull-desk/docs/configuration/), if you need to
+- [What it sends and stores](https://ziebamikolaj.github.io/pull-desk/docs/safety/)
+
+---
+
+Source: https://ziebamikolaj.github.io/pull-desk/docs/faq/
+Updated: 2026-12-27
+
+# Questions
+
+## Which languages does it work with?
+
+Any. It reads the diff, the description and the checks of a pull request, not the language.
+
+## Does it use AI?
+
+No. It helps a person review, also the pull requests that coding agents write. It doesn't read the code for you and needs no model or key. If you have a review bot, it can [show what the bot found](https://ziebamikolaj.github.io/pull-desk/docs/configuration/#an-ai-review-bot).
+
+## Do I have to install anything in my repository?
+
+No. No app, no workflow, no file. `npx github:ziebamikolaj/pull-desk owner/repo` works on any repository on github.com that you can read.
+
+## Does it send my code anywhere?
+
+No. It talks to GitHub and to nobody else, with your own login. There is no telemetry. Here is [everything it sends and stores](https://ziebamikolaj.github.io/pull-desk/docs/safety/).
+
+## How is it different from GitHub's own page?
+
+It compares before/after screenshots and says what only moved, sorts files so that the decision comes first, shows the broken part of a failed log, and says for each pull request why it is or isn't ready for you. GitHub's page has much that this one doesn't: settings, labels, assignees, projects, every event in the timeline. You can switch at any time, because everything is stored on GitHub. [Longer comparison](https://ziebamikolaj.github.io/pull-desk/compare/).
+
+## Where do the screenshots come from?
+
+From the description of the pull request. pull-desk doesn't take them. A person can paste them, or [a script or an agent can make them](https://ziebamikolaj.github.io/pull-desk/guides/before-after-screenshots/).
+
+## Does it work without screenshots and special headings?
+
+Yes. Parts without content are left out. The list, code, comments, checks and merging work on any pull request.
+
+## Does it work with GitHub Enterprise or GitLab?
+
+No. It works with repositories on github.com. GitHub Enterprise Server, GitLab and Bitbucket are not supported.
+
+## Can it show several repositories in one list?
+
+No. One running copy shows one repository. Start a second one with another `--port`.
+
+## Can I merge by accident?
+
+Every merge asks once more and lists what is still open. It merges only the commit you saw. With `--dry` nothing is sent at all.
+
+## Does it support stacked pull requests and merge queues?
+
+No. A pull request that goes into another branch is marked as such, and that's all. For stacks, [other tools are better](https://ziebamikolaj.github.io/pull-desk/compare/#when-something-else-fits-better). Merge queues are not handled.
+
+## Can I use it on a phone?
+
+Yes. Every part works at 390 px width. On your own computer it listens only there, so for the phone you need [a shared copy](https://ziebamikolaj.github.io/pull-desk/docs/self-host/).
+
+## What does it cost?
+
+Nothing. It is open source under the MIT license, and there is no paid version.
+
+## How finished is it?
+
+It is young: version 0.1. It was developed and tested on Linux with Chromium. Firefox, Safari, macOS and Windows have not been tried yet. Reports are welcome in the [issues](https://github.com/ziebamikolaj/pull-desk/issues).
+
+---
+
+Source: https://ziebamikolaj.github.io/pull-desk/docs/self-host/
+Updated: 2026-12-27
+
+# One pull-desk for a team
+
+Run it on a server behind https, with a GitHub OAuth app for the sign-in. Everybody then acts as themselves, with their own rights, and the server keeps no logins. One running copy serves one repository.
+
+If everybody is happy to run `npx github:ziebamikolaj/pull-desk` on their own computer, you don't need any of this.
+
+## 1. Make the OAuth app
+
+On GitHub: Settings of the organization (or your own), Developer settings, OAuth Apps, New OAuth App.
+
+| Field | Value |
+| --- | --- |
+| Homepage URL | `https://review.example.com` |
+| Authorization callback URL | `https://review.example.com/login/done` |
+
+Keep the client id and make a client secret. If your organization restricts OAuth apps, an owner has to approve it.
+
+## 2. Start it
+
+These settings are needed, whichever way you start it:
+
+```
+PULL_DESK_REPO=acme/shop
+PULL_DESK_URL=https://review.example.com
+PULL_DESK_OAUTH_ID=<client id>
+PULL_DESK_OAUTH_SECRET=<client secret>
+PULL_DESK_KEY=<random characters, see below>
+```
+
+`PULL_DESK_KEY` encrypts the sign-in cookies and needs at least 32 characters. `openssl rand -hex 32` makes one. `PULL_DESK_OAUTH_ID` is what turns the sign-in on. Without an https address, the secret and the key it refuses to start.
+
+### With Docker
+
+Put the settings into a file named `.env` next to [compose.yaml](https://github.com/ziebamikolaj/pull-desk/blob/main/compose.yaml):
+
+```sh
+git clone https://github.com/ziebamikolaj/pull-desk.git
+cd pull-desk
+# write .env, then
+docker compose up -d --build
+```
+
+It listens on `127.0.0.1:8804`, runs without root and can write only to its cache.
+
+### Without Docker
+
+You need Node.js 22 or newer. Put the settings into a file that only root can read, for example `/etc/pull-desk.env`, and add the line `BIND=127.0.0.1`. Then install it into a folder and start it with these settings:
+
+```sh
+mkdir -p /opt/pull-desk && cd /opt/pull-desk
+npm install github:ziebamikolaj/pull-desk
+set -a; . /etc/pull-desk.env; set +a
+npx github:ziebamikolaj/pull-desk
+```
+
+As a systemd service:
+
+```
+[Unit]
+Description=pull-desk
+After=network-online.target
+
+[Service]
+DynamicUser=yes
+CacheDirectory=pull-desk
+Environment=PULL_DESK_CACHE=/var/cache/pull-desk
+EnvironmentFile=/etc/pull-desk.env
+WorkingDirectory=/opt/pull-desk
+ExecStart=/usr/bin/node node_modules/pull-desk/bin/pull-desk.mjs
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+```
+
+A `pull-desk.config.json` in the working directory is read as usual.
+
+## The commit links back
+
+A merge through a shared copy adds one last line to the text GitHub would write anyway: `Review: https://review.example.com/214`. So every commit leads to its screenshots and its discussion. To turn it off, set `"commitLink": "off"` in the [settings](https://ziebamikolaj.github.io/pull-desk/docs/configuration/). For commits without the line, open `/commit/<id>` with the first 7 letters or more.
+
+## 3. Put a proxy in front
+
+The proxy does https and has to pass the `Host` header on. Every other host name is refused with "Wrong address."
+
+Caddy passes it on by itself:
+
+```
+review.example.com {
+  reverse_proxy 127.0.0.1:8804
+}
+```
+
+nginx needs a line for it:
+
+```nginx
+location / {
+  proxy_pass http://127.0.0.1:8804;
+  proxy_set_header Host $host;
+}
+```
+
+`GET /health` answers `{"ok":true}` under any host name, for your monitoring. Without `BIND=127.0.0.1` it listens on every network interface, which you need only when the proxy runs on another machine.
+
+## Who gets in
+
+Everybody who can read the repository on GitHub with their account. That is asked again every minute, so somebody who leaves the organization is out soon after. For a public repository that means anybody with a GitHub account, each with only their own rights.
+
+The OAuth app asks for the scope `repo`. GitHub has no smaller one that can review and merge in private repositories with an OAuth app. The token travels in an encrypted cookie that only this server can open. It is not written to the disk.
+
+## What the server keeps
+
+- Pictures from pull requests, in `PULL_DESK_CACHE`, for up to 30 days after somebody last looked at them.
+- One line in the log for each action: time, login, what, which pull request. No texts.
+
+Changing `PULL_DESK_KEY` signs everybody out. [All about safety](https://ziebamikolaj.github.io/pull-desk/docs/safety/).
+
+## Update
+
+With Docker: `git pull`, then `docker compose up -d --build`. Without: `npm install github:ziebamikolaj/pull-desk` in the folder, then restart the service. Notes people have not sent yet are in their browsers and stay.
+
+---
+
+Source: https://ziebamikolaj.github.io/pull-desk/docs/link-on-every-pull-request/
+Updated: 2026-12-25
+
+# A link on every pull request
+
+Copy the workflow below to `.github/workflows/pull-desk-link.yml` on your default branch and change `PULL_DESK_URL`. From then on every new pull request starts with "Open in pull-desk". It needs [a shared pull-desk](https://ziebamikolaj.github.io/pull-desk/docs/self-host/), because the link has to work for everybody.
+
+**For the pull requests that are already open:** on GitHub open Actions, Review link, and press "Run workflow" once.
+
+When somebody, or an agent, rewrites the description and the link gets lost, the workflow puts it back. pull-desk knows the line by its marker `<!-- pull-desk -->` and doesn't show it on its own page.
+
+## The workflow
+
+```yaml
+# Puts a link to your hosted pull-desk on top of every pull request description, and puts it back when somebody,
+# or an agent, rewrites the description. Copy it to .github/workflows/pull-desk-link.yml on the default branch
+# and change the address. For the pull requests that are open already: Actions, Review link, Run workflow.
+name: Review link
+
+on:
+  # "_target" so that it may also edit pull requests from forks. That is safe here: nothing of the pull request
+  # is checked out or run, and its text never becomes part of the script.
+  pull_request_target:
+    types: [opened, edited, reopened]
+  workflow_dispatch:
+  # What other workflows open or edit with GITHUB_TOKEN starts nothing here. If yours do that, look at all of them now and then:
+  # schedule: [{ cron: '17 */3 * * *' }]
+
+permissions:
+  pull-requests: write
+
+# one at a time for each pull request
+concurrency:
+  group: review-link-${{ github.event.pull_request.number || 'all' }}
+
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PULL_DESK_URL: https://review.example.com
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.pull_request.number }}
+    steps:
+      - shell: bash
+        run: |
+          link () {
+            # The text is read now, not taken from the event: it may have changed since.
+            local was now
+            was=$(gh api "repos/$GH_REPO/pulls/$1" --jq '.body // ""' | tr -d '\r') || return 1
+            # pull-desk leaves out the line with this marker. It has to be HTML: GitHub reads no Markdown on a line that starts with a comment.
+            now=$(printf '<!-- pull-desk --><a href="%s/%s">Open in pull-desk</a>\n\n' "${PULL_DESK_URL%/}" "$1"
+              sed '/^<!-- pull-desk -->/d' <<< "$was" | sed '/[^[:space:]]/,$!d')
+            if [ "$now" = "$was" ]; then return; fi
+            if [ "${#now}" -gt 65536 ]; then echo "::warning::#$1 has no room left for the link"; return; fi
+            # An edit made with this token starts no workflow, so this can't go round in circles.
+            printf '%s' "$now" | gh api -X PATCH "repos/$GH_REPO/pulls/$1" -F body=@- --silent || return 1
+            echo "#$1 has the link"
+          }
+          if [ -n "$NUMBER" ]; then link "$NUMBER"; exit; fi
+          for n in $(gh api --paginate "repos/$GH_REPO/pulls?state=open&per_page=100" --jq '.[].number'); do
+            link "$n" || echo "::warning::#$n was left as it is"
+            sleep 1
+          done
+```
+
+## Is `pull_request_target` safe here?
+
+Yes, as it is. That event may edit pull requests from forks, which is why it is needed. It becomes dangerous when a workflow runs code from the pull request. This one checks nothing out, and the description never becomes part of the script. Keep it that way when you change it.
+
+## Without a server
+
+Everybody who runs `npx github:ziebamikolaj/pull-desk` on the default port can use `http://localhost:8804/123`. That is a good bookmark, but not a link for a description that others read.
+
+---
+
+Source: https://ziebamikolaj.github.io/pull-desk/docs/safety/
+Updated: 2026-12-25
+
+# What it sends and stores
+
+It talks only to GitHub, with your own login, and only does what you click. There is no account, no telemetry and no server of ours. It can do on GitHub what your token allows, so treat a running copy like an open terminal with `gh`.
+
+## What it can do on GitHub
+
+These are all the writes there are. Each one follows a click.
+
+- Send a review: comment, approve or request changes, with notes on lines
+- Comment and answer. Edit and delete comments, but only those you wrote on this page
+- Resolve a thread or open it again, mark a file as viewed
+- Merge, bring a branch up to date, open a pull request that undoes a merge
+- Run failed jobs again, put the label on that asks your review bot
+- Close and open again, turn into a draft and back
+
+It never pushes commits of its own and never merges by itself. They all go through one place, `act` in [`src/pr.mjs`](https://github.com/ziebamikolaj/pull-desk/blob/main/src/pr.mjs), so you can check this list.
+
+With `--dry` none of them leaves your computer.
+
+## The rules for a merge and an approval
+
+- They send the commit that was on the screen. If something was pushed since, both are locked until you have opened the new commits. [Why this matters](https://ziebamikolaj.github.io/pull-desk/guides/merge-the-commit-you-reviewed/)
+- GitHub is asked for the current commit right before, and gets the commit along with the merge, so it refuses as well.
+- When GitHub doesn't answer, the page says that it doesn't know, looks again, and keeps Merge locked until it does.
+- Everything still open is listed in the merge dialog: failed checks, open comments, the author's notes, boxes that are not ticked.
+- Your rights and the rules of the branch stay what they are on GitHub. pull-desk can't get around them.
+
+## Protection against other pages and other people's text
+
+- On your computer it listens on `127.0.0.1` only, and answers only under its own name.
+- A write needs the origin of the page and a header that other sites can't send.
+- It says which account the page was opened as. After a sign-in as somebody else, the write is refused.
+- Descriptions and comments are other people's text. They go through [DOMPurify](https://github.com/cure53/DOMPurify), and the page allows no scripts from elsewhere.
+- Pictures in texts are fetched only from GitHub's own addresses. Your token goes to GitHub and nowhere else.
+- Another website can't read from it either: its requests are refused.
+- The page can't be put into a frame.
+- Settings in a clone may come from the branch you review. What they hide is said at the start and above the files. [More about that](https://ziebamikolaj.github.io/pull-desk/docs/configuration/#settings-in-a-clone)
+
+What it does not protect against: whoever can open `localhost:8804` on your computer acts as you, also a program or another account on it. Stop the server when you share the computer.
+
+It can't protect the start itself: `npx` in a clone you don't trust may run code of that clone. [Start it from another folder there](https://ziebamikolaj.github.io/pull-desk/docs/#ways-to-start-it).
+
+## What is kept, and where
+
+| What | Where | How long |
+| --- | --- | --- |
+| Pictures from pull requests | `~/.cache/pull-desk` on the computer it runs on | 30 days after the last look. Delete it any time |
+| Notes you have not sent, last visits, settings of the page | Your browser | Until you send or delete them |
+| Your token, on your own computer | In memory | Until you stop it |
+| Your token, on a [shared page](https://ziebamikolaj.github.io/pull-desk/docs/self-host/) | An encrypted cookie in your browser | 30 days, or until you sign out |
+
+Everything else, code too, is read from GitHub again and kept in memory for a short time.
+
+Texts you send from here end with an invisible marker, `<!-- written-in-pull-desk -->`. It lets the page tell your words from those of an agent that uses your account. It is a hint and no proof: the agent could write it too.
+
+## What it is made of
+
+The npm package has no dependencies. Three libraries are included as files: [highlight.js](https://highlightjs.org), [marked](https://marked.js.org) and DOMPurify, plus two fonts. There is no build step, so the code you install is the code in the repository.
+
+To try it with less trust: `npx github:ziebamikolaj/pull-desk --demo` needs no login, and `--dry` sends nothing.
+
+## Found a problem?
+
+Please report it in private, as described in [SECURITY.md](https://github.com/ziebamikolaj/pull-desk/blob/main/SECURITY.md).
+
+---
+
+Source: https://ziebamikolaj.github.io/pull-desk/guides/before-after-screenshots/
+Updated: 2026-12-25
+
+# Before and after screenshots in a GitHub pull request
+
+Put a table with the columns "Before" and "After" into the description, one row per screen. GitHub shows the pictures next to each other, and it needs no tool.
+
+```md
+## Screenshots
+
+| Screen | Before | After |
+| --- | --- | --- |
+| Cart 1440 | <img width="420" alt="cart before" src="https://github.com/user-attachments/assets/…"> | <img width="420" alt="cart after" src="https://github.com/user-attachments/assets/…"> |
+| Cart 390 | <img width="200" alt="cart before" src="https://github.com/user-attachments/assets/…"> | <img width="200" alt="cart after" src="https://github.com/user-attachments/assets/…"> |
+```
+
+You get the addresses by pasting a picture into the description box on GitHub. Doing it by hand is fine for one screen. For more, let a script do it.
+
+## What makes a pair useful
+
+Both pictures have to show the same thing, so that every difference comes from the change.
+
+- **Same size.** One width for desktop and one for phone, for example 1440 and 390, and the whole page instead of what fits the window.
+- **Same data.** The same account and the same content. A list with other entries looks like a change everywhere.
+- **Same moment.** Fix the clock and turn animations off, or dates and spinners differ in every picture.
+- **The state that changed.** If the change is about an error message, the picture shows the error message.
+- **"Before" from the target branch**, not from your memory: take it before you start, or from a second copy of the repository.
+
+A new screen has no before. Leave the cell empty or write "–".
+
+## Take the pairs with Playwright
+
+Save this as `pr-shots.mjs` and change the list of screens. It takes each screen at both widths.
+
+```js
+// node pr-shots.mjs before http://localhost:3000   with the target branch running
+// node pr-shots.mjs after  http://localhost:3000   with your branch running
+import { chromium } from 'playwright'
+
+const SCREENS = { cart: '/cart', 'empty-cart': '/cart?items=0' }
+const WIDTHS = [1440, 390]
+
+const [side, base] = process.argv.slice(2)
+if (!['before', 'after'].includes(side) || !base) throw new Error('Usage: node pr-shots.mjs before|after <address>')
+const browser = await chromium.launch()
+for (const width of WIDTHS) {
+  const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce', locale: 'en-US', timezoneId: 'UTC' })
+  await page.clock.setFixedTime('2026-01-15T10:00:00Z')
+  for (const [name, path] of Object.entries(SCREENS)) {
+    await page.goto(new URL(path, base).href)
+    await page.waitForLoadState('networkidle')
+    await page.evaluate(() => document.fonts.ready)
+    await page.screenshot({ path: `shots/${side}-${name}-${width}.png`, fullPage: true, animations: 'disabled' })
+  }
+  await page.close()
+}
+await browser.close()
+```
+
+It needs `npm install --save-dev playwright` and, once, `npx playwright install chromium`. If your page keeps a connection open, replace the wait for `networkidle` with a wait for something on the page.
+
+## Where a script or an agent keeps the pictures
+
+Pasting needs a person in a browser. A script can put the pictures on a branch of their own and link them from the description. The branch has no history in common with your code and never gets merged.
+
+This takes the files from `shots/`, puts them on the branch `pr-assets` in a folder named after your branch, and prints the table:
+
+```sh
+#!/bin/sh
+# sh pr-shots.sh
+set -e
+repo=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
+folder=$(git branch --show-current | tr / -)
+dir=$(mktemp -d)
+trap 'git worktree remove --force "$dir"; git branch --quiet -D pr-assets 2>/dev/null || true' EXIT
+if git fetch --quiet origin pr-assets 2>/dev/null
+then git worktree add --quiet --detach "$dir" FETCH_HEAD
+else git worktree add --quiet --orphan -b pr-assets "$dir"
+fi
+mkdir -p "$dir/$folder"
+cp shots/*.png "$dir/$folder/"
+git -C "$dir" add .
+git -C "$dir" diff --cached --quiet || git -C "$dir" commit --quiet -m "Screenshots for $folder"
+git -C "$dir" push --quiet origin HEAD:refs/heads/pr-assets
+
+link="https://github.com/$repo/blob/pr-assets/$folder"
+echo "| Screen | Before | After |"
+echo "| --- | --- | --- |"
+for after in shots/after-*.png; do
+  name=$(basename "$after" .png | cut -d- -f2-)
+  before="–"
+  [ -f "shots/before-$name.png" ] && before="![before $name]($link/before-$name.png?raw=true)"
+  echo "| $name | $before | ![after $name]($link/after-$name.png?raw=true) |"
+done
+```
+
+It needs Git 2.42 or newer and the GitHub CLI. In a public repository the pictures are public, so don't photograph real customer data.
+
+GitHub also has [pull request artifacts](https://github.com/orgs/community/discussions/214960), in public preview since 7 December 2026: HTML or Markdown pages attached to a commit, with their own tab. pull-desk does not read those yet.
+
+## What pull-desk makes of them
+
+![The Screens part of pull-desk. Two changes are marked with a blue frame, everything that only moved is pale. A line above says: 2 changes, the rest moved 116 px down.](https://ziebamikolaj.github.io/pull-desk/img/screens.webp)
+
+It finds the pairs in the description and compares them: wipe, side by side, flip, or only the differences. It steps through the changes and [keeps content that only moved apart from content that changed](https://ziebamikolaj.github.io/pull-desk/guides/moved-or-changed/). Nothing has to be set up for that.
+
+A pair is recognized by any of these:
+
+- a table with the columns Before and After, Old and New, or Current and Proposed
+- a table with a row "Before" and a row "After"
+- the words "Before" and "After" above the pictures
+- names or alt texts such as `cart-before-1440.png` and `cart-after-1440.png`
+
+Two pictures without any of this are never called a pair. Pictures are shown only from GitHub's own addresses: pasted ones, and files in a repository.
+
+If you keep pictures on a branch, `"screenshots": { "branch": "pr-assets" }` in the [configuration](https://ziebamikolaj.github.io/pull-desk/docs/configuration/) also finds files named `before-<screen>-<width>.png` in a folder named after the issue id in the title.
+
+Try it with made-up pull requests: `npx github:ziebamikolaj/pull-desk --demo`, then open "Tick off ingredients while you cook" and Screens.
+
+---
+
+Source: https://ziebamikolaj.github.io/pull-desk/guides/moved-or-changed/
+Updated: 2026-12-25
+
+# Tell moved content from real changes in a screenshot diff
+
+A pixel comparison looks at the same place in both pictures. When something new appears near the top, everything below it stands somewhere else, so all of it counts as changed. The way out is to find out how far the content moved, line both pictures up by that distance, and compare again.
+
+## The same pair, both ways
+
+This is a recipe page. The change adds a progress bar and boxes to tick.
+
+Compared at the same place, 34% of the pixels differ, spread over 946 of 1,191 rows. The two things that changed are in there somewhere:
+
+![The recipe page with every pixel marked red that differs from the old picture at the same place. Almost everything below the title is red.](https://ziebamikolaj.github.io/pull-desk/img/pair-naive.webp)
+
+After lining up what moved, two changes are left, and one sentence for the rest: it moved 116 px down.
+
+![The same page in pull-desk. Two blue frames mark the new progress bar and the ingredients with boxes. Everything else is pale.](https://ziebamikolaj.github.io/pull-desk/img/differences.webp)
+
+Both pictures come from the [demo](https://ziebamikolaj.github.io/pull-desk/docs/): `npx github:ziebamikolaj/pull-desk --demo`, pull request 214.
+
+## How it works
+
+pull-desk does this in your browser, without a model and without sending the pictures anywhere:
+
+1. It marks every pixel that differs at the same place.
+2. In the marked areas it takes small patches with some texture, 16 by 6 pixels, and looks for exactly the same patch in the old picture. Each hit votes for a distance.
+3. A distance with enough votes is a move. It is followed from patch to patch as far as it explains what is there.
+4. A move counts only when the thing also left its old place. If it is still there, the second one is a copy, and a copy is new.
+5. What no move explains is a change. Neighboring pieces become one, sorted from top to bottom.
+
+A small part that went its own way, such as a button that changed sides, is still listed as a change. A page that made room is not.
+
+## When it does not work
+
+- **Text that wraps differently.** A narrower column breaks lines elsewhere. The words are the same, the picture is not, so it counts as changed.
+- **Resized content.** Something 5% larger matches nowhere.
+- **Lossy pictures.** JPEG changes pixels everywhere. Use PNG.
+- **Plain areas.** An empty white card fits on any other. Without an edge or text there is no proof that it moved.
+- **Very large pairs.** Above 50 million pixels together, or when it takes longer than six seconds, only the comparison at the same place is shown.
+- **Other data in the two pictures.** No tool can know that a new entry in a list is not part of the change. [Take both with the same data](https://ziebamikolaj.github.io/pull-desk/guides/before-after-screenshots/).
+
+## Other ways to get rid of the noise
+
+- **Test tools** let you ignore regions or allow a threshold. That suits a test that has to pass or fail. A threshold also hides small real changes, so it is a poor fit for a person who wants to see them.
+- [Applitools](https://applitools.com/docs/autonomous/content/topics/vertical-shifts.htm) has the same idea as an option in its visual tests: when a paragraph grows, it reports the paragraph and not what was pushed down below it.
+- **Cropping** to the component that changed avoids the question. Storybook and similar tools do that well, but then nobody sees what the change did to the rest of the page.
+- **Swipe and onion skin** on GitHub [work for image files in the diff](https://docs.github.com/en/repositories/working-with-files/using-files/working-with-non-code-files). They lay one picture over the other as it is.
+
+---
+
+Source: https://ziebamikolaj.github.io/pull-desk/guides/review-agent-pull-requests/
+Updated: 2026-12-25
+
+# How to review pull requests written by coding agents
+
+Make the agent hand over what a reviewer needs, in the same form every time: what changed, where the decision is, before/after pictures, the risk, and what it did not check. Then review in that order and leave the mechanical part for last.
+
+This works on GitHub's own page too. The block below is written so that people can read it and [pull-desk](https://ziebamikolaj.github.io/pull-desk/docs/) can lay it out.
+
+## Put this into AGENTS.md or CLAUDE.md
+
+```md
+## Pull requests
+
+Write the description for a person who has five minutes and was not in this conversation. Use these headings and leave out the ones that don't apply.
+
+- `## Before merging`: only if the reviewer has to know or do something first. Start with that, in one bold sentence. If another pull request has to go first, write "Merge after #123".
+- `## Summary`: what is different for the people who use it, and why. Two or three sentences, no file names.
+- `## Changes`: a line that starts with "Where the decision is:" and names the one to three files where a choice was made, most important first, with the choice in a few words. Then a line that starts with "Mechanical:" with the files that only follow from it.
+- `## Screenshots`: for every changed screen a table with the columns Screen, Before, After. Same width, same data, same state in both. Take "before" from the target branch before you start.
+- `## Risk`: "Merge danger: low", "medium" or "high", then what could go wrong and how to undo it. Then a list with boxes, ticked where it applies: Who may see what, Database migration, Payments, Deleting data.
+- `## Test plan`: what you tried by hand, as ticked boxes. Leave a box open for what you could not try. Never tick something you did not do.
+- `## Release`: what somebody has to do after the merge, as open boxes.
+
+Keep one purpose per pull request. When you move code, move it unchanged and change it in another commit.
+When you answer a review comment, answer in its thread and say which commit fixes it.
+```
+
+Claude Code reads `CLAUDE.md`, and Codex, Cursor and Copilot read `AGENTS.md`. If you use both, write it once and point the other file to it.
+
+## What comes out
+
+```md
+## Before merging
+
+**Links that people already sent around stop working once.** The old links have no secret that can be taken back.
+
+## Summary
+
+Whoever once had the link could open the list even after sharing was turned off. Now every link has its own secret, and turning sharing off throws it away.
+
+## Changes
+
+- Where the decision is: `share-link.ts` (a secret per link, not per list), then `permissions.ts`.
+- Mechanical: `share-dialog.tsx`.
+
+## Screenshots
+
+| Screen | Before | After |
+| --- | --- | --- |
+| Share dialog 1440 | ![before](https://github.com/acme/lists/blob/pr-assets/share/before-share-1440.png?raw=true) | ![after](https://github.com/acme/lists/blob/pr-assets/share/after-share-1440.png?raw=true) |
+
+## Risk
+
+Merge danger: medium. The migration drops a column, so a revert needs the backup.
+
+- [x] Who may see what
+- [x] Database migration
+- [ ] Payments
+
+## Test plan
+
+- [x] Turn sharing off, open the old link in a private window
+- [ ] On a phone
+
+## Release
+
+- [ ] Tell people that they have to share again
+```
+
+## A good order
+
+1. **Pick what needs you.** Failed checks, conflicts and drafts are the author's turn. Oldest first among the rest.
+2. **Read the notes and the summary.** If you disagree with what it does, stop here. The code doesn't matter yet.
+3. **Look at the screens.** It is the fastest way to notice that something else changed as well.
+4. **Read the files with the decision.** Much of the code follows from one choice. That choice is what you are asked about.
+5. **Skim the mechanical part and the moved code.** Look for what does not fit the pattern.
+6. **Check the open boxes.** What was not tried is where you should try.
+7. **[Merge the commit you read](https://ziebamikolaj.github.io/pull-desk/guides/merge-the-commit-you-reviewed/).** An agent may push while you review.
+
+If a description names nothing that was not checked, ask: "What did you not check?" is a good first comment.
+
+## What pull-desk does with it
+
+![The list of pull requests in pull-desk. Under a title stands the author's most important note, next to it the risks, and small before/after pictures at the end of each row.](https://ziebamikolaj.github.io/pull-desk/img/queue.webp)
+
+| In the description | On the page |
+| --- | --- |
+| Before merging | First sentence in the list, whole text before the merge |
+| "Merge after #123" | A warning until #123 is merged |
+| Where the decision is, Mechanical | The order of the files: Start here, Code, Mechanical, Tests |
+| Screenshots | [Screens](https://ziebamikolaj.github.io/pull-desk/guides/before-after-screenshots/), compared for you |
+| Merge danger, ticked boxes | Risks next to the title |
+| Open boxes in Release | Said again in the merge dialog |
+
+None of it is required. Without it you get the plain description, the files sorted by size with tests and generated files last, and everything GitHub knows about checks and comments.
+
+pull-desk does not read the code for you and runs no AI. The words and the ticks are the author's: a claim, not a proof.
+
+---
+
+Source: https://ziebamikolaj.github.io/pull-desk/guides/merge-the-commit-you-reviewed/
+Updated: 2026-12-25
+
+# Merge only the commit you reviewed on GitHub
+
+Send the commit you looked at along with the merge. GitHub then refuses when the branch has moved on:
+
+```sh
+gh pr merge 123 --squash --match-head-commit <full commit id>
+```
+
+Without that option the merge takes whatever is on the branch at that moment, also a commit that was pushed a second ago. With coding agents that happens often: they answer a comment by pushing while you still read.
+
+## With the API
+
+The [merge endpoint](https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request) has a parameter for it: `sha`, the "SHA that pull request head must match to allow merge". If it doesn't match, the answer is 409 and nothing is merged.
+
+```sh
+gh api -X PUT repos/OWNER/REPO/pulls/123/merge -f merge_method=squash -f sha=<full commit id>
+```
+
+Take the commit from where you read the code, not from a fresh request just before the merge. A fresh request only tells you what is there now, and that is the thing you haven't seen.
+
+```sh
+# before you start reading, not after
+gh pr view 123 --json headRefOid --jq .headRefOid
+```
+
+## For the whole team: branch rules
+
+Two settings under the branch protection or rulesets of the repository, both explained in [GitHub's documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches):
+
+- **Dismiss stale pull request approvals when new commits are pushed.** An approval ends when a push changes the diff. Good default. Every small push then needs a new approval.
+- **Require approval of the most recent reviewable push.** Somebody other than the person who pushed last has to approve. This stops a person from approving, pushing and merging on their own.
+
+These rules protect approvals. They don't help when no approval is required, for example when you merge the pull requests of your own agents. There only the commit in the merge itself helps.
+
+An approval names a commit as well: the [review endpoint](https://docs.github.com/en/rest/pulls/reviews#create-a-review-for-a-pull-request) takes a `commit_id`.
+
+## In pull-desk
+
+The page keeps the commit it showed you. Approve and Merge send that one. When something is pushed, both are locked until you have opened the new commits:
+
+![The merge dialog of pull-desk. It says: Something was pushed while you were deciding. The button Merge is off, another one says Show the new commits.](https://ziebamikolaj.github.io/pull-desk/img/pushed.webp)
+
+It asks GitHub for the current commit before it sends anything, and sends `sha` with the merge for the moment in between. Code then has "Since your last visit" with only what is new. The rule can't be turned off. [More about what it sends](https://ziebamikolaj.github.io/pull-desk/docs/safety/).
+
+---
+
+Source: https://ziebamikolaj.github.io/pull-desk/docs/configuration/
+Updated: 2026-12-27
+
+# Configuration
+
+You don't need any. pull-desk asks GitHub for the default branch, the merge method, previews and deploys. Write a `pull-desk.config.json` only to add what it can't find out.
+
+It is read from the folder you start in. `--config <file>` or `PULL_DESK_CONFIG` names another one. Every key is optional. A key it doesn't know stops it with a message, so a typo can't go unnoticed.
+
+```json
+{
+  "$schema": "https://unpkg.com/pull-desk/config.schema.json",
+  "repo": "acme/shop",
+  "issueUrl": "https://tracker.example.com/issue/{id}",
+  "afterMerge": "It goes to staging within ten minutes."
+}
+```
+
+With `$schema` your editor completes the keys and marks mistakes. An example with every group is in [pull-desk.config.example.json](https://github.com/ziebamikolaj/pull-desk/blob/main/pull-desk.config.example.json).
+
+## What people set most
+
+### Links to your issue tracker
+
+```json
+{ "issueUrl": "https://tracker.example.com/issue/{id}" }
+```
+
+Ids such as `ABC-12` in titles become links. If yours look different, describe them in `issuePattern`.
+
+### A preview it did not find
+
+Vercel, Netlify, Cloudflare, Render and others report their deployments to GitHub, and those show up by themselves. If yours doesn't, give the address with `{n}` for the number of the pull request:
+
+```json
+{ "preview": { "url": "https://pr{n}.preview.example.com" } }
+```
+
+### An AI review bot
+
+If a bot writes one summary comment per pull request, pull-desk can say whether it found something and whether it has seen the last push:
+
+```json
+{ "reviewer": { "name": "Claude", "login": "github-actions", "check": "Claude review", "label": "claude-review" } }
+```
+
+The comment has to contain `## Verdict: …` and `### Blocking`. A verdict that begins with "No blocking issues" or "Ready" counts as fine. `label` adds a button that makes the bot review again. pull-desk runs no AI itself.
+
+### Files to watch, files to skip
+
+```json
+{ "sensitive": ["^src/checkout/", "!\\.test\\.ts$"], "generated": ["^src/api/client/"] }
+```
+
+These are regular expressions on the path. They add to the built-in ones: workflows, migrations, authentication, payments and infrastructure count as sensitive, lock files and build output as generated. A pattern that starts with `!` takes files out.
+
+### Descriptions in another language
+
+The headings it looks for are English. Add yours under `words`, here in German:
+
+```json
+{ "words": { "summary": ["zusammenfassung"], "risk": ["risiken"], "notYet": ["noch nicht mergen"], "before": ["vorher"], "after": ["nachher"] } }
+```
+
+## Settings in a clone
+
+The file in a clone is the one of the branch that is checked out. After `gh pr checkout 12` it is what the author of #12 wrote, and it may fold files, take the "sensitive" mark off or name another repository. So pull-desk prints which file it uses and what that hides, and says above the files when one of them is concerned. For a stranger's pull request, start it from another folder with `npx github:ziebamikolaj/pull-desk owner/repo`, or name your own file with `--config`.
+
+## Every key
+
+| Key | Kind | What it does |
+| --- | --- | --- |
+| `repo` | text | owner/name. An argument on the command line wins. Without both: the origin of the folder you are in. |
+| `branch` | text | The branch pull requests normally go into. Default: the repository's default branch, asked from GitHub. |
+| `timeZone` | text | Time zone for times in messages, for example Europe/Berlin. Default: the one of the computer it runs on. |
+| `mergeMethod` | `squash`, `merge`, `rebase` | Default: the first of squash, merge, rebase that the repository allows. |
+| `afterMerge` | text | One sentence for the merge dialog about what happens next, for example: "It goes to production within ten minutes." |
+| `commitLink` | `on`, `off` | Whether the commit of a merge gets a last line with the address of its review page. Default: on for a shared copy. A copy on your own computer never adds it. |
+| `issueUrl` | text | Address of an issue in your tracker, with `{id}`. Turns ids such as ABC-12 in titles into links. |
+| `issuePattern` | text | What an issue id looks like, as a regular expression. Default: `[A-Z][A-Z0-9]{1,9}-\d+` |
+| `live` | group | Where the default branch runs. Default: the newest deployment GitHub knows about that is not a preview. |
+| `live.name` | text | For example Staging or Production. |
+| `live.url` | text | Address of what runs there. |
+| `live.workflow` | text | File name of the GitHub Actions workflow that deploys the default branch, for example deploy.yml. Shows the deploy after a merge. Without it GitHub's deployments are used. |
+| `live.environment` | text | Name of the GitHub environment to follow, when there are several. |
+| `preview` | group | The running preview of a pull request. Default: found through GitHub's deployments (Vercel, Netlify, Cloudflare, Render and others report there). |
+| `preview.url` | text | Address with `{n}` for the number of the pull request. |
+| `preview.bot` | text | Login of the bot whose comment says that the preview "is ready", "failed" or is still building. |
+| `accounts` | list | Test accounts for the preview, shown to people who may push. Never put a real password here. |
+| `accounts[].role` | text | What this account can do. |
+| `accounts[].login` | text | Its login. |
+| `accounts[].password` | text | Its password. |
+| `reviewer` | group | An AI review bot that writes one summary comment with "## Verdict: …" and "### Blocking". Without this key nothing about it is shown. |
+| `reviewer.name` | text | What to call it on the page, for example Claude. |
+| `reviewer.login` | text | Login of the app that writes the comment. Default: github-actions. |
+| `reviewer.check` | text | Name of the check it runs in. |
+| `reviewer.label` | text | Label that makes it review again. Without it there is no button for that. |
+| `screenshots` | group | Before/after pictures in the description are always found. This is for keeping them in a branch as well. |
+| `screenshots.branch` | text | Branch with `before-<screen>-<width>.png` and `after-<screen>-<width>.png`, in a folder per issue id or linked from the description. |
+| `reports` | group | Workflow name to the address of its report, with `{run}` for the id of the run. |
+| `quietBots` | list of names | Bots whose comments are folded. |
+| `sensitive` | list of patterns | Files to look at with extra care. Start one with ! to take files out. |
+| `generated` | list of patterns | Files nobody has to read. Start one with ! to take files out. |
+| `words` | group | Words your descriptions use, added to the English ones. Regular expressions, upper and lower case are the same. Headings have to match as a whole. |
+| `words.summary` | list of patterns | Heading: what it does. |
+| `words.changes` | list of patterns | Heading: what was changed. |
+| `words.risk` | list of patterns | Heading: what could go wrong. |
+| `words.breaking` | list of patterns | Heading: what stops working for others. Shown with the notes to read before merging. |
+| `words.tests` | list of patterns | Heading: automated tests. |
+| `words.screenshots` | list of patterns | Heading: pictures. |
+| `words.qa` | list of patterns | Heading: what was checked by hand. |
+| `words.release` | list of patterns | Heading: what to do for the release. |
+| `words.known` | list of patterns | Heading: what is known to be missing. |
+| `words.other` | list of patterns | Heading: nothing to read before merging, such as a checklist. |
+| `words.notYet` | list of patterns | Phrases that mean: do not merge this yet. |
+| `words.mergeAfter` | list of patterns | Phrases that stand before the #number of a pull request that has to go first. |
+| `words.decisions` | list of patterns | Label in front of the files where the decision is. |
+| `words.mechanical` | list of patterns | Label in front of the files that only follow. |
+| `words.before` | list of patterns | How the old picture is called. |
+| `words.after` | list of patterns | How the new picture is called. |
+
+## Environment variables
+
+| Name | What it does |
+| --- | --- |
+| `GITHUB_TOKEN`, `GH_TOKEN` | The login to use. Without one: your `gh` login |
+| `PORT` | Same as `--port`. Default 8804 |
+| `PULL_DESK_REPO` | Same as the argument `owner/repo` |
+| `PULL_DESK_CONFIG` | Same as `--config` |
+| `PULL_DESK_DRY` | `1` is the same as `--dry` |
+| `PULL_DESK_TZ` | Same as `timeZone` in the file, and wins over it |
+| `PULL_DESK_CACHE` | Folder for pictures. Default `~/.cache/pull-desk` |
+| `PULL_DESK_URL`, `PULL_DESK_KEY`, `PULL_DESK_OAUTH_ID`, `PULL_DESK_OAUTH_SECRET`, `BIND` | Only for [a shared page with GitHub sign-in](https://ziebamikolaj.github.io/pull-desk/docs/self-host/) |
+
+---
+
+Source: https://ziebamikolaj.github.io/pull-desk/docs/api/
+Updated: 2026-12-27
+
+# The API behind the page
+
+The page gets everything from the server under `/api`, as JSON. You need this when you change the page, or when a script of yours wants the queue: who has to do what, and why, is worked out on the server.
+
+```sh
+npx github:ziebamikolaj/pull-desk acme/shop &
+curl -s localhost:8804/api/prs | jq -r '.open[] | select(.group == "you") | "#\(.n) \(.title.text)"'
+```
+
+It is not a public interface with promises. Until version 1.0 a field can change with any minor version, and the [changelog](https://github.com/ziebamikolaj/pull-desk/blob/main/CHANGELOG.md) says so.
+
+**What is not there is absent.** The page shows a part only when there is something in it. So a feature without data or configuration is `null` or an empty list, never half there.
+
+Times are ISO dates in UTC. `md` is Markdown as somebody wrote it: other people's text, so clean it before you show it as HTML.
+
+## Reading
+
+| Address | What it is |
+| --- | --- |
+| `GET /api/me` | Who asks, and what this copy is set up for |
+| `GET /api/prs` | The queue |
+| `GET /api/pr/N` | One pull request |
+| `GET /api/pr/N/files?head=SHA` | Its files, in reading order |
+| `GET /api/pr/N/lines?path=PATH` | One of its files in full, as a list of lines |
+| `GET /api/pr/N/since?sha=SHA` | What changed after that commit. `&to=SHA` ends it earlier |
+| `GET /api/pr/N/log?job=ID` | What broke in a failed job |
+| `GET /api/pr/N/deploy` | The deploy after the merge |
+| `GET /api/recorded` | Only with `--dry`: everything that would have been sent |
+| `GET /img/SHA.png`, `/attach/ID`, `/pic?u=URL` | Pictures from GitHub, for the reader's eyes only |
+| `GET /health` | `{ "ok": true }`, without a login and under any host name |
+
+`/api/prs` and `/api/pr/N` keep an answer for a few seconds. With `?fresh=1` they ask GitHub again. With `?quick=1` they may give the last known answer at once, marked with `stale: true`.
+
+### GET /api/me
+
+```js
+{
+  login, avatar,
+  push,                   // may this account merge, label and edit here
+  repo: 'acme/shop',
+  branch: 'main',         // the default branch, asked from GitHub
+  mergeMethod: 'squash',  // or 'merge', 'rebase'
+  settings: 'pull-desk.config.json' | null,   // the file with the settings, when there is one
+  issueUrl: 'https://…/{id}' | null,
+  live: { name: 'Production', url } | null,   // where the default branch runs
+  deploys: true,          // whether GET /api/pr/N/deploy has something to say
+  afterMerge: 'One sentence.' | null,
+  accounts: [{ role, login, password }],      // for the preview, only for people who may push
+  reviewer: { name, login, check, ask } | null, // an AI review bot. ask: it can be asked again
+  commitLink: true,       // a merge writes the address of this page into the commit
+  dry, hosted, demo
+}
+```
+
+### GET /api/prs
+
+`{ repo, total, open, done }`. `open` holds the newest 50 open pull requests, the oldest of them first. `total` is how many there are on GitHub. `done` is what was merged lately.
+
+A row has, among others:
+
+| Field | |
+| --- | --- |
+| `n`, `title`, `by`, `created`, `head` | `title` is taken apart: `{ kind, scope, breaking, text, issues }` |
+| `group`, `why` | `you`, `stuck` or `waiting`, and one sentence that says why |
+| `state` | `{ key, say, stop }`. `key`: `ready notes waiting blocked draft merged closed`. `stop` lists all that stands in the way; `hard` means that GitHub refuses the merge too |
+| `note` | the first sentence of what the author wants to be known before merging |
+| `risk`, `approved`, `asked`, `changedSince`, `open` | `open` counts the comments on the code that are not resolved |
+| `screens`, `shot` | how many screens have pictures, and the first of them |
+
+### GET /api/commit/SHA
+
+`{ n }`: the pull request that brought the commit in. At least the first 7 letters of its id. The page at `/commit/SHA` leads there.
+
+### GET /api/pr/N
+
+The same fields, except that `screens`, `shot` and `open` are replaced by the things themselves, and `files` is a number here too. In addition:
+
+| Field | |
+| --- | --- |
+| `first`, `sections`, `plan`, `left` | the description, divided. `sections[].key`: `summary changes risk tests screenshots qa release known other`. `unknown: true`: a heading that is none of these. What breaks for others is in `first`, wherever it stood |
+| `shots` | `[{ id, name, sizes: [{ width, before, after, same }] }]`. `width` is `0` when it isn't known. `before` or `after` can be `null` |
+| `checks` | with `job` for `/log`, how long it usually takes (`usual`), and `why` when it was cancelled or timed out |
+| `verdict` | what the review bot said last. `null` without `reviewer` |
+| `threads` | comments on the code. `turn` is `you` when an answer is expected from the reader, else `agent` |
+| `talk` | the conversation and the reviews, by time |
+| `preview` | `{ state, url, at, old, log, name, others }` or `null`. `state`: `ready building failed`. `old`: built from an earlier commit |
+| `head`, `base`, `behind`, `commits`, `fork`, `mine` | `head` is what every approval and merge has to name |
+
+### Files, logs, deploys
+
+- A file is `{ path, old, status, add, del, patch, sha, pile, sensitive, set, viewed }`. `pile` says why it stands where it stands: `start code mechanical tests docs generated`. `patch` is `null` when GitHub sends none. `set` is `folded` or `unmarked` when only the settings of this copy did that, else `null`.
+- A log is `{ lines, causes, notes }`. `causes` is what broke, as `{ kind, title, path, line, text, code }`, and `lines` is the part of the log around it.
+- A deploy is `{ state, from, to, url, job, usual, name, site }`. `state`: `waiting running done failed`, or `null` when there is nothing to say.
+
+## Changing something
+
+`POST /api/pr/N/ACTION` with a JSON body. These are real: they act on GitHub as you, except with `--dry` or `--demo`.
+
+| Action | Body |
+| --- | --- |
+| `review` | `{ event, body, notes, head, asked }`. `event`: `COMMENT APPROVE REQUEST_CHANGES` |
+| `merge` | `{ head, title, base }` |
+| `comment`, `reply`, `edit`, `remove` | `{ body }`, `{ to, body }`, `{ kind, id, body }`, `{ kind, id }` |
+| `resolve`, `viewed` | `{ thread, on }`, `{ path, on }` |
+| `update`, `rerun`, `again` | `{ head }`, `{ run }`, `{}`: bring in the base branch, run failed checks again, ask the review bot again |
+| `draft`, `close`, `revert` | `{ on }`, `{ on }`, `{}`. `revert` opens a pull request and answers with its number |
+
+Only the page can send them. The request needs the header `x-pull-desk: 1` and the page's own `Origin`, so that no other website can act as you. Reading needs no header, but a request that a browser sends from another website is refused. The page also sends `x-review-login`, the account it was opened as, and a change under another account is refused.
+
+`merge`, `update`, an approval and a request for changes name the commit that was on the screen as `head`. When GitHub has a newer one, nothing is sent and the answer is `409` with the code `moved`.
+
+## Errors
+
+`{ error, code }` with a matching status. `error` is a sentence for people. `code` is for the page:
+
+| Code | |
+| --- | --- |
+| `login` | not signed in, or GitHub no longer takes the login |
+| `access` | this account may not see or do it |
+| `gone` | it isn't on GitHub |
+| `moved` | something was pushed since the page was opened. Nothing was sent |
+| `merged` | somebody merged it already |
+| `rules` | GitHub or the rules of the branch refuse it |
+| `quota` | GitHub's hourly limit is used up. `reset` says until when, if GitHub said so |
+| `who` | the page was opened as somebody else |
+| `down` | GitHub did not answer. After a change it may have arrived all the same, so look before you send it again |
+
+---
+
+Source: https://ziebamikolaj.github.io/pull-desk/compare/
+Updated: 2026-12-25
+
+# Alternatives to GitHub's pull request page, compared
+
+If you want an AI to comment on code, take CodeRabbit. For stacked pull requests, Graphite. For catching visual regressions in tests, Chromatic, Percy, Argos or reg-suit. To look at a diff before there is a pull request, difit. pull-desk is for a person who decides about many pull requests a day and wants screenshots, order and state on one page, on their own computer.
+
+We make pull-desk, so read this with that in mind. Everything about the others comes from their own pages, read on 25 December 2026. "Not stated" means that we didn't find it there, not that it is missing.
+
+## What pull-desk puts together
+
+- Before/after screenshots, with content that only moved told apart from content that changed
+- A list that says for each pull request whether it is ready for you, and why
+- Files in the order the author gives, moved code marked
+- The broken part of a failed check
+- A merge that is tied to the commit on the screen
+
+Each of these exists somewhere else too. We didn't find them together in another open source tool.
+
+## Tools for reviewing pull requests
+
+| Tool | What it is good at | Limits to know |
+| --- | --- | --- |
+| **pull-desk** | The five points above. Open source (MIT), runs on your computer, no AI | GitHub.com only, one repository per copy, no stacks, doesn't take screenshots, finds no bugs. New, version 0.1 |
+| **GitHub** | It is there already and has everything GitHub can do. [Inbox](https://blog.github.com/changelog/2026-07-09-new-pull-requests-dashboard-is-now-generally-available/) since July 2026. In preview: an [Overview page](https://github.com/orgs/community/discussions/212186) with merge readiness on top, [artifacts](https://github.com/orgs/community/discussions/214960) for screenshots and reports, [stacks](https://github.com/orgs/community/discussions/201439) | Marking moved code, or telling moved from changed content in screenshots: not stated |
+| **[Graphite](https://graphite.com)** | Stacked pull requests, inbox, merge queue, AI review | Hosted service. Self-hosting not stated |
+| **[Reviewable](https://docs.reviewable.io)** | Long, careful reviews: revisions, state per file and per discussion | Private repositories of organizations need a subscription, self-hosting a license |
+| **[CodeRabbit](https://docs.coderabbit.ai)** | AI review comments. [Triage](https://docs.coderabbit.ai/triage) sorts the pull requests of all repositories, [Explain](https://docs.coderabbit.ai/explain) puts a change into a logical order. Also GitLab, Bitbucket and Azure DevOps | Commercial, free for public repositories. Built around its AI |
+| **[Pyor](https://pyor.review)** | Dependency order, moved code marked, all pull requests in one list, AI help | Commercial, free for individuals. Self-hosting and comparing screenshots not stated |
+| **[DiffNotes](https://github.com/igorkasyanchuk/diffnotes)** | The agent attaches notes, before/after pictures and small demos, and you see them inside GitHub's diff. Open source (MIT). Also GitLab and Bitbucket | Needs a server and a browser extension. Queue and merging not stated |
+| **[pulls.review](https://github.com/antfu/pulls.review)** | Groups and summarizes a change, also local ones with `npx pulls.review`. Open source (MIT) | Calls itself heavily work in progress. Its summaries come from an AI model. Queue, screenshots and merging not stated |
+| **[difit](https://github.com/yoshiko-pg/difit)** | `npx difit` shows a local diff in the browser and turns your comments into a prompt. Also `--pr`. Open source (MIT) | A diff viewer. Checks, queue and merging not stated |
+| **[Mergeable](https://github.com/pvcnt/mergeable)** | An inbox by your own searches, over several repositories and GitHub servers. Open source (MIT) | An inbox. Reviewing and merging in it not stated |
+| **[Gerrit](https://gerrit-review.googlesource.com/Documentation/intro-gerrit-walkthrough-github.html)** | Strict review of every commit. Open source (Apache-2.0) | Replaces pull requests: you push to a Gerrit server |
+
+## Tools for screenshots
+
+These take or compare pictures in your tests and report a difference. They answer "did something change that shouldn't have?". pull-desk answers "is what changed what I want?" for the pictures in a pull request. They go well together.
+
+| Tool | What it is good at | Limits to know |
+| --- | --- | --- |
+| **[Chromatic](https://www.chromatic.com)** | Storybook, Playwright and Cypress pictures, taken in its cloud and approved by a person | Hosted service |
+| **[Percy](https://www.browserstack.com/docs/percy/overview/plans-and-billing)** | The same kind, by BrowserStack | Hosted service |
+| **[Argos](https://argos-ci.com)** | The same kind, with [open code](https://github.com/argos-ci/argos) (MIT) | We found no guide for hosting it yourself |
+| **[reg-suit](https://github.com/reg-viz/reg-suit)** | Compares pictures on the command line and comments on the pull request. Open source (MIT) | You take the pictures and set up the storage |
+
+## When something else fits better
+
+- **You want bugs found for you.** pull-desk runs no AI. Take CodeRabbit or another review bot, and let pull-desk [show its verdict](https://ziebamikolaj.github.io/pull-desk/docs/configuration/#an-ai-review-bot).
+- **You work in stacks.** Graphite, or GitHub's own stacks in preview.
+- **You need one list over many repositories.** GitHub's inbox, Mergeable, Graphite or CodeRabbit Triage.
+- **You use GitLab, Bitbucket or GitHub Enterprise Server.** pull-desk can't open them.
+- **Nobody puts screenshots into pull requests and the change is mostly backend.** You would still get the order, the list and the checks, but the strongest part would stay empty.
+- **You want something proven.** GitHub, Graphite and Reviewable have been around for years. pull-desk is at version 0.1.
+
+## Try it
+
+The demo needs no account and shows all of the above with made-up pull requests:
+
+```sh
+npx github:ziebamikolaj/pull-desk --demo
+```
+
+Something here is wrong or out of date? [Tell us](https://github.com/ziebamikolaj/pull-desk/issues) and we correct it.

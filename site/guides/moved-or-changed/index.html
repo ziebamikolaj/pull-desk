@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Screenshot diffs: tell moved content from real changes | pull-desk</title>
+<meta name="description" content="One new line pushes everything below it down, and a pixel comparison calls the whole page changed. Why that happens, how to line the pictures up again, and when it cannot work.">
+<link rel="canonical" href="https://ziebamikolaj.github.io/pull-desk/guides/moved-or-changed/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="pull-desk">
+<meta property="og:title" content="Screenshot diffs: tell moved content from real changes | pull-desk">
+<meta property="og:description" content="One new line pushes everything below it down, and a pixel comparison calls the whole page changed. Why that happens, how to line the pictures up again, and when it cannot work.">
+<meta property="og:url" content="https://ziebamikolaj.github.io/pull-desk/guides/moved-or-changed/">
+<meta property="og:image" content="https://ziebamikolaj.github.io/pull-desk/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="pull-desk: review GitHub pull requests on one page. Below it a page before and after a change, divided by a blue line.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","url":"https://ziebamikolaj.github.io/pull-desk/guides/moved-or-changed/","dateModified":"2026-12-25","@type":"TechArticle","headline":"Tell moved content from real changes in a screenshot diff","description":"One new line pushes everything below it down, and a pixel comparison calls the whole page changed. Why that happens, how to line the pictures up again, and when it cannot work.","author":{"@type":"Organization","name":"pull-desk contributors","url":"https://github.com/ziebamikolaj/pull-desk"},"about":{"@type":"SoftwareApplication","name":"pull-desk","url":"https://ziebamikolaj.github.io/pull-desk/"}}</script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site"><a class="brand" href="../../"><img src="../../icon.svg" width="24" height="24" alt="">pull-desk</a><a href="../../docs/">Docs</a><a href="../../compare/">Compare</a><a class="extra" href="../../docs/faq/">Questions</a><a class="away" href="https://github.com/ziebamikolaj/pull-desk">GitHub</a></header>
+<div class="columns">
+<nav class="list" aria-label="All pages"><h2>Start</h2><ul><li><a href="../../docs/">Get started</a></li><li><a href="../../docs/faq/">Questions</a></li></ul><h2>For your team</h2><ul><li><a href="../../docs/self-host/">One copy for a team</a></li><li><a href="../../docs/link-on-every-pull-request/">A link on every pull request</a></li><li><a href="../../docs/safety/">What it sends and stores</a></li></ul><h2>Guides</h2><ul><li><a href="../../guides/before-after-screenshots/">Before/after screenshots</a></li><li><a href="../../guides/moved-or-changed/" aria-current="page">Moved or changed</a></li><li><a href="../../guides/review-agent-pull-requests/">Pull requests by agents</a></li><li><a href="../../guides/merge-the-commit-you-reviewed/">Merge what you reviewed</a></li></ul><h2>Reference</h2><ul><li><a href="../../docs/configuration/">Configuration</a></li><li><a href="../../docs/api/">Local API</a></li></ul><h2>Alternatives</h2><ul><li><a href="../../compare/">Tools compared</a></li></ul></nav>
+<main id="main">
+<details class="list"><summary>All pages</summary><h2>Start</h2><ul><li><a href="../../docs/">Get started</a></li><li><a href="../../docs/faq/">Questions</a></li></ul><h2>For your team</h2><ul><li><a href="../../docs/self-host/">One copy for a team</a></li><li><a href="../../docs/link-on-every-pull-request/">A link on every pull request</a></li><li><a href="../../docs/safety/">What it sends and stores</a></li></ul><h2>Guides</h2><ul><li><a href="../../guides/before-after-screenshots/">Before/after screenshots</a></li><li><a href="../../guides/moved-or-changed/" aria-current="page">Moved or changed</a></li><li><a href="../../guides/review-agent-pull-requests/">Pull requests by agents</a></li><li><a href="../../guides/merge-the-commit-you-reviewed/">Merge what you reviewed</a></li></ul><h2>Reference</h2><ul><li><a href="../../docs/configuration/">Configuration</a></li><li><a href="../../docs/api/">Local API</a></li></ul><h2>Alternatives</h2><ul><li><a href="../../compare/">Tools compared</a></li></ul></details>
+<article>
+<h1>Tell moved content from real changes in a screenshot diff</h1>
+<p>A pixel comparison looks at the same place in both pictures. When something new appears near the top, everything below it stands somewhere else, so all of it counts as changed. The way out is to find out how far the content moved, line both pictures up by that distance, and compare again.</p>
+<h2 id="the-same-pair-both-ways"><a href="#the-same-pair-both-ways">The same pair, both ways</a></h2>
+<p>This is a recipe page. The change adds a progress bar and boxes to tick.</p>
+<p>Compared at the same place, 34% of the pixels differ, spread over 946 of 1,191 rows. The two things that changed are in there somewhere:</p>
+<figure><picture><img src="../../img/pair-naive.webp" width="1440" height="1191" alt="The recipe page with every pixel marked red that differs from the old picture at the same place. Almost everything below the title is red." loading="lazy"></picture></figure>
+<p>After lining up what moved, two changes are left, and one sentence for the rest: it moved 116 px down.</p>
+<figure><picture><source media="(prefers-color-scheme:dark)" srcset="../../img/differences-dark.webp" width="1978" height="1636"><img src="../../img/differences.webp" width="1978" height="1636" alt="The same page in pull-desk. Two blue frames mark the new progress bar and the ingredients with boxes. Everything else is pale." loading="lazy"></picture></figure>
+<p>Both pictures come from the <a href="../../docs/">demo</a>: <code>npx github:ziebamikolaj/pull-desk --demo</code>, pull request 214.</p>
+<h2 id="how-it-works"><a href="#how-it-works">How it works</a></h2>
+<p>pull-desk does this in your browser, without a model and without sending the pictures anywhere:</p>
+<ol>
+<li>It marks every pixel that differs at the same place.</li>
+<li>In the marked areas it takes small patches with some texture, 16 by 6 pixels, and looks for exactly the same patch in the old picture. Each hit votes for a distance.</li>
+<li>A distance with enough votes is a move. It is followed from patch to patch as far as it explains what is there.</li>
+<li>A move counts only when the thing also left its old place. If it is still there, the second one is a copy, and a copy is new.</li>
+<li>What no move explains is a change. Neighboring pieces become one, sorted from top to bottom.</li>
+</ol>
+<p>A small part that went its own way, such as a button that changed sides, is still listed as a change. A page that made room is not.</p>
+<h2 id="when-it-does-not-work"><a href="#when-it-does-not-work">When it does not work</a></h2>
+<ul>
+<li><strong>Text that wraps differently.</strong> A narrower column breaks lines elsewhere. The words are the same, the picture is not, so it counts as changed.</li>
+<li><strong>Resized content.</strong> Something 5% larger matches nowhere.</li>
+<li><strong>Lossy pictures.</strong> JPEG changes pixels everywhere. Use PNG.</li>
+<li><strong>Plain areas.</strong> An empty white card fits on any other. Without an edge or text there is no proof that it moved.</li>
+<li><strong>Very large pairs.</strong> Above 50 million pixels together, or when it takes longer than six seconds, only the comparison at the same place is shown.</li>
+<li><strong>Other data in the two pictures.</strong> No tool can know that a new entry in a list is not part of the change. <a href="../../guides/before-after-screenshots/">Take both with the same data</a>.</li>
+</ul>
+<h2 id="other-ways-to-get-rid-of-the-noise"><a href="#other-ways-to-get-rid-of-the-noise">Other ways to get rid of the noise</a></h2>
+<ul>
+<li><strong>Test tools</strong> let you ignore regions or allow a threshold. That suits a test that has to pass or fail. A threshold also hides small real changes, so it is a poor fit for a person who wants to see them.</li>
+<li><a href="https://applitools.com/docs/autonomous/content/topics/vertical-shifts.htm">Applitools</a> has the same idea as an option in its visual tests: when a paragraph grows, it reports the paragraph and not what was pushed down below it.</li>
+<li><strong>Cropping</strong> to the component that changed avoids the question. Storybook and similar tools do that well, but then nobody sees what the change did to the rest of the page.</li>
+<li><strong>Swipe and onion skin</strong> on GitHub <a href="https://docs.github.com/en/repositories/working-with-files/using-files/working-with-non-code-files">work for image files in the diff</a>. They lay one picture over the other as it is.</li>
+</ul>
+</article>
+<div class="after"><p>Read next: <a href="../../guides/before-after-screenshots/">Before/after screenshots</a>, <a href="../../docs/">Get started</a></p>
+<p>Updated <time datetime="2026-12-25">25 December 2026</time>. <a href="https://github.com/ziebamikolaj/pull-desk/blob/main/docs/moved-or-changed.md">This page on GitHub</a></p></div>
+</main>
+</div>
+<footer class="site"><p>pull-desk, open source under the MIT license</p><a href="../../docs/">Docs</a><a href="https://github.com/ziebamikolaj/pull-desk/issues">Issues</a><a href="../../docs/safety/">Safety</a><a href="../../llms.txt">llms.txt</a><a href="../../fonts/LICENSE.txt">Font licenses</a></footer>
+</body>
+</html>

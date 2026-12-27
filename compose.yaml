@@ -1,0 +1,49 @@
+# pull-desk for a team, on your own server. One copy shows one repository.
+#
+# 1. Create a GitHub OAuth app (your organization or account, settings, developer settings).
+#    Homepage: your address. Authorization callback URL: your address followed by /login/done
+# 2. Put these into a file named .env next to this one, and keep it out of git:
+#      PULL_DESK_REPO=owner/name
+#      PULL_DESK_URL=https://review.example.com
+#      PULL_DESK_OAUTH_ID=...
+#      PULL_DESK_OAUTH_SECRET=...
+#      PULL_DESK_KEY=...          32 or more random characters, for example from: openssl rand -hex 32
+# 3. docker compose up -d --build
+# 4. Point a proxy with HTTPS (Caddy, nginx, Traefik) at 127.0.0.1:8804. It has to pass the Host header on.
+services:
+  pull-desk:
+    build: .
+    image: pull-desk
+    restart: unless-stopped
+    init: true
+    ports:
+      - 127.0.0.1:8804:8804
+    environment:
+      PULL_DESK_REPO: ${PULL_DESK_REPO:?owner/name of the repository}
+      PULL_DESK_URL: ${PULL_DESK_URL:?the https address people open}
+      PULL_DESK_OAUTH_ID: ${PULL_DESK_OAUTH_ID:?client id of the OAuth app}
+      PULL_DESK_OAUTH_SECRET: ${PULL_DESK_OAUTH_SECRET:?client secret of the OAuth app}
+      # encrypts the sign-in cookies; a new one signs everybody out
+      PULL_DESK_KEY: ${PULL_DESK_KEY:?32 or more random characters}
+      # time zone for times in messages
+      PULL_DESK_TZ: ${PULL_DESK_TZ:-UTC}
+      # 1: read real pull requests, send nothing. Good for a first look.
+      PULL_DESK_DRY: ${PULL_DESK_DRY:-0}
+      # Rarely needed:
+      # PORT: 8804                 the port inside the container
+      # BIND: 0.0.0.0              the address it listens on inside the container
+      # PULL_DESK_CACHE: /cache       where pictures are kept, can be emptied at any time
+      # PULL_DESK_CONFIG: /config/pull-desk.config.json     together with the volume below
+      # PULL_DESK_GITHUB_LOGIN, PULL_DESK_GITHUB_API, PULL_DESK_GITHUB_WEB     a stand-in for GitHub, for tests
+    volumes:
+      - cache:/cache
+      # - ./pull-desk.config.json:/config/pull-desk.config.json:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+
+volumes:
+  cache:

@@ -1,0 +1,21 @@
+name: It misreads a description, a check or a log
+description: A heading, a before/after pair, an error in a log or the order of the files is not understood.
+labels: [reading]
+body:
+  - type: textarea
+    id: text
+    attributes:
+      label: The text as it is written
+      description: The part of the description, comment or log, as Markdown source. Change names if it is private. It can become a test.
+      render: markdown
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should the page make of it?
+    validations: { required: true }
+  - type: input
+    id: tool
+    attributes:
+      label: What writes it like this?
+      placeholder: A coding agent, a template, a test runner and its version

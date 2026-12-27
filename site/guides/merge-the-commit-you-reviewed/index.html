@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merge only the commit you reviewed on GitHub | pull-desk</title>
+<meta name="description" content="Someone pushes after you approved, and the merge takes a commit nobody looked at. Two branch rules against it, and how to send the commit along with gh or the GitHub API so the merge is refused.">
+<link rel="canonical" href="https://ziebamikolaj.github.io/pull-desk/guides/merge-the-commit-you-reviewed/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="pull-desk">
+<meta property="og:title" content="Merge only the commit you reviewed on GitHub | pull-desk">
+<meta property="og:description" content="Someone pushes after you approved, and the merge takes a commit nobody looked at. Two branch rules against it, and how to send the commit along with gh or the GitHub API so the merge is refused.">
+<meta property="og:url" content="https://ziebamikolaj.github.io/pull-desk/guides/merge-the-commit-you-reviewed/">
+<meta property="og:image" content="https://ziebamikolaj.github.io/pull-desk/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="pull-desk: review GitHub pull requests on one page. Below it a page before and after a change, divided by a blue line.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","url":"https://ziebamikolaj.github.io/pull-desk/guides/merge-the-commit-you-reviewed/","dateModified":"2026-12-25","@type":"TechArticle","headline":"Merge only the commit you reviewed on GitHub","description":"Someone pushes after you approved, and the merge takes a commit nobody looked at. Two branch rules against it, and how to send the commit along with gh or the GitHub API so the merge is refused.","author":{"@type":"Organization","name":"pull-desk contributors","url":"https://github.com/ziebamikolaj/pull-desk"},"about":{"@type":"SoftwareApplication","name":"pull-desk","url":"https://ziebamikolaj.github.io/pull-desk/"}}</script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site"><a class="brand" href="../../"><img src="../../icon.svg" width="24" height="24" alt="">pull-desk</a><a href="../../docs/">Docs</a><a href="../../compare/">Compare</a><a class="extra" href="../../docs/faq/">Questions</a><a class="away" href="https://github.com/ziebamikolaj/pull-desk">GitHub</a></header>
+<div class="columns">
+<nav class="list" aria-label="All pages"><h2>Start</h2><ul><li><a href="../../docs/">Get started</a></li><li><a href="../../docs/faq/">Questions</a></li></ul><h2>For your team</h2><ul><li><a href="../../docs/self-host/">One copy for a team</a></li><li><a href="../../docs/link-on-every-pull-request/">A link on every pull request</a></li><li><a href="../../docs/safety/">What it sends and stores</a></li></ul><h2>Guides</h2><ul><li><a href="../../guides/before-after-screenshots/">Before/after screenshots</a></li><li><a href="../../guides/moved-or-changed/">Moved or changed</a></li><li><a href="../../guides/review-agent-pull-requests/">Pull requests by agents</a></li><li><a href="../../guides/merge-the-commit-you-reviewed/" aria-current="page">Merge what you reviewed</a></li></ul><h2>Reference</h2><ul><li><a href="../../docs/configuration/">Configuration</a></li><li><a href="../../docs/api/">Local API</a></li></ul><h2>Alternatives</h2><ul><li><a href="../../compare/">Tools compared</a></li></ul></nav>
+<main id="main">
+<details class="list"><summary>All pages</summary><h2>Start</h2><ul><li><a href="../../docs/">Get started</a></li><li><a href="../../docs/faq/">Questions</a></li></ul><h2>For your team</h2><ul><li><a href="../../docs/self-host/">One copy for a team</a></li><li><a href="../../docs/link-on-every-pull-request/">A link on every pull request</a></li><li><a href="../../docs/safety/">What it sends and stores</a></li></ul><h2>Guides</h2><ul><li><a href="../../guides/before-after-screenshots/">Before/after screenshots</a></li><li><a href="../../guides/moved-or-changed/">Moved or changed</a></li><li><a href="../../guides/review-agent-pull-requests/">Pull requests by agents</a></li><li><a href="../../guides/merge-the-commit-you-reviewed/" aria-current="page">Merge what you reviewed</a></li></ul><h2>Reference</h2><ul><li><a href="../../docs/configuration/">Configuration</a></li><li><a href="../../docs/api/">Local API</a></li></ul><h2>Alternatives</h2><ul><li><a href="../../compare/">Tools compared</a></li></ul></details>
+<article>
+<h1>Merge only the commit you reviewed on GitHub</h1>
+<p>Send the commit you looked at along with the merge. GitHub then refuses when the branch has moved on:</p>
+<pre tabindex="0"><code>gh <span class="hljs-built_in">pr</span> merge 123 <span class="hljs-attr">--squash</span> <span class="hljs-attr">--match-head-commit</span> &lt;full commit <span class="hljs-built_in">id</span>&gt;</code></pre>
+<p>Without that option the merge takes whatever is on the branch at that moment, also a commit that was pushed a second ago. With coding agents that happens often: they answer a comment by pushing while you still read.</p>
+<h2 id="with-the-api"><a href="#with-the-api">With the API</a></h2>
+<p>The <a href="https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request">merge endpoint</a> has a parameter for it: <code class="whole">sha</code>, the &quot;SHA that pull request head must match to allow merge&quot;. If it doesn&#39;t match, the answer is 409 and nothing is merged.</p>
+<pre tabindex="0"><code>gh api <span class="hljs-attr">-X</span> PUT repos/OWNER/REPO/pulls/123/merge <span class="hljs-attr">-f</span> merge_method=squash <span class="hljs-attr">-f</span> sha=&lt;full commit <span class="hljs-built_in">id</span>&gt;</code></pre>
+<p>Take the commit from where you read the code, not from a fresh request just before the merge. A fresh request only tells you what is there now, and that is the thing you haven&#39;t seen.</p>
+<pre tabindex="0"><code><span class="hljs-comment"># before you start reading, not after</span>
+gh <span class="hljs-built_in">pr</span> view 123 <span class="hljs-attr">--json</span> headRefOid <span class="hljs-attr">--jq</span> .headRefOid</code></pre>
+<h2 id="for-the-whole-team-branch-rules"><a href="#for-the-whole-team-branch-rules">For the whole team: branch rules</a></h2>
+<p>Two settings under the branch protection or rulesets of the repository, both explained in <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">GitHub&#39;s documentation</a>:</p>
+<ul>
+<li><strong>Dismiss stale pull request approvals when new commits are pushed.</strong> An approval ends when a push changes the diff. Good default. Every small push then needs a new approval.</li>
+<li><strong>Require approval of the most recent reviewable push.</strong> Somebody other than the person who pushed last has to approve. This stops a person from approving, pushing and merging on their own.</li>
+</ul>
+<p>These rules protect approvals. They don&#39;t help when no approval is required, for example when you merge the pull requests of your own agents. There only the commit in the merge itself helps.</p>
+<p>An approval names a commit as well: the <a href="https://docs.github.com/en/rest/pulls/reviews#create-a-review-for-a-pull-request">review endpoint</a> takes a <code class="whole">commit_id</code>.</p>
+<h2 id="in-pull-desk"><a href="#in-pull-desk">In pull-desk</a></h2>
+<p>The page keeps the commit it showed you. Approve and Merge send that one. When something is pushed, both are locked until you have opened the new commits:</p>
+<figure><picture><source media="(prefers-color-scheme:dark)" srcset="../../img/pushed-dark.webp" width="1248" height="818"><img src="../../img/pushed.webp" width="1248" height="818" alt="The merge dialog of pull-desk. It says: Something was pushed while you were deciding. The button Merge is off, another one says Show the new commits." loading="lazy"></picture></figure>
+<p>It asks GitHub for the current commit before it sends anything, and sends <code class="whole">sha</code> with the merge for the moment in between. Code then has &quot;Since your last visit&quot; with only what is new. The rule can&#39;t be turned off. <a href="../../docs/safety/">More about what it sends</a>.</p>
+</article>
+<div class="after"><p>Read next: <a href="../../guides/review-agent-pull-requests/">Pull requests by agents</a>, <a href="../../docs/safety/">What it sends and stores</a></p>
+<p>Updated <time datetime="2026-12-25">25 December 2026</time>. <a href="https://github.com/ziebamikolaj/pull-desk/blob/main/docs/merge-the-commit-you-reviewed.md">This page on GitHub</a></p></div>
+</main>
+</div>
+<footer class="site"><p>pull-desk, open source under the MIT license</p><a href="../../docs/">Docs</a><a href="https://github.com/ziebamikolaj/pull-desk/issues">Issues</a><a href="../../docs/safety/">Safety</a><a href="../../llms.txt">llms.txt</a><a href="../../fonts/LICENSE.txt">Font licenses</a></footer>
+</body>
+</html>

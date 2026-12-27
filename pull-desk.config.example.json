@@ -1,0 +1,28 @@
+{
+  "$schema": "https://unpkg.com/pull-desk/config.schema.json",
+  "repo": "acme/shop",
+  "timeZone": "Europe/Berlin",
+  "issueUrl": "https://tracker.example.com/issue/{id}",
+  "afterMerge": "It goes to staging within ten minutes.",
+  "live": { "name": "Staging", "url": "https://staging.example.com", "workflow": "deploy.yml" },
+  "preview": { "url": "https://pr{n}.preview.example.com" },
+  "accounts": [{ "role": "Customer", "login": "customer@example.com", "password": "only-in-previews" }],
+  "reviewer": { "name": "Claude", "login": "github-actions", "check": "Claude review", "label": "claude-review" },
+  "screenshots": { "branch": "pr-assets" },
+  "reports": { "E2E tests": "https://reports.example.com/{run}/" },
+  "quietBots": ["shop-previews"],
+  "sensitive": ["^src/checkout/", "!\\.test\\.ts$"],
+  "generated": ["^src/api/client/"],
+  "words": {
+    "summary": ["zusammenfassung"],
+    "changes": ["änderungen"],
+    "risk": ["risiken"],
+    "breaking": ["inkompatible änderungen"],
+    "tests": ["tests"],
+    "screenshots": ["bildschirmfotos"],
+    "notYet": ["noch nicht mergen"],
+    "mergeAfter": ["erst nach"],
+    "before": ["vorher"],
+    "after": ["nachher"]
+  }
+}

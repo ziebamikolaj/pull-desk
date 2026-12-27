@@ -1,0 +1,31 @@
+{
+  "name": "pull-desk",
+  "version": "0.1.0",
+  "description": "Self-hosted review page for GitHub pull requests, with before/after screenshots, a review queue and safe merges",
+  "keywords": ["code-review", "pull-request", "pull-requests", "github", "review", "diff", "diff-viewer", "screenshot", "visual-diff", "before-after", "image-diff", "self-hosted", "cli", "coding-agents", "claude-code", "codex"],
+  "license": "MIT",
+  "author": "pull-desk contributors",
+  "homepage": "https://ziebamikolaj.github.io/pull-desk/",
+  "repository": { "type": "git", "url": "git+https://github.com/ziebamikolaj/pull-desk.git" },
+  "bugs": "https://github.com/ziebamikolaj/pull-desk/issues",
+  "type": "module",
+  "bin": { "pull-desk": "bin/pull-desk.mjs" },
+  "engines": { "node": ">=22" },
+  "files": ["bin", "src", "public", "demo", "config.schema.json", "pull-desk.config.example.json", "THIRD-PARTY-NOTICES.md"],
+  "scripts": {
+    "start": "node bin/pull-desk.mjs",
+    "demo": "node bin/pull-desk.mjs --demo",
+    "test": "node --test test/*.test.mjs",
+    "smoke": "node tools/smoke.mjs",
+    "vendor": "node tools/vendor.mjs",
+    "check": "node tools/check-private.mjs && node tools/vendor.mjs --check"
+  },
+  "devDependencies": {
+    "@fontsource-variable/instrument-sans": "^5.2.0",
+    "@fontsource-variable/jetbrains-mono": "^5.2.0",
+    "@highlightjs/cdn-assets": "^11.11.0",
+    "dompurify": "^3.2.0",
+    "marked": "^16.0.0",
+    "playwright-core": "^1.60.0"
+  }
+}

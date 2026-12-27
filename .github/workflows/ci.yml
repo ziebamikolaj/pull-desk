@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Tests, Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # the package runs on 22.0, the tests need 22.2 (zlib.crc32)
+        node: ['22.2.0', '26']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npx playwright-core install --with-deps --only-shell chromium
+      - run: npm test
+
+  package:
+    name: Pack and run the demo, Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22.0.0', '26']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: npm run smoke
+
+  check:
+    name: Nothing private, copies and site up to date
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+        env:
+          # optional: words that must never appear here. Pull requests from forks don't get it and are checked for tokens and addresses only.
+          PRIVATE_WORDS: ${{ secrets.PRIVATE_WORDS }}
+      # site/ is written from docs/
+      - run: node tools/site.mjs --check
+
+  image:
+    name: Docker image
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build -t pull-desk .
+      - name: It runs the demo without network, without root and without writing to its own files
+        run: |
+          docker run -d --name demo --init --read-only --tmpfs /tmp --network none --cap-drop ALL pull-desk --demo
+          for i in $(seq 30); do
+            [ "$(docker inspect -f '{{.State.Health.Status}}' demo)" = healthy ] && exit 0
+            sleep 1
+          done
+          docker logs demo
+          exit 1

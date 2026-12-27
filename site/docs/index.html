@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get started with pull-desk</title>
+<meta name="description" content="Open the pull requests of any GitHub repository in pull-desk with one command. No setup file, no account to create, a demo without network, and a dry run that sends nothing.">
+<link rel="canonical" href="https://ziebamikolaj.github.io/pull-desk/docs/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="pull-desk">
+<meta property="og:title" content="Get started with pull-desk">
+<meta property="og:description" content="Open the pull requests of any GitHub repository in pull-desk with one command. No setup file, no account to create, a demo without network, and a dry run that sends nothing.">
+<meta property="og:url" content="https://ziebamikolaj.github.io/pull-desk/docs/">
+<meta property="og:image" content="https://ziebamikolaj.github.io/pull-desk/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="pull-desk: review GitHub pull requests on one page. Below it a page before and after a change, divided by a blue line.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","url":"https://ziebamikolaj.github.io/pull-desk/docs/","dateModified":"2026-12-25","@type":"TechArticle","headline":"Get started","description":"Open the pull requests of any GitHub repository in pull-desk with one command. No setup file, no account to create, a demo without network, and a dry run that sends nothing.","author":{"@type":"Organization","name":"pull-desk contributors","url":"https://github.com/ziebamikolaj/pull-desk"},"about":{"@type":"SoftwareApplication","name":"pull-desk","url":"https://ziebamikolaj.github.io/pull-desk/"}}</script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site"><a class="brand" href="../"><img src="../icon.svg" width="24" height="24" alt="">pull-desk</a><a href="../docs/" aria-current="page">Docs</a><a href="../compare/">Compare</a><a class="extra" href="../docs/faq/">Questions</a><a class="away" href="https://github.com/ziebamikolaj/pull-desk">GitHub</a></header>
+<div class="columns">
+<nav class="list" aria-label="All pages"><h2>Start</h2><ul><li><a href="../docs/" aria-current="page">Get started</a></li><li><a href="../docs/faq/">Questions</a></li></ul><h2>For your team</h2><ul><li><a href="../docs/self-host/">One copy for a team</a></li><li><a href="../docs/link-on-every-pull-request/">A link on every pull request</a></li><li><a href="../docs/safety/">What it sends and stores</a></li></ul><h2>Guides</h2><ul><li><a href="../guides/before-after-screenshots/">Before/after screenshots</a></li><li><a href="../guides/moved-or-changed/">Moved or changed</a></li><li><a href="../guides/review-agent-pull-requests/">Pull requests by agents</a></li><li><a href="../guides/merge-the-commit-you-reviewed/">Merge what you reviewed</a></li></ul><h2>Reference</h2><ul><li><a href="../docs/configuration/">Configuration</a></li><li><a href="../docs/api/">Local API</a></li></ul><h2>Alternatives</h2><ul><li><a href="../compare/">Tools compared</a></li></ul></nav>
+<main id="main">
+<details class="list"><summary>All pages</summary><h2>Start</h2><ul><li><a href="../docs/" aria-current="page">Get started</a></li><li><a href="../docs/faq/">Questions</a></li></ul><h2>For your team</h2><ul><li><a href="../docs/self-host/">One copy for a team</a></li><li><a href="../docs/link-on-every-pull-request/">A link on every pull request</a></li><li><a href="../docs/safety/">What it sends and stores</a></li></ul><h2>Guides</h2><ul><li><a href="../guides/before-after-screenshots/">Before/after screenshots</a></li><li><a href="../guides/moved-or-changed/">Moved or changed</a></li><li><a href="../guides/review-agent-pull-requests/">Pull requests by agents</a></li><li><a href="../guides/merge-the-commit-you-reviewed/">Merge what you reviewed</a></li></ul><h2>Reference</h2><ul><li><a href="../docs/configuration/">Configuration</a></li><li><a href="../docs/api/">Local API</a></li></ul><h2>Alternatives</h2><ul><li><a href="../compare/">Tools compared</a></li></ul></details>
+<article>
+<h1>Get started</h1>
+<p>Run this and open the address it prints. The demo has made-up pull requests, so you can click anything, also Merge.</p>
+<pre tabindex="0"><code>npx github:ziebamikolaj/pull-desk <span class="hljs-attr">--demo</span></code></pre>
+<p>Then your own repository:</p>
+<pre tabindex="0"><code>npx github:ziebamikolaj/pull-desk owner/repo</code></pre>
+<p>pull-desk is an open source, self-hosted review page for GitHub pull requests. It puts before/after screenshots side by side, says which pull requests are ready for you and why, shows the code in reading order, points at what broke in a failed check, and merges only the commit you saw. It works with any language.</p>
+<h2 id="what-you-need"><a href="#what-you-need">What you need</a></h2>
+<ul>
+<li><a href="https://nodejs.org">Node.js</a> 22 or newer.</li>
+<li>A GitHub login on this computer: either the <a href="https://cli.github.com">GitHub CLI</a> after <code>gh auth login</code>, or a token in <code class="whole">GITHUB_TOKEN</code>. The demo needs neither.</li>
+</ul>
+<p>There is nothing to add to the repository and no setup file to write.</p>
+<h2 id="ways-to-start-it"><a href="#ways-to-start-it">Ways to start it</a></h2>
+<table class="wide two"><thead><tr><th scope="col">Command</th><th scope="col">What opens</th></tr></thead><tbody><tr><td><code>npx github:ziebamikolaj/pull-desk</code></td><td>The repository of the folder you are in, when its <code class="whole">origin</code> is on GitHub</td></tr><tr><td><code>npx github:ziebamikolaj/pull-desk owner/repo</code></td><td>Any repository on github.com you can read</td></tr><tr><td><code>npx github:ziebamikolaj/pull-desk https://github.com/owner/repo/pull/123</code></td><td>That repository, with the address of this pull request</td></tr><tr><td><code>npx github:ziebamikolaj/pull-desk --demo</code></td><td>Made-up data, no account, no network</td></tr><tr><td><code>npx github:ziebamikolaj/pull-desk owner/repo --dry</code></td><td>Real pull requests, but nothing you do is sent</td></tr></tbody></table>
+<p><strong>In a clone you don&#39;t trust</strong>, for example after <code>gh pr checkout</code> of a stranger&#39;s pull request, start it from another folder: <code>npx github:ziebamikolaj/pull-desk owner/repo</code>. Inside the clone, <code class="whole">npx</code> runs <code>node_modules/.bin/pull-desk</code> and follows the <code class="whole">.npmrc</code> of that folder, if they are there, before pull-desk itself starts. Or install it once with <code>npm install -g pull-desk</code> and type <code class="whole">pull-desk</code> without <code class="whole">npx</code>.</p>
+<p>It listens on <code>http://localhost:8804</code>, on this computer only. <code>--port 8805</code> picks another port, for example to open a second repository next to the first. <code class="whole">--open</code> opens the browser as well.</p>
+<h2 id="is-it-real-when-i-click"><a href="#is-it-real-when-i-click">Is it real when I click?</a></h2>
+<p>Yes. It acts as you: approvals, comments and merges go to GitHub at once. Use <code class="whole">--dry</code> while you get to know it. The page then says that it is a dry run, and <code>http://localhost:8804/api/recorded</code> lists what would have been sent.</p>
+<h2 id="what-you-see"><a href="#what-you-see">What you see</a></h2>
+<p><strong>The list</strong> has three groups, oldest first:</p>
+<ul>
+<li><strong>Ready for you</strong>: you can decide these now. A line next to each says what to know first: a risk the author named, a comment that waits for your answer, an approval that is missing.</li>
+<li><strong>Stuck</strong>: something broke or is still open, and nobody has pushed for two hours.</li>
+<li><strong>Waiting</strong>: drafts, running checks, or somebody else&#39;s turn.</li>
+</ul>
+<p>It shows the newest 50 open pull requests and says so when there are more.</p>
+<p><strong>A pull request</strong> has up to six parts. A part without content is not shown.</p>
+<table><thead><tr><th scope="col">Part</th><th scope="col">What is in it</th></tr></thead><tbody><tr><td>Overview</td><td>What the change does, whether something is in the way, what the author wants read first</td></tr><tr><td>Screens</td><td><a href="../guides/before-after-screenshots/">Before/after screenshots</a> from the description: wipe, side by side, flip, or only the differences</td></tr><tr><td>Try it</td><td>The running preview, and what the author checked by hand</td></tr><tr><td>Code</td><td>Files in reading order, moved code marked, notes that stay in your browser until you send the review</td></tr><tr><td>Comments</td><td>Every thread, and whether it is your turn</td></tr><tr><td>Checks</td><td>What failed, with the lines of the log that say why</td></tr></tbody></table>
+<p>Press <code class="whole">?</code> for the keyboard shortcuts.</p>
+<h2 id="if-it-does-not-start"><a href="#if-it-does-not-start">If it does not start</a></h2>
+<table><thead><tr><th scope="col">It says</th><th scope="col">Do this</th></tr></thead><tbody><tr><td>Which repository?</td><td>You are not in a clone from GitHub. Name one: <code>npx github:ziebamikolaj/pull-desk owner/repo</code></td></tr><tr><td>Found no login</td><td>Run <code>gh auth login</code>, or set <code class="whole">GITHUB_TOKEN</code></td></tr><tr><td>Your account can&#39;t open it</td><td>Check the name and the account with <code>gh auth status</code>. For an organization with single sign-on, authorize the token there first</td></tr><tr><td>Port 8804 is already in use</td><td>Another copy is running. Add <code>--port 8805</code></td></tr></tbody></table>
+<h2 id="next"><a href="#next">Next</a></h2>
+<ul>
+<li><a href="../guides/review-agent-pull-requests/">Make your agents write descriptions it can read</a></li>
+<li><a href="../docs/configuration/">Change what it assumes</a>, if you need to</li>
+<li><a href="../docs/safety/">What it sends and stores</a></li>
+</ul>
+</article>
+<div class="after"><p>Read next: <a href="../guides/review-agent-pull-requests/">Pull requests by agents</a>, <a href="../docs/configuration/">Configuration</a></p>
+<p>Updated <time datetime="2026-12-25">25 December 2026</time>. <a href="https://github.com/ziebamikolaj/pull-desk/blob/main/docs/getting-started.md">This page on GitHub</a></p></div>
+</main>
+</div>
+<footer class="site"><p>pull-desk, open source under the MIT license</p><a href="../docs/" aria-current="page">Docs</a><a href="https://github.com/ziebamikolaj/pull-desk/issues">Issues</a><a href="../docs/safety/">Safety</a><a href="../llms.txt">llms.txt</a><a href="../fonts/LICENSE.txt">Font licenses</a></footer>
+</body>
+</html>

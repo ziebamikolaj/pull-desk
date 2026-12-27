@@ -1,0 +1,33 @@
+/* threads, comments, checks */
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.thread{border:1px solid var(--line);border-radius:var(--r2);background:var(--bg);color:var(--ink);padding:12px 16px;margin:0 0 12px;max-width:820px;font-size:15px;line-height:24px}
+.thread.note{border-color:var(--ink)}.thread summary{cursor:pointer;color:var(--dim)}.thread details[open]>summary{margin-bottom:12px}
+.say+.say{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.say:focus{outline:none;background:var(--side)}
+.say .md>:first-child,.note .md>:first-child{margin-top:0}.say .md>:last-child,.note .md>:last-child{margin-bottom:0}
+.by,.turn{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin:0 0 4px;color:var(--dim);font-size:13px;line-height:20px}.by b{color:var(--ink);font-weight:600}.by img{border-radius:50%}
+.turn:empty{display:none}.turn{margin-bottom:8px;gap:0 12px}.thread em{color:var(--dim);font-weight:500}.thread em.you,.thread em.new{color:var(--ink);font-weight:600}.thread em.hot{color:var(--bad);font-weight:600}.thread em.yes{color:var(--ok);font-weight:600}
+.thread em.new{padding:0 6px;border-radius:var(--r1);background:var(--ink);color:var(--bg)}
+.thread form,.write{margin-top:12px}.thread.note form,form.thread{margin-top:0}form.thread{margin-bottom:12px}.thread .row,.write .row{margin-top:8px}.thread small{color:var(--dim)}
+.own{display:flex;gap:16px;margin-top:4px;font-size:13px}.own span{color:var(--dim)}.own .link{color:var(--dim)}.own .link.hot{color:var(--bad);font-weight:600}.turn .link{font-size:13px}
+.sha{font-family:var(--mono);font-size:13px}.sha code,code .sha{font-size:inherit}
+.older{padding:12px 16px}.older h3{margin-bottom:8px}
+/* the code a thread is about */
+.hunk,.bit{max-width:820px;margin:0 0 8px;border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;background:var(--bg)}.bit{display:block}
+.hunk .link{display:block;width:100%;padding:4px 12px;text-align:left;font-size:13px;line-height:20px;background:var(--side)}
+.hunk table,.bit tbody{width:100%;border-collapse:collapse}.bit tbody{display:table}.hunk td,.bit td{padding:0;vertical-align:top}.hunk td:first-child,.bit td:first-child{width:48px;padding-right:12px;text-align:right;color:var(--dim);font:13px/20px var(--mono);user-select:none}
+.hunk td code,.bit td code{display:block;padding-right:12px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}.hunk tr.in td:first-child{color:var(--ink);box-shadow:inset 2px 0 var(--ink)}
+.hunk mark{color:inherit;background:var(--plus2);border-radius:2px}.hunk .minus mark{background:var(--minus2)}
+/* the Comments tab */
+.comments{padding:24px var(--page) 96px}.threads,.conv{max-width:820px}.conv{margin-top:40px}.whereat{display:flex;flex-wrap:wrap;gap:0 8px;margin:0 0 4px}.whereat a{font-weight:500;overflow-wrap:anywhere}.whereat span{color:var(--dim)}
+.about{margin-bottom:24px}.unsent{margin-bottom:40px}.hand{color:var(--dim)}
+.folded{margin:16px 0}.folded>summary{cursor:pointer;color:var(--dim);font-weight:500}.folded[open]>summary{margin-bottom:12px}
+.commits{list-style:none;margin:0;padding:0}.commits li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;padding:8px 0;border-bottom:1px solid var(--line)}.commits .link{text-align:left;overflow-wrap:anywhere}.commits small{color:var(--dim)}
+@media(min-width:1280px){.comments{display:grid;grid-template-columns:minmax(0,820px) minmax(0,640px);column-gap:64px;align-items:start}.comments>.sr{grid-column:1/-1}.conv{margin-top:0}}
+.told{position:fixed;z-index:19;left:0;right:0;top:calc(var(--top) + 12px);display:flex;justify-content:center;pointer-events:none}.told .btn{pointer-events:auto;box-shadow:0 4px 16px #0003}body:has(.fresh:not([hidden])) .told{top:calc(var(--top) + 60px)}
+/* checks */
+.checks{padding:12px var(--page) 96px;max-width:calc(960px + 2*var(--page))}.check{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.check h2{margin:0;font-size:15px}.said{flex:1 1 240px}.said p{margin:0;color:var(--dim)}.check.failed .said p{color:var(--bad)}.check.ok .said p{color:var(--ok)}.check.running .said p{color:var(--risk)}
+.log{flex:1 0 100%;padding:8px 0}.log ul{list-style:none;margin:0 0 16px;padding:0}.log li{padding:8px 0}.log li p{margin:0;overflow-wrap:anywhere}.log .cause{white-space:pre-line}.log .cause small{color:var(--dim)}.log .bad{color:var(--bad)}
+.log pre{max-height:440px;overflow:auto;margin:8px 0 0;padding:12px;border-radius:var(--r2);background:var(--side)}.log pre b{color:var(--bad)}.log summary{cursor:pointer;color:var(--dim)}
+.bot{margin-top:32px}.bot .line1{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:12px}.bot .line1 h2{margin:0;font-size:15px}.bot summary{cursor:pointer;color:var(--dim);font-weight:500}.bot .md{max-width:820px}@media(max-width:700px){.thread{padding:12px}.check .row{flex:1 0 100%}}
+@media(pointer:coarse){.own .link,.turn .link,.check .more{min-height:44px;display:inline-flex;align-items:center}.folded>summary,.thread summary,.log summary,.bot summary{padding:10px 0}.hunk .link{min-height:44px}}

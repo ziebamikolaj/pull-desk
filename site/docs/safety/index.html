@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What pull-desk sends and stores | pull-desk</title>
+<meta name="description" content="What pull-desk can do with your GitHub access, which rules every merge and approval goes through, where your data goes and what is kept. In plain words, with the places in the code.">
+<link rel="canonical" href="https://ziebamikolaj.github.io/pull-desk/docs/safety/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="pull-desk">
+<meta property="og:title" content="What pull-desk sends and stores | pull-desk">
+<meta property="og:description" content="What pull-desk can do with your GitHub access, which rules every merge and approval goes through, where your data goes and what is kept. In plain words, with the places in the code.">
+<meta property="og:url" content="https://ziebamikolaj.github.io/pull-desk/docs/safety/">
+<meta property="og:image" content="https://ziebamikolaj.github.io/pull-desk/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="pull-desk: review GitHub pull requests on one page. Below it a page before and after a change, divided by a blue line.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","url":"https://ziebamikolaj.github.io/pull-desk/docs/safety/","dateModified":"2026-12-25","@type":"TechArticle","headline":"What it sends and stores","description":"What pull-desk can do with your GitHub access, which rules every merge and approval goes through, where your data goes and what is kept. In plain words, with the places in the code.","author":{"@type":"Organization","name":"pull-desk contributors","url":"https://github.com/ziebamikolaj/pull-desk"},"about":{"@type":"SoftwareApplication","name":"pull-desk","url":"https://ziebamikolaj.github.io/pull-desk/"}}</script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site"><a class="brand" href="../../"><img src="../../icon.svg" width="24" height="24" alt="">pull-desk</a><a href="../../docs/">Docs</a><a href="../../compare/">Compare</a><a class="extra" href="../../docs/faq/">Questions</a><a class="away" href="https://github.com/ziebamikolaj/pull-desk">GitHub</a></header>
+<div class="columns">
+<nav class="list" aria-label="All pages"><h2>Start</h2><ul><li><a href="../../docs/">Get started</a></li><li><a href="../../docs/faq/">Questions</a></li></ul><h2>For your team</h2><ul><li><a href="../../docs/self-host/">One copy for a team</a></li><li><a href="../../docs/link-on-every-pull-request/">A link on every pull request</a></li><li><a href="../../docs/safety/" aria-current="page">What it sends and stores</a></li></ul><h2>Guides</h2><ul><li><a href="../../guides/before-after-screenshots/">Before/after screenshots</a></li><li><a href="../../guides/moved-or-changed/">Moved or changed</a></li><li><a href="../../guides/review-agent-pull-requests/">Pull requests by agents</a></li><li><a href="../../guides/merge-the-commit-you-reviewed/">Merge what you reviewed</a></li></ul><h2>Reference</h2><ul><li><a href="../../docs/configuration/">Configuration</a></li><li><a href="../../docs/api/">Local API</a></li></ul><h2>Alternatives</h2><ul><li><a href="../../compare/">Tools compared</a></li></ul></nav>
+<main id="main">
+<details class="list"><summary>All pages</summary><h2>Start</h2><ul><li><a href="../../docs/">Get started</a></li><li><a href="../../docs/faq/">Questions</a></li></ul><h2>For your team</h2><ul><li><a href="../../docs/self-host/">One copy for a team</a></li><li><a href="../../docs/link-on-every-pull-request/">A link on every pull request</a></li><li><a href="../../docs/safety/" aria-current="page">What it sends and stores</a></li></ul><h2>Guides</h2><ul><li><a href="../../guides/before-after-screenshots/">Before/after screenshots</a></li><li><a href="../../guides/moved-or-changed/">Moved or changed</a></li><li><a href="../../guides/review-agent-pull-requests/">Pull requests by agents</a></li><li><a href="../../guides/merge-the-commit-you-reviewed/">Merge what you reviewed</a></li></ul><h2>Reference</h2><ul><li><a href="../../docs/configuration/">Configuration</a></li><li><a href="../../docs/api/">Local API</a></li></ul><h2>Alternatives</h2><ul><li><a href="../../compare/">Tools compared</a></li></ul></details>
+<article>
+<h1>What it sends and stores</h1>
+<p>It talks only to GitHub, with your own login, and only does what you click. There is no account, no telemetry and no server of ours. It can do on GitHub what your token allows, so treat a running copy like an open terminal with <code class="whole">gh</code>.</p>
+<h2 id="what-it-can-do-on-github"><a href="#what-it-can-do-on-github">What it can do on GitHub</a></h2>
+<p>These are all the writes there are. Each one follows a click.</p>
+<ul>
+<li>Send a review: comment, approve or request changes, with notes on lines</li>
+<li>Comment and answer. Edit and delete comments, but only those you wrote on this page</li>
+<li>Resolve a thread or open it again, mark a file as viewed</li>
+<li>Merge, bring a branch up to date, open a pull request that undoes a merge</li>
+<li>Run failed jobs again, put the label on that asks your review bot</li>
+<li>Close and open again, turn into a draft and back</li>
+</ul>
+<p>It never pushes commits of its own and never merges by itself. They all go through one place, <code class="whole">act</code> in <a href="https://github.com/ziebamikolaj/pull-desk/blob/main/src/pr.mjs"><code class="whole">src/pr.mjs</code></a>, so you can check this list.</p>
+<p>With <code class="whole">--dry</code> none of them leaves your computer.</p>
+<h2 id="the-rules-for-a-merge-and-an-approval"><a href="#the-rules-for-a-merge-and-an-approval">The rules for a merge and an approval</a></h2>
+<ul>
+<li>They send the commit that was on the screen. If something was pushed since, both are locked until you have opened the new commits. <a href="../../guides/merge-the-commit-you-reviewed/">Why this matters</a></li>
+<li>GitHub is asked for the current commit right before, and gets the commit along with the merge, so it refuses as well.</li>
+<li>When GitHub doesn&#39;t answer, the page says that it doesn&#39;t know, looks again, and keeps Merge locked until it does.</li>
+<li>Everything still open is listed in the merge dialog: failed checks, open comments, the author&#39;s notes, boxes that are not ticked.</li>
+<li>Your rights and the rules of the branch stay what they are on GitHub. pull-desk can&#39;t get around them.</li>
+</ul>
+<h2 id="protection-against-other-pages-and-other-peoples-text"><a href="#protection-against-other-pages-and-other-peoples-text">Protection against other pages and other people&#39;s text</a></h2>
+<ul>
+<li>On your computer it listens on <code class="whole">127.0.0.1</code> only, and answers only under its own name.</li>
+<li>A write needs the origin of the page and a header that other sites can&#39;t send.</li>
+<li>It says which account the page was opened as. After a sign-in as somebody else, the write is refused.</li>
+<li>Descriptions and comments are other people&#39;s text. They go through <a href="https://github.com/cure53/DOMPurify">DOMPurify</a>, and the page allows no scripts from elsewhere.</li>
+<li>Pictures in texts are fetched only from GitHub&#39;s own addresses. Your token goes to GitHub and nowhere else.</li>
+<li>Another website can&#39;t read from it either: its requests are refused.</li>
+<li>The page can&#39;t be put into a frame.</li>
+<li>Settings in a clone may come from the branch you review. What they hide is said at the start and above the files. <a href="../../docs/configuration/#settings-in-a-clone">More about that</a></li>
+</ul>
+<p>What it does not protect against: whoever can open <code class="whole">localhost:8804</code> on your computer acts as you, also a program or another account on it. Stop the server when you share the computer.</p>
+<p>It can&#39;t protect the start itself: <code class="whole">npx</code> in a clone you don&#39;t trust may run code of that clone. <a href="../../docs/#ways-to-start-it">Start it from another folder there</a>.</p>
+<h2 id="what-is-kept-and-where"><a href="#what-is-kept-and-where">What is kept, and where</a></h2>
+<table class="wide"><thead><tr><th scope="col">What</th><th scope="col">Where</th><th scope="col">How long</th></tr></thead><tbody><tr><td>Pictures from pull requests</td><td data-name="Where"><code class="whole">~/.cache/pull-desk</code> on the computer it runs on</td><td data-name="How long">30 days after the last look. Delete it any time</td></tr><tr><td>Notes you have not sent, last visits, settings of the page</td><td data-name="Where">Your browser</td><td data-name="How long">Until you send or delete them</td></tr><tr><td>Your token, on your own computer</td><td data-name="Where">In memory</td><td data-name="How long">Until you stop it</td></tr><tr><td>Your token, on a <a href="../../docs/self-host/">shared page</a></td><td data-name="Where">An encrypted cookie in your browser</td><td data-name="How long">30 days, or until you sign out</td></tr></tbody></table>
+<p>Everything else, code too, is read from GitHub again and kept in memory for a short time.</p>
+<p>Texts you send from here end with an invisible marker, <code>&lt;!-- written-in-pull-desk --&gt;</code>. It lets the page tell your words from those of an agent that uses your account. It is a hint and no proof: the agent could write it too.</p>
+<h2 id="what-it-is-made-of"><a href="#what-it-is-made-of">What it is made of</a></h2>
+<p>The npm package has no dependencies. Three libraries are included as files: <a href="https://highlightjs.org">highlight.js</a>, <a href="https://marked.js.org">marked</a> and DOMPurify, plus two fonts. There is no build step, so the code you install is the code in the repository.</p>
+<p>To try it with less trust: <code>npx github:ziebamikolaj/pull-desk --demo</code> needs no login, and <code class="whole">--dry</code> sends nothing.</p>
+<h2 id="found-a-problem"><a href="#found-a-problem">Found a problem?</a></h2>
+<p>Please report it in private, as described in <a href="https://github.com/ziebamikolaj/pull-desk/blob/main/SECURITY.md">SECURITY.md</a>.</p>
+</article>
+<div class="after"><p>Read next: <a href="../../guides/merge-the-commit-you-reviewed/">Merge what you reviewed</a>, <a href="../../docs/self-host/">One copy for a team</a></p>
+<p>Updated <time datetime="2026-12-25">25 December 2026</time>. <a href="https://github.com/ziebamikolaj/pull-desk/blob/main/docs/security.md">This page on GitHub</a></p></div>
+</main>
+</div>
+<footer class="site"><p>pull-desk, open source under the MIT license</p><a href="../../docs/">Docs</a><a href="https://github.com/ziebamikolaj/pull-desk/issues">Issues</a><a href="../../docs/safety/" aria-current="page">Safety</a><a href="../../llms.txt">llms.txt</a><a href="../../fonts/LICENSE.txt">Font licenses</a></footer>
+</body>
+</html>

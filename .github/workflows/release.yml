@@ -1,0 +1,79 @@
+# Publishes to npm when a version tag is pushed (v0.2.0 for version 0.2.0 in package.json).
+# It does nothing until the owner has set it up:
+#   1. publish the first version by hand, npm knows no trusted publisher for a package that does not exist
+#   2. npmjs.com, package settings, trusted publisher: this repository, release.yml, environment "npm"
+#   3. GitHub, settings, environments: "npm", with a required reviewer and only tags v*
+#   4. GitHub, settings, variables: NPM_RELEASE = on
+# There is no npm token anywhere: npm trusts this workflow, and adds the provenance itself.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  # everything that runs other people's code: the development packages, a browser, the tests. It can't publish.
+  test:
+    if: vars.NPM_RELEASE == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+        env:
+          PRIVATE_WORDS: ${{ secrets.PRIVATE_WORDS }}
+      - run: npx playwright-core install --with-deps --only-shell chromium
+      - run: npm test
+      - run: npm run smoke
+
+  # packs the files of the tag itself, on a fresh machine: nothing the tests installed or wrote gets in
+  pack:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: The tag is the version
+        run: test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+      - run: npm pack --ignore-scripts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package
+          path: pull-desk-*.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  # the only job that may publish. It installs nothing and runs nothing from the repository.
+  publish:
+    needs: pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: npm
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+      - run: npm publish ./pull-desk-*.tgz --provenance --access public --ignore-scripts

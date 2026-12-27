@@ -1,0 +1,6 @@
+{
+  "repo": "larder-demo/larder",
+  "afterMerge": "It is live about a minute later.",
+  "reviewer": { "name": "Robin", "login": "robin-review", "check": "Robin", "label": "review" },
+  "accounts": [{ "role": "Somebody with recipes", "login": "cook@larder.example", "password": "demo" }]
+}

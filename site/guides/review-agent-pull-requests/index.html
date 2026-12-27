@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to review pull requests written by coding agents | pull-desk</title>
+<meta name="description" content="Decide what needs you first, read the decision before the code, look at the screens, and merge only what you saw. With a block for AGENTS.md or CLAUDE.md that makes Claude Code, Codex, Cursor and Copilot write descriptions you can review from.">
+<link rel="canonical" href="https://ziebamikolaj.github.io/pull-desk/guides/review-agent-pull-requests/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="pull-desk">
+<meta property="og:title" content="How to review pull requests written by coding agents | pull-desk">
+<meta property="og:description" content="Decide what needs you first, read the decision before the code, look at the screens, and merge only what you saw. With a block for AGENTS.md or CLAUDE.md that makes Claude Code, Codex, Cursor and Copilot write descriptions you can review from.">
+<meta property="og:url" content="https://ziebamikolaj.github.io/pull-desk/guides/review-agent-pull-requests/">
+<meta property="og:image" content="https://ziebamikolaj.github.io/pull-desk/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="pull-desk: review GitHub pull requests on one page. Below it a page before and after a change, divided by a blue line.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","url":"https://ziebamikolaj.github.io/pull-desk/guides/review-agent-pull-requests/","dateModified":"2026-12-25","@type":"TechArticle","headline":"How to review pull requests written by coding agents","description":"Decide what needs you first, read the decision before the code, look at the screens, and merge only what you saw. With a block for AGENTS.md or CLAUDE.md that makes Claude Code, Codex, Cursor and Copilot write descriptions you can review from.","author":{"@type":"Organization","name":"pull-desk contributors","url":"https://github.com/ziebamikolaj/pull-desk"},"about":{"@type":"SoftwareApplication","name":"pull-desk","url":"https://ziebamikolaj.github.io/pull-desk/"}}</script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site"><a class="brand" href="../../"><img src="../../icon.svg" width="24" height="24" alt="">pull-desk</a><a href="../../docs/">Docs</a><a href="../../compare/">Compare</a><a class="extra" href="../../docs/faq/">Questions</a><a class="away" href="https://github.com/ziebamikolaj/pull-desk">GitHub</a></header>
+<div class="columns">
+<nav class="list" aria-label="All pages"><h2>Start</h2><ul><li><a href="../../docs/">Get started</a></li><li><a href="../../docs/faq/">Questions</a></li></ul><h2>For your team</h2><ul><li><a href="../../docs/self-host/">One copy for a team</a></li><li><a href="../../docs/link-on-every-pull-request/">A link on every pull request</a></li><li><a href="../../docs/safety/">What it sends and stores</a></li></ul><h2>Guides</h2><ul><li><a href="../../guides/before-after-screenshots/">Before/after screenshots</a></li><li><a href="../../guides/moved-or-changed/">Moved or changed</a></li><li><a href="../../guides/review-agent-pull-requests/" aria-current="page">Pull requests by agents</a></li><li><a href="../../guides/merge-the-commit-you-reviewed/">Merge what you reviewed</a></li></ul><h2>Reference</h2><ul><li><a href="../../docs/configuration/">Configuration</a></li><li><a href="../../docs/api/">Local API</a></li></ul><h2>Alternatives</h2><ul><li><a href="../../compare/">Tools compared</a></li></ul></nav>
+<main id="main">
+<details class="list"><summary>All pages</summary><h2>Start</h2><ul><li><a href="../../docs/">Get started</a></li><li><a href="../../docs/faq/">Questions</a></li></ul><h2>For your team</h2><ul><li><a href="../../docs/self-host/">One copy for a team</a></li><li><a href="../../docs/link-on-every-pull-request/">A link on every pull request</a></li><li><a href="../../docs/safety/">What it sends and stores</a></li></ul><h2>Guides</h2><ul><li><a href="../../guides/before-after-screenshots/">Before/after screenshots</a></li><li><a href="../../guides/moved-or-changed/">Moved or changed</a></li><li><a href="../../guides/review-agent-pull-requests/" aria-current="page">Pull requests by agents</a></li><li><a href="../../guides/merge-the-commit-you-reviewed/">Merge what you reviewed</a></li></ul><h2>Reference</h2><ul><li><a href="../../docs/configuration/">Configuration</a></li><li><a href="../../docs/api/">Local API</a></li></ul><h2>Alternatives</h2><ul><li><a href="../../compare/">Tools compared</a></li></ul></details>
+<article>
+<h1>How to review pull requests written by coding agents</h1>
+<p>Make the agent hand over what a reviewer needs, in the same form every time: what changed, where the decision is, before/after pictures, the risk, and what it did not check. Then review in that order and leave the mechanical part for last.</p>
+<p>This works on GitHub&#39;s own page too. The block below is written so that people can read it and <a href="../../docs/">pull-desk</a> can lay it out.</p>
+<h2 id="put-this-into-agentsmd-or-claudemd"><a href="#put-this-into-agentsmd-or-claudemd">Put this into AGENTS.md or CLAUDE.md</a></h2>
+<pre class="wrap"><code>## Pull requests
+
+Write the description for a person who has five minutes and was not in this conversation. Use these headings and leave out the ones that don't apply.
+
+- `## Before merging`: only if the reviewer has to know or do something first. Start with that, in one bold sentence. If another pull request has to go first, write &quot;Merge after #123&quot;.
+- `## Summary`: what is different for the people who use it, and why. Two or three sentences, no file names.
+- `## Changes`: a line that starts with &quot;Where the decision is:&quot; and names the one to three files where a choice was made, most important first, with the choice in a few words. Then a line that starts with &quot;Mechanical:&quot; with the files that only follow from it.
+- `## Screenshots`: for every changed screen a table with the columns Screen, Before, After. Same width, same data, same state in both. Take &quot;before&quot; from the target branch before you start.
+- `## Risk`: &quot;Merge danger: low&quot;, &quot;medium&quot; or &quot;high&quot;, then what could go wrong and how to undo it. Then a list with boxes, ticked where it applies: Who may see what, Database migration, Payments, Deleting data.
+- `## Test plan`: what you tried by hand, as ticked boxes. Leave a box open for what you could not try. Never tick something you did not do.
+- `## Release`: what somebody has to do after the merge, as open boxes.
+
+Keep one purpose per pull request. When you move code, move it unchanged and change it in another commit.
+When you answer a review comment, answer in its thread and say which commit fixes it.</code></pre>
+<p>Claude Code reads <code class="whole">CLAUDE.md</code>, and Codex, Cursor and Copilot read <code class="whole">AGENTS.md</code>. If you use both, write it once and point the other file to it.</p>
+<h2 id="what-comes-out"><a href="#what-comes-out">What comes out</a></h2>
+<pre class="wrap"><code>## Before merging
+
+**Links that people already sent around stop working once.** The old links have no secret that can be taken back.
+
+## Summary
+
+Whoever once had the link could open the list even after sharing was turned off. Now every link has its own secret, and turning sharing off throws it away.
+
+## Changes
+
+- Where the decision is: `share-link.ts` (a secret per link, not per list), then `permissions.ts`.
+- Mechanical: `share-dialog.tsx`.
+
+## Screenshots
+
+| Screen | Before | After |
+| --- | --- | --- |
+| Share dialog 1440 | ![before](https://github.com/acme/lists/blob/pr-assets/share/before-share-1440.png?raw=true) | ![after](https://github.com/acme/lists/blob/pr-assets/share/after-share-1440.png?raw=true) |
+
+## Risk
+
+Merge danger: medium. The migration drops a column, so a revert needs the backup.
+
+- [x] Who may see what
+- [x] Database migration
+- [ ] Payments
+
+## Test plan
+
+- [x] Turn sharing off, open the old link in a private window
+- [ ] On a phone
+
+## Release
+
+- [ ] Tell people that they have to share again</code></pre>
+<h2 id="a-good-order"><a href="#a-good-order">A good order</a></h2>
+<ol>
+<li><strong>Pick what needs you.</strong> Failed checks, conflicts and drafts are the author&#39;s turn. Oldest first among the rest.</li>
+<li><strong>Read the notes and the summary.</strong> If you disagree with what it does, stop here. The code doesn&#39;t matter yet.</li>
+<li><strong>Look at the screens.</strong> It is the fastest way to notice that something else changed as well.</li>
+<li><strong>Read the files with the decision.</strong> Much of the code follows from one choice. That choice is what you are asked about.</li>
+<li><strong>Skim the mechanical part and the moved code.</strong> Look for what does not fit the pattern.</li>
+<li><strong>Check the open boxes.</strong> What was not tried is where you should try.</li>
+<li><strong><a href="../../guides/merge-the-commit-you-reviewed/">Merge the commit you read</a>.</strong> An agent may push while you review.</li>
+</ol>
+<p>If a description names nothing that was not checked, ask: &quot;What did you not check?&quot; is a good first comment.</p>
+<h2 id="what-pull-desk-does-with-it"><a href="#what-pull-desk-does-with-it">What pull-desk does with it</a></h2>
+<figure><picture><source media="(max-width:600px) and (prefers-color-scheme:dark)" srcset="../../img/queue-phone-dark.webp" width="780" height="1280"><source media="(max-width:600px)" srcset="../../img/queue-phone.webp" width="780" height="1280"><source media="(prefers-color-scheme:dark)" srcset="../../img/queue-dark.webp" width="2560" height="2020"><img src="../../img/queue.webp" width="2560" height="2020" alt="The list of pull requests in pull-desk. Under a title stands the author's most important note, next to it the risks, and small before/after pictures at the end of each row." loading="lazy"></picture></figure>
+<table><thead><tr><th scope="col">In the description</th><th scope="col">On the page</th></tr></thead><tbody><tr><td>Before merging</td><td>First sentence in the list, whole text before the merge</td></tr><tr><td>&quot;Merge after #123&quot;</td><td>A warning until #123 is merged</td></tr><tr><td>Where the decision is, Mechanical</td><td>The order of the files: Start here, Code, Mechanical, Tests</td></tr><tr><td>Screenshots</td><td><a href="../../guides/before-after-screenshots/">Screens</a>, compared for you</td></tr><tr><td>Merge danger, ticked boxes</td><td>Risks next to the title</td></tr><tr><td>Open boxes in Release</td><td>Said again in the merge dialog</td></tr></tbody></table>
+<p>None of it is required. Without it you get the plain description, the files sorted by size with tests and generated files last, and everything GitHub knows about checks and comments.</p>
+<p>pull-desk does not read the code for you and runs no AI. The words and the ticks are the author&#39;s: a claim, not a proof.</p>
+</article>
+<div class="after"><p>Read next: <a href="../../guides/before-after-screenshots/">Before/after screenshots</a>, <a href="../../guides/merge-the-commit-you-reviewed/">Merge what you reviewed</a></p>
+<p>Updated <time datetime="2026-12-25">25 December 2026</time>. <a href="https://github.com/ziebamikolaj/pull-desk/blob/main/docs/agents.md">This page on GitHub</a></p></div>
+</main>
+</div>
+<footer class="site"><p>pull-desk, open source under the MIT license</p><a href="../../docs/">Docs</a><a href="https://github.com/ziebamikolaj/pull-desk/issues">Issues</a><a href="../../docs/safety/">Safety</a><a href="../../llms.txt">llms.txt</a><a href="../../fonts/LICENSE.txt">Font licenses</a></footer>
+</body>
+</html>

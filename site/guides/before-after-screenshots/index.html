@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before and after screenshots in a GitHub pull request | pull-desk</title>
+<meta name="description" content="Put a table with Before and After columns into the pull request description. How to take matching pairs with Playwright, where to keep them when a script or an agent makes them, and what makes a pair useful.">
+<link rel="canonical" href="https://ziebamikolaj.github.io/pull-desk/guides/before-after-screenshots/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="pull-desk">
+<meta property="og:title" content="Before and after screenshots in a GitHub pull request | pull-desk">
+<meta property="og:description" content="Put a table with Before and After columns into the pull request description. How to take matching pairs with Playwright, where to keep them when a script or an agent makes them, and what makes a pair useful.">
+<meta property="og:url" content="https://ziebamikolaj.github.io/pull-desk/guides/before-after-screenshots/">
+<meta property="og:image" content="https://ziebamikolaj.github.io/pull-desk/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="pull-desk: review GitHub pull requests on one page. Below it a page before and after a change, divided by a blue line.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","url":"https://ziebamikolaj.github.io/pull-desk/guides/before-after-screenshots/","dateModified":"2026-12-25","@type":"TechArticle","headline":"Before and after screenshots in a GitHub pull request","description":"Put a table with Before and After columns into the pull request description. How to take matching pairs with Playwright, where to keep them when a script or an agent makes them, and what makes a pair useful.","author":{"@type":"Organization","name":"pull-desk contributors","url":"https://github.com/ziebamikolaj/pull-desk"},"about":{"@type":"SoftwareApplication","name":"pull-desk","url":"https://ziebamikolaj.github.io/pull-desk/"}}</script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site"><a class="brand" href="../../"><img src="../../icon.svg" width="24" height="24" alt="">pull-desk</a><a href="../../docs/">Docs</a><a href="../../compare/">Compare</a><a class="extra" href="../../docs/faq/">Questions</a><a class="away" href="https://github.com/ziebamikolaj/pull-desk">GitHub</a></header>
+<div class="columns">
+<nav class="list" aria-label="All pages"><h2>Start</h2><ul><li><a href="../../docs/">Get started</a></li><li><a href="../../docs/faq/">Questions</a></li></ul><h2>For your team</h2><ul><li><a href="../../docs/self-host/">One copy for a team</a></li><li><a href="../../docs/link-on-every-pull-request/">A link on every pull request</a></li><li><a href="../../docs/safety/">What it sends and stores</a></li></ul><h2>Guides</h2><ul><li><a href="../../guides/before-after-screenshots/" aria-current="page">Before/after screenshots</a></li><li><a href="../../guides/moved-or-changed/">Moved or changed</a></li><li><a href="../../guides/review-agent-pull-requests/">Pull requests by agents</a></li><li><a href="../../guides/merge-the-commit-you-reviewed/">Merge what you reviewed</a></li></ul><h2>Reference</h2><ul><li><a href="../../docs/configuration/">Configuration</a></li><li><a href="../../docs/api/">Local API</a></li></ul><h2>Alternatives</h2><ul><li><a href="../../compare/">Tools compared</a></li></ul></nav>
+<main id="main">
+<details class="list"><summary>All pages</summary><h2>Start</h2><ul><li><a href="../../docs/">Get started</a></li><li><a href="../../docs/faq/">Questions</a></li></ul><h2>For your team</h2><ul><li><a href="../../docs/self-host/">One copy for a team</a></li><li><a href="../../docs/link-on-every-pull-request/">A link on every pull request</a></li><li><a href="../../docs/safety/">What it sends and stores</a></li></ul><h2>Guides</h2><ul><li><a href="../../guides/before-after-screenshots/" aria-current="page">Before/after screenshots</a></li><li><a href="../../guides/moved-or-changed/">Moved or changed</a></li><li><a href="../../guides/review-agent-pull-requests/">Pull requests by agents</a></li><li><a href="../../guides/merge-the-commit-you-reviewed/">Merge what you reviewed</a></li></ul><h2>Reference</h2><ul><li><a href="../../docs/configuration/">Configuration</a></li><li><a href="../../docs/api/">Local API</a></li></ul><h2>Alternatives</h2><ul><li><a href="../../compare/">Tools compared</a></li></ul></details>
+<article>
+<h1>Before and after screenshots in a GitHub pull request</h1>
+<p>Put a table with the columns &quot;Before&quot; and &quot;After&quot; into the description, one row per screen. GitHub shows the pictures next to each other, and it needs no tool.</p>
+<pre class="wrap"><code>## Screenshots
+
+| Screen | Before | After |
+| --- | --- | --- |
+| Cart 1440 | &lt;img width=&quot;420&quot; alt=&quot;cart before&quot; src=&quot;https://github.com/user-attachments/assets/…&quot;&gt; | &lt;img width=&quot;420&quot; alt=&quot;cart after&quot; src=&quot;https://github.com/user-attachments/assets/…&quot;&gt; |
+| Cart 390 | &lt;img width=&quot;200&quot; alt=&quot;cart before&quot; src=&quot;https://github.com/user-attachments/assets/…&quot;&gt; | &lt;img width=&quot;200&quot; alt=&quot;cart after&quot; src=&quot;https://github.com/user-attachments/assets/…&quot;&gt; |</code></pre>
+<p>You get the addresses by pasting a picture into the description box on GitHub. Doing it by hand is fine for one screen. For more, let a script do it.</p>
+<h2 id="what-makes-a-pair-useful"><a href="#what-makes-a-pair-useful">What makes a pair useful</a></h2>
+<p>Both pictures have to show the same thing, so that every difference comes from the change.</p>
+<ul>
+<li><strong>Same size.</strong> One width for desktop and one for phone, for example 1440 and 390, and the whole page instead of what fits the window.</li>
+<li><strong>Same data.</strong> The same account and the same content. A list with other entries looks like a change everywhere.</li>
+<li><strong>Same moment.</strong> Fix the clock and turn animations off, or dates and spinners differ in every picture.</li>
+<li><strong>The state that changed.</strong> If the change is about an error message, the picture shows the error message.</li>
+<li><strong>&quot;Before&quot; from the target branch</strong>, not from your memory: take it before you start, or from a second copy of the repository.</li>
+</ul>
+<p>A new screen has no before. Leave the cell empty or write &quot;–&quot;.</p>
+<h2 id="take-the-pairs-with-playwright"><a href="#take-the-pairs-with-playwright">Take the pairs with Playwright</a></h2>
+<p>Save this as <code class="whole">pr-shots.mjs</code> and change the list of screens. It takes each screen at both widths.</p>
+<pre tabindex="0"><code><span class="hljs-comment">// node pr-shots.mjs before http://localhost:3000   with the target branch running</span>
+<span class="hljs-comment">// node pr-shots.mjs after  http://localhost:3000   with your branch running</span>
+<span class="hljs-keyword">import</span> { chromium } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;playwright&#x27;</span>
+
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">SCREENS</span> = { <span class="hljs-attr">cart</span>: <span class="hljs-string">&#x27;/cart&#x27;</span>, <span class="hljs-string">&#x27;empty-cart&#x27;</span>: <span class="hljs-string">&#x27;/cart?items=0&#x27;</span> }
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">WIDTHS</span> = [<span class="hljs-number">1440</span>, <span class="hljs-number">390</span>]
+
+<span class="hljs-keyword">const</span> [side, base] = process.<span class="hljs-property">argv</span>.<span class="hljs-title function_">slice</span>(<span class="hljs-number">2</span>)
+<span class="hljs-keyword">if</span> (![<span class="hljs-string">&#x27;before&#x27;</span>, <span class="hljs-string">&#x27;after&#x27;</span>].<span class="hljs-title function_">includes</span>(side) || !base) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;Usage: node pr-shots.mjs before|after &lt;address&gt;&#x27;</span>)
+<span class="hljs-keyword">const</span> browser = <span class="hljs-keyword">await</span> chromium.<span class="hljs-title function_">launch</span>()
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> width <span class="hljs-keyword">of</span> <span class="hljs-variable constant_">WIDTHS</span>) {
+  <span class="hljs-keyword">const</span> page = <span class="hljs-keyword">await</span> browser.<span class="hljs-title function_">newPage</span>({ <span class="hljs-attr">viewport</span>: { width, <span class="hljs-attr">height</span>: <span class="hljs-number">900</span> }, <span class="hljs-attr">reducedMotion</span>: <span class="hljs-string">&#x27;reduce&#x27;</span>, <span class="hljs-attr">locale</span>: <span class="hljs-string">&#x27;en-US&#x27;</span>, <span class="hljs-attr">timezoneId</span>: <span class="hljs-string">&#x27;UTC&#x27;</span> })
+  <span class="hljs-keyword">await</span> page.<span class="hljs-property">clock</span>.<span class="hljs-title function_">setFixedTime</span>(<span class="hljs-string">&#x27;2026-01-15T10:00:00Z&#x27;</span>)
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> [name, path] <span class="hljs-keyword">of</span> <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">entries</span>(<span class="hljs-variable constant_">SCREENS</span>)) {
+    <span class="hljs-keyword">await</span> page.<span class="hljs-title function_">goto</span>(<span class="hljs-keyword">new</span> <span class="hljs-title function_">URL</span>(path, base).<span class="hljs-property">href</span>)
+    <span class="hljs-keyword">await</span> page.<span class="hljs-title function_">waitForLoadState</span>(<span class="hljs-string">&#x27;networkidle&#x27;</span>)
+    <span class="hljs-keyword">await</span> page.<span class="hljs-title function_">evaluate</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">document</span>.<span class="hljs-property">fonts</span>.<span class="hljs-property">ready</span>)
+    <span class="hljs-keyword">await</span> page.<span class="hljs-title function_">screenshot</span>({ <span class="hljs-attr">path</span>: <span class="hljs-string">`shots/<span class="hljs-subst">${side}</span>-<span class="hljs-subst">${name}</span>-<span class="hljs-subst">${width}</span>.png`</span>, <span class="hljs-attr">fullPage</span>: <span class="hljs-literal">true</span>, <span class="hljs-attr">animations</span>: <span class="hljs-string">&#x27;disabled&#x27;</span> })
+  }
+  <span class="hljs-keyword">await</span> page.<span class="hljs-title function_">close</span>()
+}
+<span class="hljs-keyword">await</span> browser.<span class="hljs-title function_">close</span>()</code></pre>
+<p>It needs <code>npm install --save-dev playwright</code> and, once, <code>npx playwright install chromium</code>. If your page keeps a connection open, replace the wait for <code class="whole">networkidle</code> with a wait for something on the page.</p>
+<h2 id="where-a-script-or-an-agent-keeps-the-pictures"><a href="#where-a-script-or-an-agent-keeps-the-pictures">Where a script or an agent keeps the pictures</a></h2>
+<p>Pasting needs a person in a browser. A script can put the pictures on a branch of their own and link them from the description. The branch has no history in common with your code and never gets merged.</p>
+<p>This takes the files from <code class="whole">shots/</code>, puts them on the branch <code class="whole">pr-assets</code> in a folder named after your branch, and prints the table:</p>
+<pre tabindex="0"><code><span class="hljs-meta">#!/bin/sh</span>
+<span class="hljs-comment"># sh pr-shots.sh</span>
+<span class="hljs-built_in">set</span> <span class="hljs-attr">-e</span>
+repo=$(gh repo view <span class="hljs-attr">--json</span> nameWithOwner <span class="hljs-attr">--jq</span> .nameWithOwner)
+folder=$(git branch <span class="hljs-attr">--show-current</span> | <span class="hljs-built_in">tr</span> / -)
+<span class="hljs-built_in">dir</span>=$(<span class="hljs-built_in">mktemp</span> <span class="hljs-attr">-d</span>)
+<span class="hljs-built_in">trap</span> <span class="hljs-string">&#x27;git worktree remove --force &quot;$dir&quot;; git branch --quiet -D pr-assets 2&gt;/dev/null || true&#x27;</span> EXIT
+<span class="hljs-keyword">if</span> git fetch <span class="hljs-attr">--quiet</span> origin pr-assets 2&gt;/dev/null
+<span class="hljs-keyword">then</span> git worktree add <span class="hljs-attr">--quiet</span> <span class="hljs-attr">--detach</span> <span class="hljs-string">&quot;<span class="hljs-variable">$dir</span>&quot;</span> FETCH_HEAD
+<span class="hljs-keyword">else</span> git worktree add <span class="hljs-attr">--quiet</span> <span class="hljs-attr">--orphan</span> <span class="hljs-attr">-b</span> pr-assets <span class="hljs-string">&quot;<span class="hljs-variable">$dir</span>&quot;</span>
+<span class="hljs-keyword">fi</span>
+<span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> <span class="hljs-string">&quot;<span class="hljs-variable">$dir</span>/<span class="hljs-variable">$folder</span>&quot;</span>
+<span class="hljs-built_in">cp</span> shots/*.png <span class="hljs-string">&quot;<span class="hljs-variable">$dir</span>/<span class="hljs-variable">$folder</span>/&quot;</span>
+git <span class="hljs-attr">-C</span> <span class="hljs-string">&quot;<span class="hljs-variable">$dir</span>&quot;</span> add .
+git <span class="hljs-attr">-C</span> <span class="hljs-string">&quot;<span class="hljs-variable">$dir</span>&quot;</span> diff <span class="hljs-attr">--cached</span> <span class="hljs-attr">--quiet</span> || git <span class="hljs-attr">-C</span> <span class="hljs-string">&quot;<span class="hljs-variable">$dir</span>&quot;</span> commit <span class="hljs-attr">--quiet</span> <span class="hljs-attr">-m</span> <span class="hljs-string">&quot;Screenshots for <span class="hljs-variable">$folder</span>&quot;</span>
+git <span class="hljs-attr">-C</span> <span class="hljs-string">&quot;<span class="hljs-variable">$dir</span>&quot;</span> push <span class="hljs-attr">--quiet</span> origin HEAD:refs/heads/pr-assets
+
+<span class="hljs-built_in">link</span>=<span class="hljs-string">&quot;https://github.com/<span class="hljs-variable">$repo</span>/blob/pr-assets/<span class="hljs-variable">$folder</span>&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;| Screen | Before | After |&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;| --- | --- | --- |&quot;</span>
+<span class="hljs-keyword">for</span> after <span class="hljs-keyword">in</span> shots/after-*.png; <span class="hljs-keyword">do</span>
+  name=$(<span class="hljs-built_in">basename</span> <span class="hljs-string">&quot;<span class="hljs-variable">$after</span>&quot;</span> .png | <span class="hljs-built_in">cut</span> <span class="hljs-attr">-d-</span> <span class="hljs-attr">-f2-</span>)
+  before=<span class="hljs-string">&quot;–&quot;</span>
+  [ <span class="hljs-attr">-f</span> <span class="hljs-string">&quot;shots/before-<span class="hljs-variable">$name</span>.png&quot;</span> ] &amp;&amp; before=<span class="hljs-string">&quot;![before <span class="hljs-variable">$name</span>](<span class="hljs-variable">$link</span>/before-<span class="hljs-variable">$name</span>.png?raw=true)&quot;</span>
+  <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;| <span class="hljs-variable">$name</span> | <span class="hljs-variable">$before</span> | ![after <span class="hljs-variable">$name</span>](<span class="hljs-variable">$link</span>/after-<span class="hljs-variable">$name</span>.png?raw=true) |&quot;</span>
+<span class="hljs-keyword">done</span></code></pre>
+<p>It needs Git 2.42 or newer and the GitHub CLI. In a public repository the pictures are public, so don&#39;t photograph real customer data.</p>
+<p>GitHub also has <a href="https://github.com/orgs/community/discussions/214960">pull request artifacts</a>, in public preview since 7 December 2026: HTML or Markdown pages attached to a commit, with their own tab. pull-desk does not read those yet.</p>
+<h2 id="what-pull-desk-makes-of-them"><a href="#what-pull-desk-makes-of-them">What pull-desk makes of them</a></h2>
+<figure><picture><source media="(max-width:600px) and (prefers-color-scheme:dark)" srcset="../../img/screens-phone-dark.webp" width="780" height="1520"><source media="(max-width:600px)" srcset="../../img/screens-phone.webp" width="780" height="1520"><source media="(prefers-color-scheme:dark)" srcset="../../img/screens-dark.webp" width="2560" height="1600"><img src="../../img/screens.webp" width="2560" height="1600" alt="The Screens part of pull-desk. Two changes are marked with a blue frame, everything that only moved is pale. A line above says: 2 changes, the rest moved 116 px down." loading="lazy"></picture></figure>
+<p>It finds the pairs in the description and compares them: wipe, side by side, flip, or only the differences. It steps through the changes and <a href="../../guides/moved-or-changed/">keeps content that only moved apart from content that changed</a>. Nothing has to be set up for that.</p>
+<p>A pair is recognized by any of these:</p>
+<ul>
+<li>a table with the columns Before and After, Old and New, or Current and Proposed</li>
+<li>a table with a row &quot;Before&quot; and a row &quot;After&quot;</li>
+<li>the words &quot;Before&quot; and &quot;After&quot; above the pictures</li>
+<li>names or alt texts such as <code>cart-before-1440.png</code> and <code>cart-after-1440.png</code></li>
+</ul>
+<p>Two pictures without any of this are never called a pair. Pictures are shown only from GitHub&#39;s own addresses: pasted ones, and files in a repository.</p>
+<p>If you keep pictures on a branch, <code>&quot;screenshots&quot;: { &quot;branch&quot;: &quot;pr-assets&quot; }</code> in the <a href="../../docs/configuration/">configuration</a> also finds files named <code>before-&lt;screen&gt;-&lt;width&gt;.png</code> in a folder named after the issue id in the title.</p>
+<p>Try it with made-up pull requests: <code>npx github:ziebamikolaj/pull-desk --demo</code>, then open &quot;Tick off ingredients while you cook&quot; and Screens.</p>
+</article>
+<div class="after"><p>Read next: <a href="../../guides/moved-or-changed/">Moved or changed</a>, <a href="../../guides/review-agent-pull-requests/">Pull requests by agents</a></p>
+<p>Updated <time datetime="2026-12-25">25 December 2026</time>. <a href="https://github.com/ziebamikolaj/pull-desk/blob/main/docs/screenshots.md">This page on GitHub</a></p></div>
+</main>
+</div>
+<footer class="site"><p>pull-desk, open source under the MIT license</p><a href="../../docs/">Docs</a><a href="https://github.com/ziebamikolaj/pull-desk/issues">Issues</a><a href="../../docs/safety/">Safety</a><a href="../../llms.txt">llms.txt</a><a href="../../fonts/LICENSE.txt">Font licenses</a></footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+node_modules
+cache/
+.env
+*.tgz
+test/shots/
+/pull-desk.config.json
+/research-seo.md

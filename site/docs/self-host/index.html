@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Self-host a GitHub pull request review page | pull-desk</title>
+<meta name="description" content="Run one pull-desk for your team. Everybody signs in with their own GitHub account and acts as themselves. What to set, the OAuth app, a proxy in front, and what the server keeps.">
+<link rel="canonical" href="https://ziebamikolaj.github.io/pull-desk/docs/self-host/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="pull-desk">
+<meta property="og:title" content="Self-host a GitHub pull request review page | pull-desk">
+<meta property="og:description" content="Run one pull-desk for your team. Everybody signs in with their own GitHub account and acts as themselves. What to set, the OAuth app, a proxy in front, and what the server keeps.">
+<meta property="og:url" content="https://ziebamikolaj.github.io/pull-desk/docs/self-host/">
+<meta property="og:image" content="https://ziebamikolaj.github.io/pull-desk/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="pull-desk: review GitHub pull requests on one page. Below it a page before and after a change, divided by a blue line.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","url":"https://ziebamikolaj.github.io/pull-desk/docs/self-host/","dateModified":"2026-12-27","@type":"TechArticle","headline":"One pull-desk for a team","description":"Run one pull-desk for your team. Everybody signs in with their own GitHub account and acts as themselves. What to set, the OAuth app, a proxy in front, and what the server keeps.","author":{"@type":"Organization","name":"pull-desk contributors","url":"https://github.com/ziebamikolaj/pull-desk"},"about":{"@type":"SoftwareApplication","name":"pull-desk","url":"https://ziebamikolaj.github.io/pull-desk/"}}</script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site"><a class="brand" href="../../"><img src="../../icon.svg" width="24" height="24" alt="">pull-desk</a><a href="../../docs/">Docs</a><a href="../../compare/">Compare</a><a class="extra" href="../../docs/faq/">Questions</a><a class="away" href="https://github.com/ziebamikolaj/pull-desk">GitHub</a></header>
+<div class="columns">
+<nav class="list" aria-label="All pages"><h2>Start</h2><ul><li><a href="../../docs/">Get started</a></li><li><a href="../../docs/faq/">Questions</a></li></ul><h2>For your team</h2><ul><li><a href="../../docs/self-host/" aria-current="page">One copy for a team</a></li><li><a href="../../docs/link-on-every-pull-request/">A link on every pull request</a></li><li><a href="../../docs/safety/">What it sends and stores</a></li></ul><h2>Guides</h2><ul><li><a href="../../guides/before-after-screenshots/">Before/after screenshots</a></li><li><a href="../../guides/moved-or-changed/">Moved or changed</a></li><li><a href="../../guides/review-agent-pull-requests/">Pull requests by agents</a></li><li><a href="../../guides/merge-the-commit-you-reviewed/">Merge what you reviewed</a></li></ul><h2>Reference</h2><ul><li><a href="../../docs/configuration/">Configuration</a></li><li><a href="../../docs/api/">Local API</a></li></ul><h2>Alternatives</h2><ul><li><a href="../../compare/">Tools compared</a></li></ul></nav>
+<main id="main">
+<details class="list"><summary>All pages</summary><h2>Start</h2><ul><li><a href="../../docs/">Get started</a></li><li><a href="../../docs/faq/">Questions</a></li></ul><h2>For your team</h2><ul><li><a href="../../docs/self-host/" aria-current="page">One copy for a team</a></li><li><a href="../../docs/link-on-every-pull-request/">A link on every pull request</a></li><li><a href="../../docs/safety/">What it sends and stores</a></li></ul><h2>Guides</h2><ul><li><a href="../../guides/before-after-screenshots/">Before/after screenshots</a></li><li><a href="../../guides/moved-or-changed/">Moved or changed</a></li><li><a href="../../guides/review-agent-pull-requests/">Pull requests by agents</a></li><li><a href="../../guides/merge-the-commit-you-reviewed/">Merge what you reviewed</a></li></ul><h2>Reference</h2><ul><li><a href="../../docs/configuration/">Configuration</a></li><li><a href="../../docs/api/">Local API</a></li></ul><h2>Alternatives</h2><ul><li><a href="../../compare/">Tools compared</a></li></ul></details>
+<article>
+<h1>One pull-desk for a team</h1>
+<p>Run it on a server behind https, with a GitHub OAuth app for the sign-in. Everybody then acts as themselves, with their own rights, and the server keeps no logins. One running copy serves one repository.</p>
+<p>If everybody is happy to run <code>npx github:ziebamikolaj/pull-desk</code> on their own computer, you don&#39;t need any of this.</p>
+<h2 id="1-make-the-oauth-app"><a href="#1-make-the-oauth-app">1. Make the OAuth app</a></h2>
+<p>On GitHub: Settings of the organization (or your own), Developer settings, OAuth Apps, New OAuth App.</p>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><td>Homepage URL</td><td><code>https://review.example.com</code></td></tr><tr><td>Authorization callback URL</td><td><code>https://review.example.com/login/done</code></td></tr></tbody></table>
+<p>Keep the client id and make a client secret. If your organization restricts OAuth apps, an owner has to approve it.</p>
+<h2 id="2-start-it"><a href="#2-start-it">2. Start it</a></h2>
+<p>These settings are needed, whichever way you start it:</p>
+<pre tabindex="0"><code>PULL_DESK_REPO=acme/shop
+PULL_DESK_URL=https://review.example.com
+PULL_DESK_OAUTH_ID=&lt;client id&gt;
+PULL_DESK_OAUTH_SECRET=&lt;client secret&gt;
+PULL_DESK_KEY=&lt;random characters, see below&gt;</code></pre>
+<p><code class="whole">PULL_DESK_KEY</code> encrypts the sign-in cookies and needs at least 32 characters. <code>openssl rand -hex 32</code> makes one. <code class="whole">PULL_DESK_OAUTH_ID</code> is what turns the sign-in on. Without an https address, the secret and the key it refuses to start.</p>
+<h3 id="with-docker"><a href="#with-docker">With Docker</a></h3>
+<p>Put the settings into a file named <code class="whole">.env</code> next to <a href="https://github.com/ziebamikolaj/pull-desk/blob/main/compose.yaml">compose.yaml</a>:</p>
+<pre tabindex="0"><code>git <span class="hljs-built_in">clone</span> https://github.com/ziebamikolaj/pull-desk.git
+<span class="hljs-built_in">cd</span> pull-desk
+<span class="hljs-comment"># write .env, then</span>
+docker compose up <span class="hljs-attr">-d</span> <span class="hljs-attr">--build</span></code></pre>
+<p>It listens on <code class="whole">127.0.0.1:8804</code>, runs without root and can write only to its cache.</p>
+<h3 id="without-docker"><a href="#without-docker">Without Docker</a></h3>
+<p>You need Node.js 22 or newer. Put the settings into a file that only root can read, for example <code class="whole">/etc/pull-desk.env</code>, and add the line <code class="whole">BIND=127.0.0.1</code>. Then install it into a folder and start it with these settings:</p>
+<pre tabindex="0"><code><span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> /opt/pull-desk &amp;&amp; <span class="hljs-built_in">cd</span> /opt/pull-desk
+npm install github:ziebamikolaj/pull-desk
+<span class="hljs-built_in">set</span> <span class="hljs-attr">-a</span>; . /etc/pull-desk.env; <span class="hljs-built_in">set</span> +a
+npx github:ziebamikolaj/pull-desk</code></pre>
+<p>As a systemd service:</p>
+<pre tabindex="0"><code>[Unit]
+Description=pull-desk
+After=network-online.target
+
+[Service]
+DynamicUser=yes
+CacheDirectory=pull-desk
+Environment=PULL_DESK_CACHE=/var/cache/pull-desk
+EnvironmentFile=/etc/pull-desk.env
+WorkingDirectory=/opt/pull-desk
+ExecStart=/usr/bin/node node_modules/pull-desk/bin/pull-desk.mjs
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+<p>A <code>pull-desk.config.json</code> in the working directory is read as usual.</p>
+<h2 id="the-commit-links-back"><a href="#the-commit-links-back">The commit links back</a></h2>
+<p>A merge through a shared copy adds one last line to the text GitHub would write anyway: <code>Review: https://review.example.com/214</code>. So every commit leads to its screenshots and its discussion. To turn it off, set <code>&quot;commitLink&quot;: &quot;off&quot;</code> in the <a href="../../docs/configuration/">settings</a>. For commits without the line, open <code class="whole">/commit/&lt;id&gt;</code> with the first 7 letters or more.</p>
+<h2 id="3-put-a-proxy-in-front"><a href="#3-put-a-proxy-in-front">3. Put a proxy in front</a></h2>
+<p>The proxy does https and has to pass the <code class="whole">Host</code> header on. Every other host name is refused with &quot;Wrong address.&quot;</p>
+<p>Caddy passes it on by itself:</p>
+<pre tabindex="0"><code>review.example.com {
+  reverse_proxy 127.0.0.1:8804
+}</code></pre>
+<p>nginx needs a line for it:</p>
+<pre tabindex="0"><code>location / {
+  proxy_pass http://127.0.0.1:8804;
+  proxy_set_header Host $host;
+}</code></pre>
+<p><code>GET /health</code> answers <code class="whole">{&quot;ok&quot;:true}</code> under any host name, for your monitoring. Without <code class="whole">BIND=127.0.0.1</code> it listens on every network interface, which you need only when the proxy runs on another machine.</p>
+<h2 id="who-gets-in"><a href="#who-gets-in">Who gets in</a></h2>
+<p>Everybody who can read the repository on GitHub with their account. That is asked again every minute, so somebody who leaves the organization is out soon after. For a public repository that means anybody with a GitHub account, each with only their own rights.</p>
+<p>The OAuth app asks for the scope <code class="whole">repo</code>. GitHub has no smaller one that can review and merge in private repositories with an OAuth app. The token travels in an encrypted cookie that only this server can open. It is not written to the disk.</p>
+<h2 id="what-the-server-keeps"><a href="#what-the-server-keeps">What the server keeps</a></h2>
+<ul>
+<li>Pictures from pull requests, in <code class="whole">PULL_DESK_CACHE</code>, for up to 30 days after somebody last looked at them.</li>
+<li>One line in the log for each action: time, login, what, which pull request. No texts.</li>
+</ul>
+<p>Changing <code class="whole">PULL_DESK_KEY</code> signs everybody out. <a href="../../docs/safety/">All about safety</a>.</p>
+<h2 id="update"><a href="#update">Update</a></h2>
+<p>With Docker: <code>git pull</code>, then <code>docker compose up -d --build</code>. Without: <code>npm install github:ziebamikolaj/pull-desk</code> in the folder, then restart the service. Notes people have not sent yet are in their browsers and stay.</p>
+</article>
+<div class="after"><p>Read next: <a href="../../docs/link-on-every-pull-request/">A link on every pull request</a>, <a href="../../docs/safety/">What it sends and stores</a></p>
+<p>Updated <time datetime="2026-12-27">27 December 2026</time>. <a href="https://github.com/ziebamikolaj/pull-desk/blob/main/docs/hosting.md">This page on GitHub</a></p></div>
+</main>
+</div>
+<footer class="site"><p>pull-desk, open source under the MIT license</p><a href="../../docs/">Docs</a><a href="https://github.com/ziebamikolaj/pull-desk/issues">Issues</a><a href="../../docs/safety/">Safety</a><a href="../../llms.txt">llms.txt</a><a href="../../fonts/LICENSE.txt">Font licenses</a></footer>
+</body>
+</html>

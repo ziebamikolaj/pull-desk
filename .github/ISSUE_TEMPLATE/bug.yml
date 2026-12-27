@@ -1,0 +1,43 @@
+name: Something is wrong
+description: The page shows the wrong thing, breaks, or does something you did not expect.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Leave out names, code and pictures from private repositories. The best report is one that shows the problem on a public pull request or in the demo (`npx github:ziebamikolaj/pull-desk --demo`).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      placeholder: "I opened … and clicked … It said … I expected …"
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes:
+      label: Where can it be seen?
+      description: A public pull request, or "in the demo". Leave it empty if it only happens in a private repository.
+      placeholder: https://github.com/owner/repo/pull/123
+  - type: dropdown
+    id: how
+    attributes:
+      label: How do you run it?
+      options: [npx github:ziebamikolaj/pull-desk, npx github:ziebamikolaj/pull-desk --demo, Hosted with GitHub sign-in, From a clone]
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: "`npx github:ziebamikolaj/pull-desk --version`, `node --version`, your browser and system."
+      placeholder: 0.1.0, Node 24.24.0, Firefox 150 on macOS
+    validations: { required: true }
+  - type: textarea
+    id: config
+    attributes:
+      label: Your pull-desk.config.json, if you have one
+      description: Without passwords and private addresses.
+      render: json
+  - type: textarea
+    id: log
+    attributes:
+      label: What the terminal or the browser console says
+      render: text

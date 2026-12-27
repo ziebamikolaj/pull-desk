@@ -1,0 +1,50 @@
+# pull-desk
+
+> pull-desk is an open source, self-hosted review page for GitHub pull requests. It puts before/after screenshots side by side, says which pull requests are ready for you and why, shows the code in reading order, points at what broke in a failed check, and merges only the commit you saw.
+
+It works with any language, runs on your computer with your GitHub login, and is not an AI reviewer: it helps a person review, including the pull requests that coding agents write.
+
+```sh
+npx github:ziebamikolaj/pull-desk --demo          # made-up pull requests, no account, no network
+npx github:ziebamikolaj/pull-desk owner/repo      # any repository on github.com you can read
+npx github:ziebamikolaj/pull-desk owner/repo --dry   # the same, but nothing is sent
+```
+
+- Needs Node.js 22 or newer and a GitHub login (`gh auth login` or `GITHUB_TOKEN`). The demo needs no login.
+- Works with repositories on github.com. Not with GitHub Enterprise Server, GitLab or Bitbucket.
+- Approve, comment and merge are real and act as the person who is logged in. With `--dry` nothing is sent.
+- The before/after screenshots come from the description of the pull request.
+- Version 0.1.0, tested on Linux with Chromium. Firefox, Safari, macOS and Windows have not been tried yet.
+- One repository per running copy. It does not take screenshots, find bugs or handle stacked pull requests.
+- MIT license. Source: https://github.com/ziebamikolaj/pull-desk
+
+## Start
+
+- [Get started](https://ziebamikolaj.github.io/pull-desk/docs/): Open the pull requests of any GitHub repository in pull-desk with one command. No setup file, no account to create, a demo without network, and a dry run that sends nothing.
+- [Questions](https://ziebamikolaj.github.io/pull-desk/docs/faq/): Which languages does it work with, does it use AI, does it send code anywhere, where do the screenshots come from, does it work with GitHub Enterprise or GitLab. Short answers.
+
+## For your team
+
+- [One pull-desk for a team](https://ziebamikolaj.github.io/pull-desk/docs/self-host/): Run one pull-desk for your team. Everybody signs in with their own GitHub account and acts as themselves. What to set, the OAuth app, a proxy in front, and what the server keeps.
+- [A link on every pull request](https://ziebamikolaj.github.io/pull-desk/docs/link-on-every-pull-request/): A GitHub Actions workflow that puts a link to your review page at the top of every pull request description, for new ones and for those that are already open.
+- [What it sends and stores](https://ziebamikolaj.github.io/pull-desk/docs/safety/): What pull-desk can do with your GitHub access, which rules every merge and approval goes through, where your data goes and what is kept. In plain words, with the places in the code.
+
+## Guides
+
+- [Before and after screenshots in a GitHub pull request](https://ziebamikolaj.github.io/pull-desk/guides/before-after-screenshots/): Put a table with Before and After columns into the pull request description. How to take matching pairs with Playwright, where to keep them when a script or an agent makes them, and what makes a pair useful.
+- [Tell moved content from real changes in a screenshot diff](https://ziebamikolaj.github.io/pull-desk/guides/moved-or-changed/): One new line pushes everything below it down, and a pixel comparison calls the whole page changed. Why that happens, how to line the pictures up again, and when it cannot work.
+- [How to review pull requests written by coding agents](https://ziebamikolaj.github.io/pull-desk/guides/review-agent-pull-requests/): Decide what needs you first, read the decision before the code, look at the screens, and merge only what you saw. With a block for AGENTS.md or CLAUDE.md that makes Claude Code, Codex, Cursor and Copilot write descriptions you can review from.
+- [Merge only the commit you reviewed on GitHub](https://ziebamikolaj.github.io/pull-desk/guides/merge-the-commit-you-reviewed/): Someone pushes after you approved, and the merge takes a commit nobody looked at. Two branch rules against it, and how to send the commit along with gh or the GitHub API so the merge is refused.
+
+## Reference
+
+- [Configuration](https://ziebamikolaj.github.io/pull-desk/docs/configuration/): Every setting of pull-desk with its default. The file is optional. Issue links, previews, deploys, an AI review bot, screenshots on a branch, and headings in other languages.
+- [The API behind the page](https://ziebamikolaj.github.io/pull-desk/docs/api/): What the pull-desk server answers to its own page. Read the queue, a pull request, its files, screenshots, checks and failure logs as JSON on localhost, for scripts and for people who change the page.
+
+## Alternatives
+
+- [Alternatives to GitHub's pull request page, compared](https://ziebamikolaj.github.io/pull-desk/compare/): GitHub's own page, Graphite, Reviewable, CodeRabbit, Pyor, DiffNotes, pulls.review, difit and visual test tools next to pull-desk. What each is for, when to pick it, with links and the date we checked.
+
+## Everything in one file
+
+- [llms-full.txt](https://ziebamikolaj.github.io/pull-desk/llms-full.txt): the text of all pages above

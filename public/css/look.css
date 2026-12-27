@@ -1,0 +1,45 @@
+/* thumbnails, everywhere */
+.thumb{position:relative;display:block;width:100%;aspect-ratio:16/10;overflow:hidden;border-radius:var(--r2);background:var(--side);border:1px solid var(--line)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}.thumb.tall img{object-fit:contain}
+.thumb .half{clip-path:inset(0 0 0 50%)}.thumb:has(.half)::after{content:"";position:absolute;inset:0 auto 0 calc(50% - 1px);width:2px;background:var(--is)}
+.thumb.crop img{inset:auto;height:auto;max-width:none}.thumb.gone img{filter:grayscale(1);opacity:.45}
+/* the part */
+.look{display:grid;grid-template-columns:212px minmax(0,1fr);height:calc(100dvh - var(--top) - 1px)}
+.screens{overflow-y:auto;border-right:1px solid var(--line);padding:12px 12px 12px calc(var(--page) - 8px);display:flex;flex-direction:column;gap:4px}
+.screens button{flex:none;border:0;background:none;border-radius:var(--r3);padding:8px;text-align:left;font-weight:500;font-size:13px;line-height:20px}.screens button:hover{background:var(--side)}.screens button[aria-current=true]{background:var(--side);box-shadow:inset 0 0 0 2px var(--ink)}
+.screens button:focus-visible{outline-offset:-4px}.screens .thumb{margin-bottom:4px}.screens span,.screens small{display:block}.screens small{color:var(--dim);font-weight:400}.screens small:empty{display:none}
+.stagebox{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) auto;min-height:0}
+.kit{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px 16px;border-bottom:1px solid var(--line)}
+.which{display:flex;align-items:center;gap:8px;margin-right:auto}.which p{margin:0}.which span{color:var(--dim);margin-left:4px}.pick{display:none}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;flex:none}.seg button{border:0;background:none;padding:0 12px;height:30px;color:var(--dim);font-weight:500}.seg button+button{border-left:1px solid var(--line)}.seg button:hover{color:var(--ink)}.seg button[aria-pressed=true]{background:var(--side);color:var(--ink)}.seg button:focus-visible{outline-offset:-2px}
+.onewidth{display:none}
+.stage{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;background:var(--stage)}.stage>.wait{grid-row:1/3;align-self:center}
+.caps{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px 16px;padding:8px 16px 0;min-height:48px}
+.steps{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 8px}.found{min-width:80px;text-align:center;font-weight:500;font-variant-numeric:tabular-nums}.aside{color:var(--dim)}.aside:not(:empty){margin-left:8px}
+.tag{justify-self:start;padding:0 8px;border-radius:var(--r1);font-size:13px;line-height:24px;font-weight:500;color:#fff;background:#3b3f46}.tag.now{justify-self:end;background:var(--fill)}
+.panes{display:flex;min-height:0}.pane{position:relative;flex:1;overflow:auto;display:grid;place-content:safe center;outline-offset:-2px;overscroll-behavior:contain}.pane+.pane{border-left:1px solid var(--line)}
+.frame{position:relative;background:var(--bg);overflow:hidden;overflow:clip;box-shadow:0 1px 3px #0003,0 8px 32px #0002;margin:16px}
+.lay{position:absolute;inset:0;overflow:hidden}.frame img{position:absolute;height:auto;max-width:none;user-select:none}
+.frame.wipe{cursor:ew-resize}.frame .left{clip-path:inset(0 calc(100% - var(--at)) 0 0)}.frame .right{clip-path:inset(0 0 0 var(--at))}
+.frame.tap{cursor:pointer}.frame.tap.after .old,.frame.tap:not(.after) .new{visibility:hidden}.pale{opacity:.28;filter:grayscale(1)}
+/* 44 px to grab, 2 px to see. The handle stays in the middle of what is visible, because the pane scrolls and the frame only clips */
+.frame .bar{display:block;position:absolute;inset:0 auto 0 calc(var(--at) - 22px);width:44px;padding:0;touch-action:pan-y pinch-zoom;outline:none}.frame .bar::before{content:"";position:absolute;inset:0 21px;background:var(--is)}
+.frame .bar::after{content:"";position:sticky;display:block;top:calc(50% - 16px);width:32px;height:32px;margin:0 6px;border-radius:50%;background:var(--is) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4.5 2.5 8 6 11.5M10 4.5 13.5 8 10 11.5'/%3E%3C/svg%3E") center/16px no-repeat}
+.frame .bar:focus-visible::after{outline:2px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 2px var(--bg)}
+.marks i{position:absolute;overflow:hidden;outline:2px solid var(--is);border-radius:3px}.marks .old{outline:2px dashed var(--was)}
+.spot{position:absolute;inset:0;pointer-events:none}.spot i{position:absolute;outline:2px solid var(--is);outline-offset:4px;border-radius:3px;animation:spot 1.6s .6s forwards}@keyframes spot{to{outline-color:color-mix(in srgb,var(--is) 30%,transparent)}}
+.jots{width:320px;overflow:auto;padding:16px;border-left:1px solid var(--line)}.jots[hidden]{display:none}
+@media(max-width:1400px){.zooms button:nth-child(2){display:none}}
+@media(max-width:1099px){.look{grid-template-columns:180px minmax(0,1fr)}.screens{padding-left:8px}.jots{width:280px}}
+@media(max-width:700px){
+  .look{grid-template:minmax(0,1fr)/minmax(0,1fr)}.screens{display:none}
+  .stagebox{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}.kit{gap:4px 8px;padding:4px 8px}.which{flex:1 0 100%;margin:0}.which p{display:none}
+  .pick{display:block;flex:1;height:44px;padding:0 8px;border:1px solid var(--line);border-radius:var(--r2);background:var(--bg);font-size:16px;font-weight:500;text-overflow:ellipsis}.zooms,.widths,.modes [data-mode=side]{display:none}.onewidth{display:inline-flex}.modes{margin-right:auto}.kit .seg button,.kit>.btn{padding:0 8px}
+  .caps{padding:0 8px;min-height:44px}.steps{gap:0}.aside{flex-basis:100%;text-align:center;font-size:13px;line-height:16px;margin:0!important;padding-bottom:4px}.aside:empty{display:none}.frame{margin:0}
+  .jots{width:auto;max-height:45dvh;border-left:0;border-top:1px solid var(--line);padding:8px}
+}
+@media(pointer:coarse){.seg button{height:44px}}
+/* very low windows: a phone on its side, or 400% zoom */
+@media(max-height:500px){.screens{display:none}.look{grid-template:minmax(0,1fr)/minmax(0,1fr);height:auto}.stage{grid-template-rows:auto 84dvh}}
+@media(forced-colors:active){.frame .bar::before,.frame .bar::after{background-color:Highlight}.thumb:has(.half)::after{background:Highlight}}
+@media(prefers-reduced-motion:reduce){.spot i{animation:none}}

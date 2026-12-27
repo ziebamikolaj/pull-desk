@@ -1,0 +1,6 @@
+# Everybody is welcome: search engines, assistants and the crawlers that models learn from.
+# Crawlers read this file only at the top of a host, so it counts once the site has its own domain.
+User-agent: *
+Allow: /
+
+Sitemap: https://ziebamikolaj.github.io/pull-desk/sitemap.xml

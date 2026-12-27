@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Put a pull-desk link on every pull request | pull-desk</title>
+<meta name="description" content="A GitHub Actions workflow that puts a link to your review page at the top of every pull request description, for new ones and for those that are already open.">
+<link rel="canonical" href="https://ziebamikolaj.github.io/pull-desk/docs/link-on-every-pull-request/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="pull-desk">
+<meta property="og:title" content="Put a pull-desk link on every pull request | pull-desk">
+<meta property="og:description" content="A GitHub Actions workflow that puts a link to your review page at the top of every pull request description, for new ones and for those that are already open.">
+<meta property="og:url" content="https://ziebamikolaj.github.io/pull-desk/docs/link-on-every-pull-request/">
+<meta property="og:image" content="https://ziebamikolaj.github.io/pull-desk/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="pull-desk: review GitHub pull requests on one page. Below it a page before and after a change, divided by a blue line.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","url":"https://ziebamikolaj.github.io/pull-desk/docs/link-on-every-pull-request/","dateModified":"2026-12-25","@type":"TechArticle","headline":"A link on every pull request","description":"A GitHub Actions workflow that puts a link to your review page at the top of every pull request description, for new ones and for those that are already open.","author":{"@type":"Organization","name":"pull-desk contributors","url":"https://github.com/ziebamikolaj/pull-desk"},"about":{"@type":"SoftwareApplication","name":"pull-desk","url":"https://ziebamikolaj.github.io/pull-desk/"}}</script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site"><a class="brand" href="../../"><img src="../../icon.svg" width="24" height="24" alt="">pull-desk</a><a href="../../docs/">Docs</a><a href="../../compare/">Compare</a><a class="extra" href="../../docs/faq/">Questions</a><a class="away" href="https://github.com/ziebamikolaj/pull-desk">GitHub</a></header>
+<div class="columns">
+<nav class="list" aria-label="All pages"><h2>Start</h2><ul><li><a href="../../docs/">Get started</a></li><li><a href="../../docs/faq/">Questions</a></li></ul><h2>For your team</h2><ul><li><a href="../../docs/self-host/">One copy for a team</a></li><li><a href="../../docs/link-on-every-pull-request/" aria-current="page">A link on every pull request</a></li><li><a href="../../docs/safety/">What it sends and stores</a></li></ul><h2>Guides</h2><ul><li><a href="../../guides/before-after-screenshots/">Before/after screenshots</a></li><li><a href="../../guides/moved-or-changed/">Moved or changed</a></li><li><a href="../../guides/review-agent-pull-requests/">Pull requests by agents</a></li><li><a href="../../guides/merge-the-commit-you-reviewed/">Merge what you reviewed</a></li></ul><h2>Reference</h2><ul><li><a href="../../docs/configuration/">Configuration</a></li><li><a href="../../docs/api/">Local API</a></li></ul><h2>Alternatives</h2><ul><li><a href="../../compare/">Tools compared</a></li></ul></nav>
+<main id="main">
+<details class="list"><summary>All pages</summary><h2>Start</h2><ul><li><a href="../../docs/">Get started</a></li><li><a href="../../docs/faq/">Questions</a></li></ul><h2>For your team</h2><ul><li><a href="../../docs/self-host/">One copy for a team</a></li><li><a href="../../docs/link-on-every-pull-request/" aria-current="page">A link on every pull request</a></li><li><a href="../../docs/safety/">What it sends and stores</a></li></ul><h2>Guides</h2><ul><li><a href="../../guides/before-after-screenshots/">Before/after screenshots</a></li><li><a href="../../guides/moved-or-changed/">Moved or changed</a></li><li><a href="../../guides/review-agent-pull-requests/">Pull requests by agents</a></li><li><a href="../../guides/merge-the-commit-you-reviewed/">Merge what you reviewed</a></li></ul><h2>Reference</h2><ul><li><a href="../../docs/configuration/">Configuration</a></li><li><a href="../../docs/api/">Local API</a></li></ul><h2>Alternatives</h2><ul><li><a href="../../compare/">Tools compared</a></li></ul></details>
+<article>
+<h1>A link on every pull request</h1>
+<p>Copy the workflow below to <code>.github/workflows/pull-desk-link.yml</code> on your default branch and change <code class="whole">PULL_DESK_URL</code>. From then on every new pull request starts with &quot;Open in pull-desk&quot;. It needs <a href="../../docs/self-host/">a shared pull-desk</a>, because the link has to work for everybody.</p>
+<p><strong>For the pull requests that are already open:</strong> on GitHub open Actions, Review link, and press &quot;Run workflow&quot; once.</p>
+<p>When somebody, or an agent, rewrites the description and the link gets lost, the workflow puts it back. pull-desk knows the line by its marker <code>&lt;!-- pull-desk --&gt;</code> and doesn&#39;t show it on its own page.</p>
+<h2 id="the-workflow"><a href="#the-workflow">The workflow</a></h2>
+<pre tabindex="0"><code><span class="hljs-comment"># Puts a link to your hosted pull-desk on top of every pull request description, and puts it back when somebody,</span>
+<span class="hljs-comment"># or an agent, rewrites the description. Copy it to .github/workflows/pull-desk-link.yml on the default branch</span>
+<span class="hljs-comment"># and change the address. For the pull requests that are open already: Actions, Review link, Run workflow.</span>
+<span class="hljs-attr">name:</span> <span class="hljs-string">Review</span> <span class="hljs-string">link</span>
+
+<span class="hljs-attr">on:</span>
+  <span class="hljs-comment"># &quot;_target&quot; so that it may also edit pull requests from forks. That is safe here: nothing of the pull request</span>
+  <span class="hljs-comment"># is checked out or run, and its text never becomes part of the script.</span>
+  <span class="hljs-attr">pull_request_target:</span>
+    <span class="hljs-attr">types:</span> [<span class="hljs-string">opened</span>, <span class="hljs-string">edited</span>, <span class="hljs-string">reopened</span>]
+  <span class="hljs-attr">workflow_dispatch:</span>
+  <span class="hljs-comment"># What other workflows open or edit with GITHUB_TOKEN starts nothing here. If yours do that, look at all of them now and then:</span>
+  <span class="hljs-comment"># schedule: [{ cron: &#x27;17 */3 * * *&#x27; }]</span>
+
+<span class="hljs-attr">permissions:</span>
+  <span class="hljs-attr">pull-requests:</span> <span class="hljs-string">write</span>
+
+<span class="hljs-comment"># one at a time for each pull request</span>
+<span class="hljs-attr">concurrency:</span>
+  <span class="hljs-attr">group:</span> <span class="hljs-string">review-link-${{</span> <span class="hljs-string">github.event.pull_request.number</span> <span class="hljs-string">||</span> <span class="hljs-string">&#x27;all&#x27;</span> <span class="hljs-string">}}</span>
+
+<span class="hljs-attr">jobs:</span>
+  <span class="hljs-attr">link:</span>
+    <span class="hljs-attr">runs-on:</span> <span class="hljs-string">ubuntu-latest</span>
+    <span class="hljs-attr">timeout-minutes:</span> <span class="hljs-number">10</span>
+    <span class="hljs-attr">env:</span>
+      <span class="hljs-attr">PULL_DESK_URL:</span> <span class="hljs-string">https://review.example.com</span>
+      <span class="hljs-attr">GH_TOKEN:</span> <span class="hljs-string">${{</span> <span class="hljs-string">github.token</span> <span class="hljs-string">}}</span>
+      <span class="hljs-attr">GH_REPO:</span> <span class="hljs-string">${{</span> <span class="hljs-string">github.repository</span> <span class="hljs-string">}}</span>
+      <span class="hljs-attr">NUMBER:</span> <span class="hljs-string">${{</span> <span class="hljs-string">github.event.pull_request.number</span> <span class="hljs-string">}}</span>
+    <span class="hljs-attr">steps:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">shell:</span> <span class="hljs-string">bash</span>
+        <span class="hljs-attr">run:</span> <span class="hljs-string">|
+          link () {
+            # The text is read now, not taken from the event: it may have changed since.
+            local was now
+            was=$(gh api &quot;repos/$GH_REPO/pulls/$1&quot; --jq &#x27;.body // &quot;&quot;&#x27; | tr -d &#x27;\r&#x27;) || return 1
+            # pull-desk leaves out the line with this marker. It has to be HTML: GitHub reads no Markdown on a line that starts with a comment.
+            now=$(printf &#x27;&lt;!-- pull-desk --&gt;&lt;a href=&quot;%s/%s&quot;&gt;Open in pull-desk&lt;/a&gt;\n\n&#x27; &quot;${PULL_DESK_URL%/}&quot; &quot;$1&quot;
+              sed &#x27;/^&lt;!-- pull-desk --&gt;/d&#x27; &lt;&lt;&lt; &quot;$was&quot; | sed &#x27;/[^[:space:]]/,$!d&#x27;)
+            if [ &quot;$now&quot; = &quot;$was&quot; ]; then return; fi
+            if [ &quot;${#now}&quot; -gt 65536 ]; then echo &quot;::warning::#$1 has no room left for the link&quot;; return; fi
+            # An edit made with this token starts no workflow, so this can&#x27;t go round in circles.
+            printf &#x27;%s&#x27; &quot;$now&quot; | gh api -X PATCH &quot;repos/$GH_REPO/pulls/$1&quot; -F body=@- --silent || return 1
+            echo &quot;#$1 has the link&quot;
+          }
+          if [ -n &quot;$NUMBER&quot; ]; then link &quot;$NUMBER&quot;; exit; fi
+          for n in $(gh api --paginate &quot;repos/$GH_REPO/pulls?state=open&amp;per_page=100&quot; --jq &#x27;.[].number&#x27;); do
+            link &quot;$n&quot; || echo &quot;::warning::#$n was left as it is&quot;
+            sleep 1
+          done</span></code></pre>
+<h2 id="is-pull_request_target-safe-here"><a href="#is-pull_request_target-safe-here">Is <code>pull_request_target</code> safe here?</a></h2>
+<p>Yes, as it is. That event may edit pull requests from forks, which is why it is needed. It becomes dangerous when a workflow runs code from the pull request. This one checks nothing out, and the description never becomes part of the script. Keep it that way when you change it.</p>
+<h2 id="without-a-server"><a href="#without-a-server">Without a server</a></h2>
+<p>Everybody who runs <code>npx github:ziebamikolaj/pull-desk</code> on the default port can use <code>http://localhost:8804/123</code>. That is a good bookmark, but not a link for a description that others read.</p>
+</article>
+<div class="after"><p>Read next: <a href="../../docs/self-host/">One copy for a team</a>, <a href="../../guides/review-agent-pull-requests/">Pull requests by agents</a></p>
+<p>Updated <time datetime="2026-12-25">25 December 2026</time>. <a href="https://github.com/ziebamikolaj/pull-desk/blob/main/docs/link.md">This page on GitHub</a></p></div>
+</main>
+</div>
+<footer class="site"><p>pull-desk, open source under the MIT license</p><a href="../../docs/">Docs</a><a href="https://github.com/ziebamikolaj/pull-desk/issues">Issues</a><a href="../../docs/safety/">Safety</a><a href="../../llms.txt">llms.txt</a><a href="../../fonts/LICENSE.txt">Font licenses</a></footer>
+</body>
+</html>
