@@ -225,6 +225,6 @@ test('settings that hide something say so', () => {
   try {
     const c = read({ repo: 'a/b', generated: ['^src/api/'], sensitive: ['^cart/', '!^\\.github/'], quietBots: ['x\u001b[2J'] }); assert.deepEqual(['src/api/a.ts', '.github/workflows/x.yml', 'cart/a.ts', 'pnpm-lock.yaml', 'src/auth/x.ts'].map((f) => R.setAside(f, c)), ['folded', 'unmarked', null, null, null])
     const lines = told({ ...c, instead: 'a/c' }).join('\n'); assert.match(lines, /^Settings from .*c\.json\n.*name a\/b, but this folder comes from a\/c\.\n.*Folded as generated: "\^src\/api\/"\n.*Never marked as sensitive: .*github.*\n.*Comments folded from: "x\\u001b/); assert.ok(!lines.includes('\u001b'), 'nothing that moves the cursor')
-    assert.equal(told(read({ repo: 'a/b' })).length, 1); assert.deepEqual(told({ file: null }), [])
+    assert.equal(told({ ...read({ repo: 'a/b' }), instead: null }).length, 1); assert.deepEqual(told({ file: null }), [])
   } finally { fs.rmSync(dir, { recursive: true, force: true }) }
 })
