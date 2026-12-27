@@ -1,17 +1,49 @@
 {
   "name": "pull-desk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Self-hosted review page for GitHub pull requests, with before/after screenshots, a review queue and safe merges",
-  "keywords": ["code-review", "pull-request", "pull-requests", "github", "review", "diff", "diff-viewer", "screenshot", "visual-diff", "before-after", "image-diff", "self-hosted", "cli", "coding-agents", "claude-code", "codex"],
+  "keywords": [
+    "code-review",
+    "pull-request",
+    "pull-requests",
+    "github",
+    "review",
+    "diff",
+    "diff-viewer",
+    "screenshot",
+    "visual-diff",
+    "before-after",
+    "image-diff",
+    "self-hosted",
+    "cli",
+    "coding-agents",
+    "claude-code",
+    "codex"
+  ],
   "license": "MIT",
   "author": "pull-desk contributors",
   "homepage": "https://ziebamikolaj.github.io/pull-desk/",
-  "repository": { "type": "git", "url": "git+https://github.com/ziebamikolaj/pull-desk.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ziebamikolaj/pull-desk.git"
+  },
   "bugs": "https://github.com/ziebamikolaj/pull-desk/issues",
   "type": "module",
-  "bin": { "pull-desk": "bin/pull-desk.mjs" },
-  "engines": { "node": ">=22" },
-  "files": ["bin", "src", "public", "demo", "config.schema.json", "pull-desk.config.example.json", "THIRD-PARTY-NOTICES.md"],
+  "bin": {
+    "pull-desk": "bin/pull-desk.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "bin",
+    "src",
+    "public",
+    "demo",
+    "config.schema.json",
+    "pull-desk.config.example.json",
+    "THIRD-PARTY-NOTICES.md"
+  ],
   "scripts": {
     "start": "node bin/pull-desk.mjs",
     "demo": "node bin/pull-desk.mjs --demo",

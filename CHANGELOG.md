@@ -2,7 +2,7 @@
 
 All changes that matter to people who use pull-desk. Versions follow [semantic versioning](https://semver.org): until 1.0, a new minor version may change the config or the addresses under `/api`.
 
-## Unreleased
+## 0.1.1
 
 - The demo runs in the browser, too: https://ziebamikolaj.github.io/pull-desk/try/
 - The line on a screenshot in the overview can be pulled. A click still opens the comparison.

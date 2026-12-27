@@ -14,7 +14,7 @@ npx pull-desk owner/repo --dry   # the same, but nothing is sent
 - Works with repositories on github.com. Not with GitHub Enterprise Server, GitLab or Bitbucket.
 - Approve, comment and merge are real and act as the person who is logged in. With `--dry` nothing is sent.
 - The before/after screenshots come from the description of the pull request.
-- Version 0.1.0, tested on Linux with Chromium. Firefox, Safari, macOS and Windows have not been tried yet.
+- Version 0.1.1, tested on Linux with Chromium. Firefox, Safari, macOS and Windows have not been tried yet.
 - One repository per running copy. It does not take screenshots, find bugs or handle stacked pull requests.
 - MIT license. Source: https://github.com/ziebamikolaj/pull-desk
 
