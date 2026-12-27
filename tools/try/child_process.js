@@ -1,0 +1,1 @@
+const none = () => { throw new Error('There are no programs here.') }; export const execFile = none; export const execFileSync = none; export const spawnSync = () => ({ status: 1, stdout: '' }); export default { execFile, execFileSync, spawnSync }

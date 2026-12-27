@@ -5,11 +5,11 @@ pull-desk is an open source, self-hosted review page for GitHub pull requests. I
 ---
 
 Source: https://ziebamikolaj.github.io/pull-desk/docs/
-Updated: 2026-12-25
+Updated: 2026-12-27
 
 # Get started
 
-Run this and open the address it prints. The demo has made-up pull requests, so you can click anything, also Merge.
+[Try it in your browser](https://ziebamikolaj.github.io/pull-desk/try/), or run the same demo on your computer and open the address it prints. The pull requests are made up, so you can click anything, also Merge.
 
 ```sh
 npx pull-desk --demo

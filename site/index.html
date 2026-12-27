@@ -33,11 +33,15 @@
 <p class="lead">pull-desk is an open source, self-hosted review page for GitHub pull requests. It puts before/after screenshots side by side, says which pull requests are ready for you and why, shows the code in reading order, points at what broke in a failed check, and merges only the commit you saw.</p>
 <p class="second">It works with any language, runs on your computer with your GitHub login, and is not an AI reviewer: it helps a person review, including the pull requests that coding agents write.</p>
 </div>
+<div class="start">
+<a class="try" href="try/">Try it in your browser</a>
+<p>The real page with made-up pull requests. Click anything, also Merge.</p>
 <dl class="run">
 <div><dt><code>npx pull-desk --demo</code></dt><dd>Made-up pull requests. No account, no network.</dd></div>
 <div><dt><code>npx pull-desk owner/repo</code></dt><dd>Any repository on github.com you can read. Nothing to add to it.</dd></div>
 <div><dt><code>npx pull-desk owner/repo --dry</code></dt><dd>The same, but nothing you do is sent.</dd></div>
 </dl>
+</div>
 </div>
 </div>
 <div class="stage"><!-- picture: wipe now --><picture><source media="(max-width:600px) and (prefers-color-scheme:dark)" srcset="img/wipe-phone-dark.webp" width="780" height="1520"><source media="(max-width:600px)" srcset="img/wipe-phone.webp" width="780" height="1520"><source media="(prefers-color-scheme:dark)" srcset="img/wipe-dark.webp" width="2560" height="1600"><img src="img/wipe.webp" width="2560" height="1600" alt="The Screens part of a pull request in pull-desk. A blue line divides a recipe page: the old version on the left, the new one with a progress bar and boxes to tick on the right. Above it stands: 2 changes, the rest moved 116 px down." fetchpriority="high"></picture><!-- /picture --></div>

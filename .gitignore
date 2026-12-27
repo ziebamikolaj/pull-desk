@@ -3,5 +3,6 @@ cache/
 .env
 *.tgz
 test/shots/
+/site/try/
 /pull-desk.config.json
 /research-seo.md

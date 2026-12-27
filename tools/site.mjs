@@ -182,7 +182,11 @@ ${GROUPS.map(([title, l]) => `## ${title}\n\n${l.map((x) => byFile.get(x + '.md'
 const plain = (p) => p.md.replace(/<!-- \/?(?:keys|file)[^>]*-->\n?/g, '').replace(/\]\(([\w-]+\.md)(#[^)]*)?\)/g, (_, f, a) => `](${url(byFile.get(f))}${a ?? ''})`).replace(/!\[([^\]]*)\]\(\.\.\/site\/img\/([\w-]+\.webp)\)/g, (_, alt, f) => `![${alt}](${HOME}img/${f})`).trim()
 const out = new Map([
   ...pages.map((p) => [`${p.path.slice(1)}index.html`, whole(p)]),
-  ['404.html', `${headOf({ title: 'Nothing here | pull-desk', description: 'This page does not exist.', up: HOME, robots: 'noindex' })}
+  ['404.html', `${headOf({ title: 'Nothing here | pull-desk', description: 'This page does not exist.', up: HOME, robots: 'noindex' }).replace('<head>\n', `<head>\n<script>
+// The demo in /try/ makes its own addresses, such as /try/214/look. A reload asks for them here.
+{ const m = /^(.*\\/try)(\\/.+)$/.exec(location.pathname); if (m) location.replace(m[1] + '/?at=' + encodeURIComponent(m[2] + location.search) + location.hash) }
+</script>
+`)}
 <body>
 ${framed('header', { path: '*' })}
 <main class="nothing"><h1>Nothing here</h1><p>This address leads nowhere. Start from the <a href="${HOME}">home page</a> or the <a href="${HOME}docs/">docs</a>.</p></main>
@@ -216,13 +220,13 @@ const every = new Map([['index.html', home], ...[...out].filter(([f]) => f.endsW
 for (const [file, h] of every) {
   for (const [, to] of h.matchAll(/ (?:href|src|srcset)="([^"]*)"/g)) {
     const here = to.startsWith(HOME) ? '/' + to.slice(HOME.length) : to; if (/^(https?|mailto):/.test(here)) { if (/^http:/.test(here)) bad.push(`site/${file}: ${to} is not https`); continue }
-    const u = new URL(here, 'http://x/' + file); const f = (u.pathname.slice(1) + (u.pathname.endsWith('/') ? 'index.html' : '')); const ok = every.has(f) || fs.existsSync(path.join(SITE, f))
+    const u = new URL(here, 'http://x/' + file); const f = (u.pathname.slice(1) + (u.pathname.endsWith('/') ? 'index.html' : '')); const ok = every.has(f) || f === 'try/index.html' || fs.existsSync(path.join(SITE, f)) // try/ is built with the site, see try.mjs
     if (!ok) bad.push(`site/${file}: ${to} leads nowhere`); else if (u.hash && !ids.get(f)?.has(decodeURIComponent(u.hash.slice(1)))) bad.push(`site/${file}: ${to} has no such place`)
   }
   for (const img of h.match(/<img\b[^>]*>/g) ?? []) if (!/ alt="/.test(img) || !/ width="/.test(img)) bad.push(`site/${file}: a picture without alt or size: ${img.slice(0, 80)}`)
   const title = /<title>(.*?)<\/title>/.exec(h)?.[1]; if (titles.has(title)) bad.push(`site/${file} and site/${titles.get(title)} have the same title`); titles.set(title, file)
   if ((h.match(/<h1[ >]/g) ?? []).length !== 1) bad.push(`site/${file} needs exactly one h1`)
-  const said = [...h.matchAll(/<script\b([^>]*)>/g)].filter((m) => !m[1].includes('ld+json')); if (said.length) bad.push(`site/${file} has a script`)
+  const said = [...h.matchAll(/<script\b([^>]*)>/g)].filter((m) => !m[1].includes('ld+json')); if (said.length && file !== '404.html') bad.push(`site/${file} has a script`) // (404 leads a reload of the demo back into it)
   for (const [, j] of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) try { JSON.parse(j) } catch { bad.push(`site/${file}: the JSON-LD is broken`) }
 }
 for (const [, f, a] of read('README.md').matchAll(/\]\((?!https?:)([^)#]+)(#[^)]*)?\)/g)) if (!fs.existsSync(path.join(ROOT, f))) bad.push(`README.md: ${f}${a ?? ''} leads nowhere`)

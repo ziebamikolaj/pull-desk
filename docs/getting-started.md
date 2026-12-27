@@ -2,11 +2,11 @@
 path: /docs/
 title: Get started with pull-desk
 description: Open the pull requests of any GitHub repository in pull-desk with one command. No setup file, no account to create, a demo without network, and a dry run that sends nothing.
-updated: 2026-12-25
+updated: 2026-12-27
 -->
 # Get started
 
-Run this and open the address it prints. The demo has made-up pull requests, so you can click anything, also Merge.
+[Try it in your browser](https://ziebamikolaj.github.io/pull-desk/try/), or run the same demo on your computer and open the address it prints. The pull requests are made up, so you can click anything, also Merge.
 
 ```sh
 npx pull-desk --demo

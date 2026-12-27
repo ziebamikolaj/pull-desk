@@ -11,11 +11,13 @@
   <img src="https://raw.githubusercontent.com/ziebamikolaj/pull-desk/main/site/img/tour.gif" width="900" alt="A pull request reviewed in pull-desk: picked from the list, its page before and after compared with a slider, only the two real changes marked, merged, and the next pull request opens by itself.">
 </picture>
 
+### [Try it in your browser](https://ziebamikolaj.github.io/pull-desk/try/)
+
+The real thing with made-up pull requests. Click anything, also Merge. Or on your computer:
+
 ```sh
 npx pull-desk --demo
 ```
-
-Try it now. Made-up pull requests, no account, nothing to set up.
 
 [Docs](https://ziebamikolaj.github.io/pull-desk/docs/) · [How it compares](docs/compare.md) · [Host it for your team](docs/hosting.md)
 
