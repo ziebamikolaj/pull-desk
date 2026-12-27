@@ -133,6 +133,20 @@ test('a thumbnail shows the changed part', async (t) => {
   const { p, ok } = await open(t, '/1', {}, '.strip .thumb.crop'); const w = await p.$eval('.strip .crop', (e) => e.querySelector('img').clientWidth / e.clientWidth); assert.ok(w > 1.5, 'closer than the whole screen')
   await p.click('.strip a'); await p.waitForSelector('.frame'); ok()
 })
+test('the line on a thumbnail can be pulled, and a click still opens the screen', async (t) => {
+  const { p, ok } = await open(t, '/1', {}, '.strip .thumb.crop'); const at = () => p.$eval('.strip .crop', (e) => parseFloat(e.style.getPropertyValue('--at')) || 50); const box = await p.locator('.strip .crop').first().boundingBox(); const y = box.y + 30
+  const cuts = () => p.$$eval('.strip .crop img', (all) => all.slice(0, 2).map((i) => getComputedStyle(i).clipPath)); const was = JSON.stringify(await cuts())
+  await p.mouse.move(box.x + box.width / 2, y); await p.mouse.down(); await p.mouse.move(box.x + box.width * 0.6, y); await p.mouse.move(box.x + box.width * 0.8, y); await p.mouse.up()
+  assert.ok(Math.abs(await at() - 80) < 1, 'the line is where the pointer let go'); assert.notEqual(JSON.stringify(await cuts()), was, 'and the pictures are cut there'); assert.equal(new URL(p.url()).pathname, '/1', 'pulling opens nothing')
+  await p.click('nav.tabs a:has-text("Code")'); await p.click('nav.tabs a:has-text("Overview")'); await p.waitForSelector('.strip .crop'); assert.ok(Math.abs(await at() - 80) < 1, 'it stays there')
+  await p.mouse.click(box.x + 20, y); await p.waitForSelector('.frame'); assert.equal(new URL(p.url()).pathname, '/1/look'); ok()
+})
+test('a finger pulls the handle of a thumbnail', async (t) => {
+  const { p, ok } = await open(t, '/1', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }, '.strip .thumb.crop'); await p.locator('.strip .crop').first().scrollIntoViewIfNeeded(); const box = await p.locator('.strip .grip').first().boundingBox(); const all = await p.locator('.strip .crop').first().boundingBox()
+  assert.ok(box.width >= 44); const cdp = await p.context().newCDPSession(p); const x = box.x + 22; const y = box.y + box.height / 2; const touch = (type, tx) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: tx, y }] })
+  await touch('touchStart', x); for (let i = 1; i <= 5; i++) await touch('touchMove', x - all.width * 0.06 * i); await touch('touchEnd')
+  assert.ok(Math.abs(await p.$eval('.strip .crop', (e) => parseFloat(e.style.getPropertyValue('--at'))) - 20) < 3); assert.equal(new URL(p.url()).pathname, '/1'); ok()
+})
 test('arrows move a zoomed picture before they change the screen', async (t) => {
   const { p, ok } = await open(t, '/1/look'); await says(p, /changes/); await p.click('[data-zoom=full]'); const left = () => p.$eval('.pane', (e) => e.scrollLeft); await p.$eval('.pane', (e) => e.scrollTo(0, 0))
   await p.keyboard.press('ArrowRight'); assert.ok(await left() > 0); assert.equal(query(p).s, 'form'); await p.$eval('.pane', (e) => e.scrollTo(9999, 0)); await p.keyboard.press('ArrowRight'); await says(p, /New screen/)

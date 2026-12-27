@@ -5,6 +5,7 @@ All changes that matter to people who use pull-desk. Versions follow [semantic v
 ## Unreleased
 
 - The demo runs in the browser, too: https://ziebamikolaj.github.io/pull-desk/try/
+- The line on a screenshot in the overview can be pulled. A click still opens the comparison.
 
 ## 0.1.0
 

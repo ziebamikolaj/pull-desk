@@ -51,13 +51,28 @@ async function byHand () {
 const biggest = (r) => r.items.reduce((m, i) => (!m || i.px > m.px ? i : m), null)
 
 // ---- thumbnails
-/** The old half and the new half of a screen. Once compared, it shows the part that changed. */
-export function thumb (z) {
+const seams = new Map() // where somebody left the line of a thumbnail, kept while the page draws itself again
+/** The old half and the new half of a screen. Once compared, it shows the part that changed. With `grip` the line between them can be pulled. */
+export function thumb (z, grip = false) {
   if (!z) return '<i class="thumb none"></i>'
   const cls = [z.width && z.width <= 480 && 'tall', !z.after && 'gone'].filter(Boolean).map((c) => ' ' + c).join('')
   const both = z.before && z.after && !z.same
-  return `<i class="thumb${cls}"${both ? ` data-pair="${esc(pairOf(z))}"` : ''}>${both || !z.after ? `<img src="${esc(z.before)}" alt="" loading="lazy">` : ''}${z.after ? `<img src="${esc(z.after)}" alt="" loading="lazy"${both ? ' class="half"' : ''}>` : ''}</i>`
+  return `<i class="thumb${cls}"${both ? ` data-pair="${esc(pairOf(z))}"${grip && seams.has(pairOf(z)) ? ` style="--at:${seams.get(pairOf(z))}%"` : ''}` : ''}>${both || !z.after ? `<img src="${esc(z.before)}" alt="" loading="lazy">` : ''}${z.after ? `<img src="${esc(z.after)}" alt="" loading="lazy"${both ? ' class="half"' : ''}>` : ''}${both && grip ? '<b class="grip"></b>' : ''}</i>`
 }
+// A pull moves the line, a click still opens the screen. With a mouse the whole picture can be pulled, with a finger the handle.
+let pulled = 0
+document.addEventListener('pointerdown', (e) => {
+  const t = e.target.closest?.('.thumb:has(.grip)'); const mouse = e.pointerType === 'mouse'; if (!t || e.button || (!mouse && !e.target.matches('.grip'))) return
+  const from = e.clientX; let on = false; const r = t.getBoundingClientRect(); const stop = new AbortController(); const o = { signal: stop.signal }
+  addEventListener('pointermove', (m) => {
+    if (m.pointerId !== e.pointerId || (!on && Math.abs(m.clientX - from) < 4)) return
+    if (!on) { on = true; t.classList.add('pull') }
+    const at = Math.max(0, Math.min(100, (m.clientX - r.left) / r.width * 100)); t.style.setProperty('--at', at + '%'); seams.set(t.dataset.pair, at)
+  }, o)
+  for (const x of ['pointerup', 'pointercancel']) addEventListener(x, (u) => { if (u.pointerId !== e.pointerId) return; stop.abort(); t.classList.remove('pull'); if (on) pulled = u.timeStamp }, o)
+})
+document.addEventListener('click', (e) => { if (pulled && e.timeStamp - pulled < 100 && e.detail) { e.preventDefault(); e.stopPropagation() } pulled = 0 }, true)
+document.addEventListener('dragstart', (e) => { if (e.target.closest?.('a')?.querySelector('.grip')) e.preventDefault() }) // else the browser would carry the link away
 document.addEventListener('load', (e) => {
   const t = e.target.closest?.('.thumb[data-pair]'); if (!t || t.dataset.asked) return
   t.dataset.asked = 1; const [before, after] = t.dataset.pair.split(' '); const z = { before, after }; const r = answer(z)
@@ -69,7 +84,7 @@ function crop (t, r) {
   // the change with room around it, never less than a good part of the screen: a word alone says nothing
   let w = Math.min(W, Math.max(big.box.w * 1.2, W * (W <= 480 ? 0.8 : 0.4), big.box.h * 1.2 * shape)); let h = w / shape; if (h > H) { h = H; w = Math.min(W, h * shape) }
   const x = Math.max(0, Math.min(W - w, big.box.x + big.box.w / 2 - w / 2)); const y = Math.max(0, Math.min(H - h, big.box.y + big.box.h / 2 - h / 2))
-  const put = (img, iw, dx, dy, left) => { const mid = (x - dx + w / 2) / iw * 100; img.style.cssText = `width:${iw / w * 100}%;left:${(dx - x) / w * 100}%;top:${(dy - y) / h * 100}%;clip-path:inset(0 ${left ? 100 - mid : 0}% 0 ${left ? 0 : mid}%)` }
+  const put = (img, iw, dx, dy, left) => { const mid = `${(x - dx) / iw * 100}% + var(--at,50%)*${w / iw}`; img.style.cssText = `width:${iw / w * 100}%;left:${(dx - x) / w * 100}%;top:${(dy - y) / h * 100}%;clip-path:inset(0 ${left ? `calc(100% - (${mid}))` : 0} 0 ${left ? 0 : `calc(${mid})`})` }
   put(a, r.aw, ...big.move, true); put(b, r.w, 0, 0, false); t.classList.add('crop')
 }
 

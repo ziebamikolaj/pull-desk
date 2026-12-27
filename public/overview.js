@@ -137,7 +137,7 @@ function strip () {
   const same = (s) => s.sizes.every((z) => z.same); const word = (s) => s.sizes.every((z) => !z.after) ? 'only before' : s.sizes.every((z) => !z.before) ? 'only after' : same(s) ? 'same picture' : ''
   const all = [...pr.shots.filter((s) => !same(s)), ...pr.shots.filter(same)]
   return `<section class="shots n${Math.min(all.length, 9)}" aria-labelledby="shots"><h2 id="shots">Screens<small>${all.length}</small>${inside('look', all.length > 4 ? `Compare all ${all.length}` : 'Compare')}</h2>
-    <div class="strip">${all.map((s) => `<a href="/${n}/look?s=${encodeURIComponent(s.id)}" data-shot="${esc(s.id)}">${C.thumb(s.sizes[0])}<span class="cap">${esc(s.name)}${word(s) ? ` <em>${word(s)}</em>` : ''}</span></a>`).join('')}</div></section>`
+    <div class="strip">${all.map((s) => `<a href="/${n}/look?s=${encodeURIComponent(s.id)}" data-shot="${esc(s.id)}">${C.thumb(s.sizes[0], true)}<span class="cap">${esc(s.name)}${word(s) ? ` <em>${word(s)}</em>` : ''}</span></a>`).join('')}</div></section>`
 }
 
 // ---- long texts are cut until somebody wants them whole
