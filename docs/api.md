@@ -9,7 +9,7 @@ updated: 2026-12-27
 The page gets everything from the server under `/api`, as JSON. You need this when you change the page, or when a script of yours wants the queue: who has to do what, and why, is worked out on the server.
 
 ```sh
-npx github:ziebamikolaj/pull-desk acme/shop &
+npx pull-desk acme/shop &
 curl -s localhost:8804/api/prs | jq -r '.open[] | select(.group == "you") | "#\(.n) \(.title.text)"'
 ```
 

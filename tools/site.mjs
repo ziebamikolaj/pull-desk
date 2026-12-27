@@ -154,7 +154,7 @@ ${framed('footer', page)}
 const updated = pages.map((p) => p.updated).sort().at(-1); const url = (p) => HOME.replace(/\/$/, '') + p.path
 const about = (re) => text(re.exec(home)?.[1] ?? '')
 const definition = about(/<p class="lead">([\s\S]*?)<\/p>/); const second = about(/<p class="second">([\s\S]*?)<\/p>/)
-const COMMANDS = 'npx github:ziebamikolaj/pull-desk --demo          # made-up pull requests, no account, no network\nnpx github:ziebamikolaj/pull-desk owner/repo      # any repository on github.com you can read\nnpx github:ziebamikolaj/pull-desk owner/repo --dry   # the same, but nothing is sent'
+const COMMANDS = 'npx pull-desk --demo          # made-up pull requests, no account, no network\nnpx pull-desk owner/repo      # any repository on github.com you can read\nnpx pull-desk owner/repo --dry   # the same, but nothing is sent'
 const llms = `# pull-desk
 
 > ${definition}
@@ -226,7 +226,8 @@ for (const [file, h] of every) {
   for (const [, j] of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) try { JSON.parse(j) } catch { bad.push(`site/${file}: the JSON-LD is broken`) }
 }
 for (const [, f, a] of read('README.md').matchAll(/\]\((?!https?:)([^)#]+)(#[^)]*)?\)/g)) if (!fs.existsSync(path.join(ROOT, f))) bad.push(`README.md: ${f}${a ?? ''} leads nowhere`)
-for (const [, f] of read('README.md').matchAll(/(?:src|srcset)="([^"]+)"/g)) if (!fs.existsSync(path.join(ROOT, f))) bad.push(`README.md: the picture ${f} is missing`)
+const RAW = 'https://raw.githubusercontent.com/ziebamikolaj/pull-desk/main/' // whole addresses, so that the page on npm shows them too
+for (const [, f] of read('README.md').matchAll(/(?:src|srcset)="([^"]+)"/g)) if (!f.startsWith(RAW) || !fs.existsSync(path.join(ROOT, f.slice(RAW.length)))) bad.push(`README.md: the picture ${f} is missing, or its address doesn't start with ${RAW}`)
 if (!text(read('README.md')).includes(definition)) bad.push('README.md and the home page define pull-desk in different words')
 for (const p of pages) for (const [, j] of p.text.matchAll(/```json\n([\s\S]*?)```/g)) try { bad.push(...problems(JSON.parse(j)).map((x) => `${p.file}: ${x}`)) } catch (e) { bad.push(`${p.file}: an example is not JSON: ${e.message}`) }
 const code = ['src/server.mjs', 'src/github.mjs', 'src/config.mjs', 'bin/pull-desk.mjs'].map(read).join('\n'); const documented = byFile.get('configuration.md').text

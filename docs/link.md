@@ -76,4 +76,4 @@ Yes, as it is. That event may edit pull requests from forks, which is why it is 
 
 ## Without a server
 
-Everybody who runs `npx github:ziebamikolaj/pull-desk` on the default port can use `http://localhost:8804/123`. That is a good bookmark, but not a link for a description that others read.
+Everybody who runs `npx pull-desk` on the default port can use `http://localhost:8804/123`. That is a good bookmark, but not a link for a description that others read.

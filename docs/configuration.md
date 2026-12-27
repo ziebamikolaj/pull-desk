@@ -67,7 +67,7 @@ The headings it looks for are English. Add yours under `words`, here in German:
 
 ## Settings in a clone
 
-The file in a clone is the one of the branch that is checked out. After `gh pr checkout 12` it is what the author of #12 wrote, and it may fold files, take the "sensitive" mark off or name another repository. So pull-desk prints which file it uses and what that hides, and says above the files when one of them is concerned. For a stranger's pull request, start it from another folder with `npx github:ziebamikolaj/pull-desk owner/repo`, or name your own file with `--config`.
+The file in a clone is the one of the branch that is checked out. After `gh pr checkout 12` it is what the author of #12 wrote, and it may fold files, take the "sensitive" mark off or name another repository. So pull-desk prints which file it uses and what that hides, and says above the files when one of them is concerned. For a stranger's pull request, start it from another folder with `npx pull-desk owner/repo`, or name your own file with `--config`.
 
 ## Every key
 

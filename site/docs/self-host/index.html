@@ -32,7 +32,7 @@
 <article>
 <h1>One pull-desk for a team</h1>
 <p>Run it on a server behind https, with a GitHub OAuth app for the sign-in. Everybody then acts as themselves, with their own rights, and the server keeps no logins. One running copy serves one repository.</p>
-<p>If everybody is happy to run <code>npx github:ziebamikolaj/pull-desk</code> on their own computer, you don&#39;t need any of this.</p>
+<p>If everybody is happy to run <code>npx pull-desk</code> on their own computer, you don&#39;t need any of this.</p>
 <h2 id="1-make-the-oauth-app"><a href="#1-make-the-oauth-app">1. Make the OAuth app</a></h2>
 <p>On GitHub: Settings of the organization (or your own), Developer settings, OAuth Apps, New OAuth App.</p>
 <table><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><td>Homepage URL</td><td><code>https://review.example.com</code></td></tr><tr><td>Authorization callback URL</td><td><code>https://review.example.com/login/done</code></td></tr></tbody></table>
@@ -55,9 +55,9 @@ docker compose up <span class="hljs-attr">-d</span> <span class="hljs-attr">--bu
 <h3 id="without-docker"><a href="#without-docker">Without Docker</a></h3>
 <p>You need Node.js 22 or newer. Put the settings into a file that only root can read, for example <code class="whole">/etc/pull-desk.env</code>, and add the line <code class="whole">BIND=127.0.0.1</code>. Then install it into a folder and start it with these settings:</p>
 <pre tabindex="0"><code><span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> /opt/pull-desk &amp;&amp; <span class="hljs-built_in">cd</span> /opt/pull-desk
-npm install github:ziebamikolaj/pull-desk
+npm install pull-desk
 <span class="hljs-built_in">set</span> <span class="hljs-attr">-a</span>; . /etc/pull-desk.env; <span class="hljs-built_in">set</span> +a
-npx github:ziebamikolaj/pull-desk</code></pre>
+npx pull-desk</code></pre>
 <p>As a systemd service:</p>
 <pre tabindex="0"><code>[Unit]
 Description=pull-desk
@@ -99,7 +99,7 @@ WantedBy=multi-user.target</code></pre>
 </ul>
 <p>Changing <code class="whole">PULL_DESK_KEY</code> signs everybody out. <a href="../../docs/safety/">All about safety</a>.</p>
 <h2 id="update"><a href="#update">Update</a></h2>
-<p>With Docker: <code>git pull</code>, then <code>docker compose up -d --build</code>. Without: <code>npm install github:ziebamikolaj/pull-desk</code> in the folder, then restart the service. Notes people have not sent yet are in their browsers and stay.</p>
+<p>With Docker: <code>git pull</code>, then <code>docker compose up -d --build</code>. Without: <code>npm install pull-desk@latest</code> in the folder, then restart the service. Notes people have not sent yet are in their browsers and stay.</p>
 </article>
 <div class="after"><p>Read next: <a href="../../docs/link-on-every-pull-request/">A link on every pull request</a>, <a href="../../docs/safety/">What it sends and stores</a></p>
 <p>Updated <time datetime="2026-12-27">27 December 2026</time>. <a href="https://github.com/ziebamikolaj/pull-desk/blob/main/docs/hosting.md">This page on GitHub</a></p></div>

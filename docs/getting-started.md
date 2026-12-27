@@ -9,13 +9,13 @@ updated: 2026-12-25
 Run this and open the address it prints. The demo has made-up pull requests, so you can click anything, also Merge.
 
 ```sh
-npx github:ziebamikolaj/pull-desk --demo
+npx pull-desk --demo
 ```
 
 Then your own repository:
 
 ```sh
-npx github:ziebamikolaj/pull-desk owner/repo
+npx pull-desk owner/repo
 ```
 
 pull-desk is an open source, self-hosted review page for GitHub pull requests. It puts before/after screenshots side by side, says which pull requests are ready for you and why, shows the code in reading order, points at what broke in a failed check, and merges only the commit you saw. It works with any language.
@@ -31,13 +31,13 @@ There is nothing to add to the repository and no setup file to write.
 
 | Command | What opens |
 | --- | --- |
-| `npx github:ziebamikolaj/pull-desk` | The repository of the folder you are in, when its `origin` is on GitHub |
-| `npx github:ziebamikolaj/pull-desk owner/repo` | Any repository on github.com you can read |
-| `npx github:ziebamikolaj/pull-desk https://github.com/owner/repo/pull/123` | That repository, with the address of this pull request |
-| `npx github:ziebamikolaj/pull-desk --demo` | Made-up data, no account, no network |
-| `npx github:ziebamikolaj/pull-desk owner/repo --dry` | Real pull requests, but nothing you do is sent |
+| `npx pull-desk` | The repository of the folder you are in, when its `origin` is on GitHub |
+| `npx pull-desk owner/repo` | Any repository on github.com you can read |
+| `npx pull-desk https://github.com/owner/repo/pull/123` | That repository, with the address of this pull request |
+| `npx pull-desk --demo` | Made-up data, no account, no network |
+| `npx pull-desk owner/repo --dry` | Real pull requests, but nothing you do is sent |
 
-**In a clone you don't trust**, for example after `gh pr checkout` of a stranger's pull request, start it from another folder: `npx github:ziebamikolaj/pull-desk owner/repo`. Inside the clone, `npx` runs `node_modules/.bin/pull-desk` and follows the `.npmrc` of that folder, if they are there, before pull-desk itself starts. Or install it once with `npm install -g pull-desk` and type `pull-desk` without `npx`.
+**In a clone you don't trust**, for example after `gh pr checkout` of a stranger's pull request, start it from another folder: `npx pull-desk owner/repo`. Inside the clone, `npx` runs `node_modules/.bin/pull-desk` and follows the `.npmrc` of that folder, if they are there, before pull-desk itself starts. Or install it once with `npm install -g pull-desk` and type `pull-desk` without `npx`.
 
 It listens on `http://localhost:8804`, on this computer only. `--port 8805` picks another port, for example to open a second repository next to the first. `--open` opens the browser as well.
 
@@ -72,7 +72,7 @@ Press `?` for the keyboard shortcuts.
 
 | It says | Do this |
 | --- | --- |
-| Which repository? | You are not in a clone from GitHub. Name one: `npx github:ziebamikolaj/pull-desk owner/repo` |
+| Which repository? | You are not in a clone from GitHub. Name one: `npx pull-desk owner/repo` |
 | Found no login | Run `gh auth login`, or set `GITHUB_TOKEN` |
 | Your account can't open it | Check the name and the account with `gh auth status`. For an organization with single sign-on, authorize the token there first |
 | Port 8804 is already in use | Another copy is running. Add `--port 8805` |

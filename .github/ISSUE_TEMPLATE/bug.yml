@@ -4,7 +4,7 @@ labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: Leave out names, code and pictures from private repositories. The best report is one that shows the problem on a public pull request or in the demo (`npx github:ziebamikolaj/pull-desk --demo`).
+      value: Leave out names, code and pictures from private repositories. The best report is one that shows the problem on a public pull request or in the demo (`npx pull-desk --demo`).
   - type: textarea
     id: what
     attributes:
@@ -21,13 +21,13 @@ body:
     id: how
     attributes:
       label: How do you run it?
-      options: [npx github:ziebamikolaj/pull-desk, npx github:ziebamikolaj/pull-desk --demo, Hosted with GitHub sign-in, From a clone]
+      options: [npx pull-desk, npx pull-desk --demo, Hosted with GitHub sign-in, From a clone]
     validations: { required: true }
   - type: input
     id: versions
     attributes:
       label: Versions
-      description: "`npx github:ziebamikolaj/pull-desk --version`, `node --version`, your browser and system."
+      description: "`npx pull-desk --version`, `node --version`, your browser and system."
       placeholder: 0.1.0, Node 24.24.0, Firefox 150 on macOS
     validations: { required: true }
   - type: textarea

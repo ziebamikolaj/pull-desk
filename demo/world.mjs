@@ -1,4 +1,4 @@
-// The world of `npx github:ziebamikolaj/pull-desk --demo`: a made-up app, made-up people, and one pull request for each state the page knows. Times count from now.
+// The world of `npx pull-desk --demo`: a made-up app, made-up people, and one pull request for each state the page knows. Times count from now.
 import fs from 'node:fs'
 import { at, commit } from './stand-in.mjs'
 import { patchOf } from './diff.mjs'

@@ -89,7 +89,7 @@
 <h2 id="is-pull_request_target-safe-here"><a href="#is-pull_request_target-safe-here">Is <code>pull_request_target</code> safe here?</a></h2>
 <p>Yes, as it is. That event may edit pull requests from forks, which is why it is needed. It becomes dangerous when a workflow runs code from the pull request. This one checks nothing out, and the description never becomes part of the script. Keep it that way when you change it.</p>
 <h2 id="without-a-server"><a href="#without-a-server">Without a server</a></h2>
-<p>Everybody who runs <code>npx github:ziebamikolaj/pull-desk</code> on the default port can use <code>http://localhost:8804/123</code>. That is a good bookmark, but not a link for a description that others read.</p>
+<p>Everybody who runs <code>npx pull-desk</code> on the default port can use <code>http://localhost:8804/123</code>. That is a good bookmark, but not a link for a description that others read.</p>
 </article>
 <div class="after"><p>Read next: <a href="../../docs/self-host/">One copy for a team</a>, <a href="../../guides/review-agent-pull-requests/">Pull requests by agents</a></p>
 <p>Updated <time datetime="2026-12-25">25 December 2026</time>. <a href="https://github.com/ziebamikolaj/pull-desk/blob/main/docs/link.md">This page on GitHub</a></p></div>

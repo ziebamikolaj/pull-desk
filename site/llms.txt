@@ -5,9 +5,9 @@
 It works with any language, runs on your computer with your GitHub login, and is not an AI reviewer: it helps a person review, including the pull requests that coding agents write.
 
 ```sh
-npx github:ziebamikolaj/pull-desk --demo          # made-up pull requests, no account, no network
-npx github:ziebamikolaj/pull-desk owner/repo      # any repository on github.com you can read
-npx github:ziebamikolaj/pull-desk owner/repo --dry   # the same, but nothing is sent
+npx pull-desk --demo          # made-up pull requests, no account, no network
+npx pull-desk owner/repo      # any repository on github.com you can read
+npx pull-desk owner/repo --dry   # the same, but nothing is sent
 ```
 
 - Needs Node.js 22 or newer and a GitHub login (`gh auth login` or `GITHUB_TOKEN`). The demo needs no login.

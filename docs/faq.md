@@ -16,7 +16,7 @@ No. It helps a person review, also the pull requests that coding agents write. I
 
 ## Do I have to install anything in my repository?
 
-No. No app, no workflow, no file. `npx github:ziebamikolaj/pull-desk owner/repo` works on any repository on github.com that you can read.
+No. No app, no workflow, no file. `npx pull-desk owner/repo` works on any repository on github.com that you can read.
 
 ## Does it send my code anywhere?
 

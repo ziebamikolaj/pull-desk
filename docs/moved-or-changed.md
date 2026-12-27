@@ -20,7 +20,7 @@ After lining up what moved, two changes are left, and one sentence for the rest:
 
 ![The same page in pull-desk. Two blue frames mark the new progress bar and the ingredients with boxes. Everything else is pale.](../site/img/differences.webp)
 
-Both pictures come from the [demo](getting-started.md): `npx github:ziebamikolaj/pull-desk --demo`, pull request 214.
+Both pictures come from the [demo](getting-started.md): `npx pull-desk --demo`, pull request 214.
 
 ## How it works
 

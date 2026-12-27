@@ -61,7 +61,7 @@ These take or compare pictures in your tests and report a difference. They answe
 The demo needs no account and shows all of the above with made-up pull requests:
 
 ```sh
-npx github:ziebamikolaj/pull-desk --demo
+npx pull-desk --demo
 ```
 
 Something here is wrong or out of date? [Tell us](https://github.com/ziebamikolaj/pull-desk/issues) and we correct it.

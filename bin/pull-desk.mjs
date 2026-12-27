@@ -10,10 +10,10 @@ const { spawn } = await import('node:child_process')
 
 const HELP = `pull-desk: a review page for GitHub pull requests, on your own computer.
 
-  npx github:ziebamikolaj/pull-desk                 the repository of the folder you are in
-  npx github:ziebamikolaj/pull-desk owner/repo      any repository you can read
-  npx github:ziebamikolaj/pull-desk <address>       straight to one pull request
-  npx github:ziebamikolaj/pull-desk --demo          made-up data, no account, no network
+  npx pull-desk                 the repository of the folder you are in
+  npx pull-desk owner/repo      any repository you can read
+  npx pull-desk <address>       straight to one pull request
+  npx pull-desk --demo          made-up data, no account, no network
 
   --dry             read real pull requests, send nothing
   --port <number>   default 8804
@@ -28,7 +28,7 @@ const stop = (text) => { console.error(text); process.exit(1) }
 let args
 try {
   args = parseArgs({ allowPositionals: true, options: { port: { type: 'string', short: 'p' }, open: { type: 'boolean', short: 'o' }, dry: { type: 'boolean' }, demo: { type: 'boolean' }, config: { type: 'string' }, help: { type: 'boolean', short: 'h' }, version: { type: 'boolean', short: 'v' } } })
-} catch (e) { stop(`${e.message.split('. ')[0]}.\nSee npx github:ziebamikolaj/pull-desk --help.`) }
+} catch (e) { stop(`${e.message.split('. ')[0]}.\nSee npx pull-desk --help.`) }
 const { values: o, positionals } = args
 if (o.help) { console.log(HELP); process.exit() }
 if (o.version) { console.log(JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url))).version); process.exit() }
@@ -54,10 +54,10 @@ if (!hosted) {
   // whatever is missing is said here, before there is a page
   const { config } = await import('../src/setup.mjs'); const { client, ownToken } = await import('../src/github.mjs'); const { access } = await import('../src/pr.mjs')
   try { me = await access(client(await ownToken()), 'start') } catch (e) {
-    const more = { access: `GitHub knows no repository ${config.repo}, or your account can’t open it.\nIs the name right? Which account you use: gh auth status. For an organization with single sign-on, authorize the token there first.`, login: `${e.message}${env.GITHUB_TOKEN || env.GH_TOKEN ? '\nIt came from GITHUB_TOKEN. Set a new one, or unset it to use `gh`.' : ''}\nTo look around without an account: npx github:ziebamikolaj/pull-desk --demo` }[e.code]
+    const more = { access: `GitHub knows no repository ${config.repo}, or your account can’t open it.\nIs the name right? Which account you use: gh auth status. For an organization with single sign-on, authorize the token there first.`, login: `${e.message}${env.GITHUB_TOKEN || env.GH_TOKEN ? '\nIt came from GITHUB_TOKEN. Set a new one, or unset it to use `gh`.' : ''}\nTo look around without an account: npx pull-desk --demo` }[e.code]
     stop(more ?? e.message)
   }
-  if (me.parent && !positionals.length) console.log(`${config.repo} is a fork. For the pull requests of the original: npx github:ziebamikolaj/pull-desk ${me.parent}`)
+  if (me.parent && !positionals.length) console.log(`${config.repo} is a fork. For the pull requests of the original: npx pull-desk ${me.parent}`)
 }
 const { listening } = await import('../src/server.mjs')
 const url = await listening + (wanted && !o.demo ? '/' + wanted : '')

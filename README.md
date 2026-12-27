@@ -1,18 +1,18 @@
 <div align="center">
 
-<img src="public/icon.svg" width="56" height="56" alt="">
+<img src="https://raw.githubusercontent.com/ziebamikolaj/pull-desk/main/public/icon.svg" width="56" height="56" alt="">
 
 # pull-desk
 
 **Your agents open ten pull requests a day. This is the desk you review them at.**
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/img/tour-dark.gif">
-  <img src="site/img/tour.gif" width="900" alt="A pull request reviewed in pull-desk: picked from the list, its page before and after compared with a slider, only the two real changes marked, merged, and the next pull request opens by itself.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ziebamikolaj/pull-desk/main/site/img/tour-dark.gif">
+  <img src="https://raw.githubusercontent.com/ziebamikolaj/pull-desk/main/site/img/tour.gif" width="900" alt="A pull request reviewed in pull-desk: picked from the list, its page before and after compared with a slider, only the two real changes marked, merged, and the next pull request opens by itself.">
 </picture>
 
 ```sh
-npx github:ziebamikolaj/pull-desk --demo
+npx pull-desk --demo
 ```
 
 Try it now. Made-up pull requests, no account, nothing to set up.
@@ -24,8 +24,8 @@ Try it now. Made-up pull requests, no account, nothing to set up.
 ## On your own repository
 
 ```sh
-npx github:ziebamikolaj/pull-desk owner/repo      # any repository on github.com you can read
-npx github:ziebamikolaj/pull-desk                 # the repository of the clone you are in
+npx pull-desk owner/repo      # any repository on github.com you can read
+npx pull-desk                 # the repository of the clone you are in
 ```
 
 You need Node.js 22 or newer and a GitHub login (`gh auth login` or `GITHUB_TOKEN`). There is nothing to add to the repository.
@@ -39,7 +39,7 @@ Add one line at the top of a page and a screenshot diff turns everything below i
 
 | Compared at the same place | In pull-desk |
 | :---: | :---: |
-| <img src="site/img/pair-naive.webp" width="420" alt="A recipe page where almost everything below the title is red, because it moved."> | <img src="site/img/differences.webp" width="420" alt="The same page. Two blue frames mark the new progress bar and the boxes to tick, the rest is pale."> |
+| <img src="https://raw.githubusercontent.com/ziebamikolaj/pull-desk/main/site/img/pair-naive.webp" width="420" alt="A recipe page where almost everything below the title is red, because it moved."> | <img src="https://raw.githubusercontent.com/ziebamikolaj/pull-desk/main/site/img/differences.webp" width="420" alt="The same page. Two blue frames mark the new progress bar and the boxes to tick, the rest is pale."> |
 
 The screenshots come from the description, where you or your agent put them. [How it works](docs/moved-or-changed.md) · [A script that takes them](docs/screenshots.md)
 
@@ -48,8 +48,8 @@ The screenshots come from the description, where you or your agent put them. [Ho
 A failed check opens at the file, the line and the message.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/img/broke-dark.gif">
-  <img src="site/img/broke.gif" width="800" alt="One click on What went wrong shows rank.test.ts, line 12, the name of the test, what it expected and the code around it.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ziebamikolaj/pull-desk/main/site/img/broke-dark.gif">
+  <img src="https://raw.githubusercontent.com/ziebamikolaj/pull-desk/main/site/img/broke.gif" width="800" alt="One click on What went wrong shows rank.test.ts, line 12, the name of the test, what it expected and the code around it.">
 </picture>
 
 ## Merge what you saw, and nothing else
@@ -57,8 +57,8 @@ A failed check opens at the file, the line and the message.
 Somebody, or some agent, pushes while your finger is on Merge. The button locks until you have looked at the new commits.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/img/pushed-dark.gif">
-  <img src="site/img/pushed.gif" width="800" alt="The merge dialog is open. A new commit arrives, the dialog says that something was pushed while you were deciding, and Merge is locked.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ziebamikolaj/pull-desk/main/site/img/pushed-dark.gif">
+  <img src="https://raw.githubusercontent.com/ziebamikolaj/pull-desk/main/site/img/pushed.gif" width="800" alt="The merge dialog is open. A new commit arrives, the dialog says that something was pushed while you were deciding, and Merge is locked.">
 </picture>
 
 Approve and merge always send exactly the commit on your screen. [Why that matters](docs/merge-the-commit-you-reviewed.md)
@@ -68,8 +68,8 @@ Approve and merge always send exactly the commit on your screen. [Why that matte
 First the files where the author says the decision is. Then the rest. Mechanical changes, tests and generated files come last. Code that only moved says where it came from.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/img/code-dark.webp">
-  <img src="site/img/code.webp" width="800" alt="Two functions in a new file have a grey background and the words: moved from format.ts:3, moved from shopping-total.ts:5.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ziebamikolaj/pull-desk/main/site/img/code-dark.webp">
+  <img src="https://raw.githubusercontent.com/ziebamikolaj/pull-desk/main/site/img/code.webp" width="800" alt="Two functions in a new file have a grey background and the words: moved from format.ts:3, moved from shopping-total.ts:5.">
 </picture>
 
 ## Every commit remembers its review

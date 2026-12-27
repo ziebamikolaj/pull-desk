@@ -118,4 +118,4 @@ Two pictures without any of this are never called a pair. Pictures are shown onl
 
 If you keep pictures on a branch, `"screenshots": { "branch": "pr-assets" }` in the [configuration](configuration.md) also finds files named `before-<screen>-<width>.png` in a folder named after the issue id in the title.
 
-Try it with made-up pull requests: `npx github:ziebamikolaj/pull-desk --demo`, then open "Tick off ingredients while you cook" and Screens.
+Try it with made-up pull requests: `npx pull-desk --demo`, then open "Tick off ingredients while you cook" and Screens.

@@ -32,7 +32,7 @@
 <article>
 <h1>The API behind the page</h1>
 <p>The page gets everything from the server under <code class="whole">/api</code>, as JSON. You need this when you change the page, or when a script of yours wants the queue: who has to do what, and why, is worked out on the server.</p>
-<pre tabindex="0"><code>npx github:ziebamikolaj/pull-desk acme/shop &amp;
+<pre tabindex="0"><code>npx pull-desk acme/shop &amp;
 curl <span class="hljs-attr">-s</span> localhost:8804/api/prs | jq <span class="hljs-attr">-r</span> <span class="hljs-string">&#x27;.open[] | select(.group == &quot;you&quot;) | &quot;#\(.n) \(.title.text)&quot;&#x27;</span></code></pre>
 <p>It is not a public interface with promises. Until version 1.0 a field can change with any minor version, and the <a href="https://github.com/ziebamikolaj/pull-desk/blob/main/CHANGELOG.md">changelog</a> says so.</p>
 <p><strong>What is not there is absent.</strong> The page shows a part only when there is something in it. So a feature without data or configuration is <code class="whole">null</code> or an empty list, never half there.</p>

@@ -63,7 +63,7 @@ Texts you send from here end with an invisible marker, `<!-- written-in-pull-des
 
 The npm package has no dependencies. Three libraries are included as files: [highlight.js](https://highlightjs.org), [marked](https://marked.js.org) and DOMPurify, plus two fonts. There is no build step, so the code you install is the code in the repository.
 
-To try it with less trust: `npx github:ziebamikolaj/pull-desk --demo` needs no login, and `--dry` sends nothing.
+To try it with less trust: `npx pull-desk --demo` needs no login, and `--dry` sends nothing.
 
 ## Found a problem?
 

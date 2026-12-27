@@ -16,7 +16,7 @@ It acts as you on GitHub, so it is worth knowing how it treats your login.
 
 **What stays on the disk** is a cache of pictures in `~/.cache/pull-desk` (or `PULL_DESK_CACHE`), readable by your user only. Code is never written there. It holds pictures from private repositories, and can be deleted at any time. Nothing is sent anywhere but GitHub, and there is no telemetry.
 
-**In a clone you don't trust**, don't start it with `npx`. `npx` prefers `node_modules/.bin/pull-desk` of the folder you are in and follows its `.npmrc`, so a hostile clone could run its own code with your login in reach. That happens before pull-desk starts, so it can't prevent it. Use `npx github:ziebamikolaj/pull-desk owner/repo` in another folder, or install it with `npm install -g pull-desk`.
+**In a clone you don't trust**, don't start it with `npx`. `npx` prefers `node_modules/.bin/pull-desk` of the folder you are in and follows its `.npmrc`, so a hostile clone could run its own code with your login in reach. That happens before pull-desk starts, so it can't prevent it. Use `npx pull-desk owner/repo` in another folder, or install it with `npm install -g pull-desk`.
 
 **The settings of a clone** are those of the branch that is checked out. After `gh pr checkout` the author of the pull request wrote `pull-desk.config.json`. It can't run code or send your token anywhere, but it can fold files, take the "sensitive" mark off and name another repository. pull-desk prints the file it uses and what it hides, and says it above the files. To decide without it, start in another folder.
 

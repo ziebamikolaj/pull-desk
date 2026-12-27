@@ -57,7 +57,7 @@ export function readConfig (env = process.env) {
     const bad = problems(own); if (bad.length) throw new ConfigError(`${file}:\n${bad.map((x) => '  ' + x).join('\n')}`)
   }
   const repo = env.PULL_DESK_REPO ? repoOf(env.PULL_DESK_REPO) : own.repo ?? repoHere()
-  if (!repo) throw new ConfigError(env.PULL_DESK_REPO ? `"${env.PULL_DESK_REPO}" is not a repository. Write it as owner/name.` : 'Which repository? Run this inside a clone from GitHub, or name it: npx github:ziebamikolaj/pull-desk owner/name\nTo only look around with made-up data: npx github:ziebamikolaj/pull-desk --demo')
+  if (!repo) throw new ConfigError(env.PULL_DESK_REPO ? `"${env.PULL_DESK_REPO}" is not a repository. Write it as owner/name.` : 'Which repository? Run this inside a clone from GitHub, or name it: npx pull-desk owner/name\nTo only look around with made-up data: npx pull-desk --demo')
   const here = text !== null && own.repo && !env.PULL_DESK_REPO ? repoHere() : null
   const timeZone = env.PULL_DESK_TZ || own.timeZone
   try { new Intl.DateTimeFormat('en-GB', { timeZone }) } catch { throw new ConfigError(`"${timeZone}" is not a time zone. Write it like Europe/Berlin or UTC.`) }

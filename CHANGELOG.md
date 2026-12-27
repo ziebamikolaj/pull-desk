@@ -12,7 +12,7 @@ The first public version.
 - Checks that show the part of the log that says what broke.
 - Comments with whose turn it is, reviews with notes that wait in your browser until you send them.
 - Merge and approve only the commit you saw.
-- Works on any GitHub repository you can read, without configuration: `npx github:ziebamikolaj/pull-desk owner/repo`. `--demo` needs no account, `--dry` sends nothing.
+- Works on any GitHub repository you can read, without configuration: `npx pull-desk owner/repo`. `--demo` needs no account, `--dry` sends nothing.
 - Optional `pull-desk.config.json` with a JSON schema.
 - Hosted mode with GitHub sign-in, a Dockerfile and a compose file.
 - On a shared copy, the commit of a merge gets a last line with the address of its review, and `/commit/<id>` leads from any commit to its pull request.

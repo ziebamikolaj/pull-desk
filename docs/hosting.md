@@ -8,7 +8,7 @@ updated: 2026-12-27
 
 Run it on a server behind https, with a GitHub OAuth app for the sign-in. Everybody then acts as themselves, with their own rights, and the server keeps no logins. One running copy serves one repository.
 
-If everybody is happy to run `npx github:ziebamikolaj/pull-desk` on their own computer, you don't need any of this.
+If everybody is happy to run `npx pull-desk` on their own computer, you don't need any of this.
 
 ## 1. Make the OAuth app
 
@@ -54,9 +54,9 @@ You need Node.js 22 or newer. Put the settings into a file that only root can re
 
 ```sh
 mkdir -p /opt/pull-desk && cd /opt/pull-desk
-npm install github:ziebamikolaj/pull-desk
+npm install pull-desk
 set -a; . /etc/pull-desk.env; set +a
-npx github:ziebamikolaj/pull-desk
+npx pull-desk
 ```
 
 As a systemd service:
@@ -123,4 +123,4 @@ Changing `PULL_DESK_KEY` signs everybody out. [All about safety](security.md).
 
 ## Update
 
-With Docker: `git pull`, then `docker compose up -d --build`. Without: `npm install github:ziebamikolaj/pull-desk` in the folder, then restart the service. Notes people have not sent yet are in their browsers and stay.
+With Docker: `git pull`, then `docker compose up -d --build`. Without: `npm install pull-desk@latest` in the folder, then restart the service. Notes people have not sent yet are in their browsers and stay.
